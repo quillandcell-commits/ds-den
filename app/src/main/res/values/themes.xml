@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DsDen" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#F28C38</item>
+        <item name="android:colorPrimary">#F28C38</item>
+        <item name="android:colorPrimaryDark">#1C1714</item>
+        <item name="android:windowBackground">@color/den_background</item>
+        <item name="android:statusBarColor">#1C1714</item>
+        <item name="android:navigationBarColor">#1C1714</item>
+        <item name="android:colorBackground">#1C1714</item>
+        <item name="android:alertDialogTheme">@style/Theme.DsDen.Dialog</item>
+    </style>
+
+    <!-- Pop-ups match the app: warm dark card, light text, orange buttons. -->
+    <style name="Theme.DsDen.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:colorBackground">#2A221D</item>
+        <item name="android:colorAccent">#F28C38</item>
+        <item name="android:textColorPrimary">#FFF3E0</item>
+        <item name="android:textColorSecondary">#B9A796</item>
+        <item name="android:textColorAlertDialogListItem">#FFF3E0</item>
+        <item name="android:windowMinWidthMajor">60%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+    </style>
+
+    <style name="Theme.DsDen.Game">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

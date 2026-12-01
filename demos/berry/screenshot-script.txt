@@ -1,0 +1,11 @@
+80 shot b_title
+100 touch 128 120
+103 release
+110 follow 1
+1480 shot b_play1
+1300 shot b_play2
+2000 shot b_play3
+2010 follow 0
+3200 shot b_over
+1000 peek 23FE104
+2000 peek 23FE104

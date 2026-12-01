@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Roof -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:strokeColor="#FFF3E0"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M54,25 L80,46 L28,46 Z" />
+    <!-- House body / handheld shell -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M38,42 h32 a5,5 0 0 1 5,5 v32 a5,5 0 0 1 -5,5 h-32 a5,5 0 0 1 -5,-5 v-32 a5,5 0 0 1 5,-5 z" />
+    <!-- Top screen -->
+    <path
+        android:fillColor="#2B2340"
+        android:pathData="M41,47 h26 a2,2 0 0 1 2,2 v10 a2,2 0 0 1 -2,2 h-26 a2,2 0 0 1 -2,-2 v-10 a2,2 0 0 1 2,-2 z" />
+    <!-- Hinge -->
+    <path
+        android:fillColor="#E3CBB0"
+        android:pathData="M36,63 h36 v1.6 h-36 z" />
+    <!-- Bottom screen -->
+    <path
+        android:fillColor="#2B2340"
+        android:pathData="M41,66 h26 a2,2 0 0 1 2,2 v10 a2,2 0 0 1 -2,2 h-26 a2,2 0 0 1 -2,-2 v-10 a2,2 0 0 1 2,-2 z" />
+    <!-- Heart on the top screen -->
+    <path
+        android:fillColor="#F28C38"
+        android:pathData="M54,58.5 L50.3,54.8 C48.6,53.1 49.6,50.4 52,50.4 C53,50.4 53.6,51 54,51.7 C54.4,51 55,50.4 56,50.4 C58.4,50.4 59.4,53.1 57.7,54.8 Z" />
+    <!-- Stylus dot on the bottom screen -->
+    <path
+        android:fillColor="#FFC98B"
+        android:pathData="M60.4,75 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0" />
+</vector>

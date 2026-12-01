@@ -1,0 +1,25 @@
+80 shot f_title
+100 touch 60 150
+104 release
+130 touch 190 170
+134 release
+160 touch 120 135
+164 release
+200 touch 30 175
+204 release
+240 touch 220 140
+244 release
+280 touch 90 180
+284 release
+330 touch 160 160
+334 release
+600 shot f_play1
+700 keys 1
+712 keys 0
+724 shot f_star
+900 touch 200 185
+904 release
+1200 shot f_play2
+300 peek 23FE104
+600 peek 23FE104
+1200 peek 23FE104

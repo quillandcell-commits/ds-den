@@ -1,0 +1,30 @@
+# Android Studio / Gradle
+.gradle/
+build/
+app/build/
+app/.cxx/
+.cxx/
+local.properties
+captures/
+.externalNativeBuild/
+*.iml
+.idea/
+.DS_Store
+*.apk
+*.aab
+
+# Signing keys: never publish these
+*.jks
+*.keystore
+keystore.properties
+
+# Scratch and test files (not part of the source)
+_work/
+_old_compose_ui/
+third_party/_extract_tmp/
+update*.zip
+test-roms/
+*.nds.bak
+
+# Demo game build output
+demos/*/out/

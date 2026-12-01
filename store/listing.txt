@@ -1,0 +1,32 @@
+GOOGLE PLAY LISTING DRAFT — DS Den
+(Use "DS" / "NDS" only to describe what the app plays. Never use Nintendo logos, console images,
+or screenshots/characters from commercial games in the icon, screenshots or video.)
+
+APP NAME (max 30 characters)
+DS Den: NDS Emulator
+
+SHORT DESCRIPTION (max 80 characters)
+Cozy, ad-free emulator for your .nds games, with ROM-hack patching and rewind.
+
+FULL DESCRIPTION
+DS Den is a cozy, ad-free emulator for the DS games you own. Point it at a folder and your
+library fills up with each game's own icon and title. Then just play.
+
+• Your library, your way: game folders that update themselves, tabs, search, play time,
+  and screenshots of where you left off. Games play right where you keep them, so they
+  don't take up extra space.
+• ROM hacks made easy: apply .xdelta, .bps, .ups or .ips patches in a tap. Each hack becomes
+  its own game with its own saves, and your original file is never changed.
+• Two screens, your layout: stacked, side by side, one big and one small, or one at a time,
+  with one-tap screen swap. Touch the bottom screen like a stylus.
+• Rewind: tap to jump back up to a minute, or hold to rewind smoothly.
+• Instant replay and video recording: save the last 10-60 seconds of play, or record a
+  whole session, and share it.
+• 20 save-state slots with screenshots, undo last load, and resume exactly where you left off.
+• Fast-forward and slow motion, Action Replay DS cheats, and import/export of .sav and .dsv saves.
+• Controllers and keyboards, button themes, and a drag-and-resize button editor.
+• No ads, no tracking, no accounts.
+
+DS Den is free software under the GNU GPL v3, powered by the open-source melonDS core.
+DS Den does not include any games, BIOS or firmware. Only play games you own.
+DS Den is not affiliated with or endorsed by Nintendo.

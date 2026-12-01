@@ -1,0 +1,326 @@
+package com.quillandcell.dsden
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.os.Build
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.WindowInsets
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.SeekBar
+import android.widget.Switch
+import android.widget.TextView
+import com.quillandcell.dsden.Ui.dp
+
+class SettingsActivity : Activity() {
+    private lateinit var prefs: Prefs
+    private lateinit var list: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefs = Prefs(this)
+        window.statusBarColor = Ui.BG
+        window.navigationBarColor = Ui.BG
+
+        val scroll = ScrollView(this).apply { setBackgroundColor(Ui.BG) }
+        list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(16), dp(16), dp(32))
+        }
+        scroll.addView(list)
+        scroll.setOnApplyWindowInsetsListener { v, insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val b = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                v.setPadding(b.left, b.top, b.right, b.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                v.setPadding(0, insets.systemWindowInsetTop, 0, insets.systemWindowInsetBottom)
+            }
+            insets
+        }
+        setContentView(scroll)
+        build()
+    }
+
+    private fun build() {
+        list.removeAllViews()
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        header.addView(Ui.text(this, "←", 24f).apply {
+            gravity = Gravity.CENTER
+            Ui.ripple(this, android.graphics.Color.TRANSPARENT, dp(22).toFloat())
+            setOnClickListener { finish() }
+        }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        header.addView(Ui.text(this, "Settings", 24f, Ui.TEXT, bold = true).apply { setPadding(dp(8), 0, 0, 0) })
+        list.addView(header)
+
+        section("Gameplay")
+        toggle("Sound", "Play game audio", prefs.sound) { prefs.sound = it }
+        toggle("Rewind button", "Tap ⟲ to jump back, or hold it to rewind smoothly (up to about a minute). Applies the next time a game starts.", prefs.rewind) {
+            prefs.rewind = it
+        }
+        val tapValues = listOf(10, 15, 20, 30, 45, 60)
+        choice("Tap ⟲ jumps back", tapValues.map { "$it seconds" },
+            tapValues.indexOf(prefs.rewindTapSeconds).let { if (it < 0) 0 else it }
+        ) { prefs.rewindTapSeconds = tapValues[it] }
+        val replayValues = listOf(10, 20, 30, 45, 60)
+        choice("Instant replay length", replayValues.map { "Last $it seconds" },
+            replayValues.indexOf(prefs.replaySeconds).let { if (it < 0) 2 else it }
+        ) { prefs.replaySeconds = replayValues[it] }
+        toggle("Resume where you left off", "Save your exact spot when you leave a game", prefs.autoResume) {
+            prefs.autoResume = it
+        }
+        val ffValues = listOf(0.5f, 1.5f, 2f, 3f, 4f, 6f, 8f, 0f)
+        val ffLabels = listOf("0.5× (slow motion)", "1.5×", "2×", "3×", "4×", "6×", "8×", "Max")
+        choice(
+            "Fast-forward speed", ffLabels,
+            ffValues.indexOf(prefs.fastForwardSpeed).let { if (it < 0) 3 else it }
+        ) { prefs.fastForwardSpeed = ffValues[it] }
+        choice("Screen orientation", listOf("Auto-rotate", "Portrait", "Landscape"), prefs.orientation) {
+            prefs.orientation = it
+        }
+
+        section("Screens")
+        layoutChoice(portrait = true)
+        layoutChoice(portrait = false)
+        toggle("Swap screens", "Show the bottom screen where the top one goes. In game, tap ⇅ to swap and hold it to change the layout.", prefs.swapScreens) {
+            prefs.swapScreens = it
+        }
+        toggle("Smooth scaling", "Soften pixels instead of keeping them sharp", prefs.smoothScaling) {
+            prefs.smoothScaling = it
+        }
+
+        section("Controls")
+        choice(
+            "Controller theme",
+            com.quillandcell.dsden.ui.ControlSkins.ALL.map { skinSwatch(it) },
+            prefs.controlSkin
+        ) { prefs.controlSkin = it }
+        row("Reset button layout", "Put every on-screen button back where it started. To move buttons, use Customize controls in the in-game menu.") {
+            AlertDialog.Builder(this)
+                .setTitle("Reset button layout?")
+                .setMessage("Moves every button back to its original spot and size, in both portrait and landscape.")
+                .setPositiveButton("Reset") { _, _ ->
+                    prefs.layoutPortrait = null
+                    prefs.layoutLandscape = null
+                    android.widget.Toast.makeText(this, "Button layout reset", android.widget.Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+        toggle("Vibrate on button press", null, prefs.haptics) { prefs.haptics = it }
+        toggle("Hide touch controls with a controller", "Tap the screen to bring them back", prefs.hideControlsWithGamepad) {
+            prefs.hideControlsWithGamepad = it
+        }
+        slider("Touch controls opacity", prefs.controlsOpacity) { prefs.controlsOpacity = it }
+        row("Controller & keyboard buttons", "Face buttons match by position, like a real DS: right = A, bottom = B, top = X, left = Y. Left stick click opens the menu, right stick click toggles fast-forward. The bottom screen always works by touch. Keyboard: arrows, X = A, Z = B, S = X, A = Y, Q/W = L/R, Enter = Start, Backspace = Select.") {}
+
+        section("About")
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            "?"
+        }
+        row("${Ui.APP_NAME} $version", "No commercial games are included. Only play games you own.") {}
+        row("Add the demo games", "Berry Basket and Firefly Garden: two small free games made for ${Ui.APP_NAME}") {
+            Thread {
+                val lib = com.quillandcell.dsden.data.GameLibrary(this)
+                val n = lib.addDemos()
+                runOnUiThread {
+                    android.widget.Toast.makeText(this,
+                        if (n > 0) "Added $n demo game${if (n == 1) "" else "s"} to your library" else "The demo games are already in your library",
+                        android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }.start()
+        }
+        row("Source code", "${Ui.APP_NAME} is free software under the GNU GPL v3. Tap to get the source code.") {
+            try {
+                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.SOURCE_URL)))
+            } catch (_: Exception) {
+                showText("Source code", AppInfo.SOURCE_URL)
+            }
+        }
+        row("Open-source licenses", "melonDS (GPL v3) and its components") { showLicenses() }
+        row("Full license text", "GNU General Public License, version 3") { showGpl() }
+        row("Legal", "Trademarks and disclaimer") { showLegal() }
+    }
+
+    // ---------------- rows ----------------
+
+    private fun section(title: String) {
+        list.addView(Ui.text(this, title.uppercase(), 12f, Ui.ACCENT, bold = true).apply {
+            setPadding(dp(8), dp(24), 0, dp(8))
+            letterSpacing = 0.08f
+        })
+    }
+
+    private fun card(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(16), dp(14), dp(16), dp(14))
+        Ui.ripple(this, Ui.SURFACE, dp(14).toFloat())
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
+    }
+
+    private fun labels(title: String, subtitle: String?): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        addView(Ui.text(context, title, 16f, Ui.TEXT))
+        if (subtitle != null) addView(Ui.text(context, subtitle, 13f, Ui.TEXT_DIM).apply { setPadding(0, dp(2), 0, 0) })
+    }
+
+    private fun toggle(title: String, subtitle: String?, value: Boolean, onChange: (Boolean) -> Unit) {
+        val c = card()
+        c.addView(labels(title, subtitle), LinearLayout.LayoutParams(0, -2, 1f))
+        @Suppress("DEPRECATION")
+        val sw = Switch(this).apply { isChecked = value; isClickable = false }
+        c.addView(sw)
+        c.setOnClickListener {
+            sw.isChecked = !sw.isChecked
+            onChange(sw.isChecked)
+        }
+        list.addView(c)
+    }
+
+    private fun choice(title: String, options: List<CharSequence>, selected: Int, onChange: (Int) -> Unit) {
+        val c = card()
+        val value = Ui.text(this, options[selected.coerceIn(0, options.lastIndex)], 15f, Ui.ACCENT_2, bold = true)
+        c.addView(labels(title, null), LinearLayout.LayoutParams(0, -2, 1f))
+        c.addView(value)
+        var current = selected
+        c.setOnClickListener {
+            com.quillandcell.dsden.ui.Menus.list(this, title, items = options.mapIndexed { i, o ->
+                com.quillandcell.dsden.ui.MenuItem("", o, selected = i == current) {
+                    current = i
+                    value.text = options[i]
+                    onChange(i)
+                }
+            })
+        }
+        list.addView(c)
+    }
+
+    /** Screen layout picker with a little drawing of each layout. */
+    private fun layoutChoice(portrait: Boolean) {
+        val modes = com.quillandcell.dsden.ui.LayoutMode.values()
+        val title = if (portrait) "Layout when held upright" else "Layout when held sideways"
+        val c = card()
+        val value = Ui.text(this, prefs.screensFor(portrait).title, 15f, Ui.ACCENT_2, bold = true)
+        c.addView(labels(title, null), LinearLayout.LayoutParams(0, -2, 1f))
+        c.addView(value)
+        c.setOnClickListener {
+            val current = prefs.screensFor(portrait)
+            com.quillandcell.dsden.ui.Menus.show(this, title, "Tap ⇅ in game to swap the screens",
+                listOf(com.quillandcell.dsden.ui.MenuSection(null, modes.map { m ->
+                    com.quillandcell.dsden.ui.MenuItem("", m.title, m.description, selected = m == current,
+                        iconView = { ctx -> com.quillandcell.dsden.ui.LayoutPreview(ctx, m, portrait) }) {
+                        prefs.setScreensFor(portrait, m)
+                        value.text = m.title
+                    }
+                })))
+        }
+        list.addView(c)
+    }
+
+    private fun slider(title: String, value: Int, onChange: (Int) -> Unit) {
+        val c = card().apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.START }
+        val label = Ui.text(this, "$title: $value%", 16f, Ui.TEXT)
+        c.addView(label)
+        c.addView(SeekBar(this).apply {
+            max = 80
+            progress = value - 20
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) {
+                    label.text = "$title: ${p + 20}%"
+                    if (fromUser) onChange(p + 20)
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {}
+            })
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        list.addView(c)
+    }
+
+    private fun row(title: String, subtitle: String?, onClick: () -> Unit) {
+        val c = card()
+        c.addView(labels(title, subtitle), LinearLayout.LayoutParams(0, -2, 1f))
+        c.setOnClickListener { onClick() }
+        list.addView(c)
+    }
+
+    /** Controller theme preview: button, A/B and pressed colors, then the name. */
+    private fun skinSwatch(k: com.quillandcell.dsden.ui.ControlSkin): CharSequence {
+        val sb = android.text.SpannableStringBuilder()
+        for (c in listOf(if (k.outlineOnly) k.stroke else k.fill, if (k.outlineOnly) k.stroke else k.accentFill, k.pressed)) {
+            val start = sb.length
+            sb.append(if (k.outlineOnly) "□" else "●")
+            sb.setSpan(android.text.style.ForegroundColorSpan(c or 0xFF000000.toInt()), start, sb.length,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        sb.append("  ").append(k.name)
+        return sb
+    }
+
+    // ---------------- dialogs ----------------
+
+    private fun showText(title: String, body: String) {
+        val tv = TextView(this).apply {
+            text = body
+            setTextColor(Ui.TEXT)
+            textSize = 13f
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+            setTextIsSelectable(true)
+        }
+        val scroll = ScrollView(this).apply { addView(tv) }
+        AlertDialog.Builder(this).setTitle(title).setView(scroll).setPositiveButton("Close", null).show()
+    }
+
+    private fun showLicenses() = showText("Open-source licenses", LICENSES)
+
+    private fun showGpl() {
+        val text = try {
+            assets.open("LICENSE.txt").bufferedReader().use { it.readText() }
+        } catch (e: Exception) {
+            "See https://www.gnu.org/licenses/gpl-3.0.html"
+        }
+        showText("GNU GPL v3", text)
+    }
+
+    private fun showLegal() = showText(
+        "Legal",
+        "${Ui.APP_NAME} is an emulator: it runs game files that you provide. It does not include, sell or " +
+            "download any games, BIOS files, firmware or ROM hacks. It uses melonDS's own free BIOS replacement, " +
+            "so no Nintendo files are needed.\n\nOnly use games and patches you have the right to use.\n\n" +
+            "Nintendo DS is a trademark of Nintendo. ${Ui.APP_NAME} is not affiliated with, endorsed or " +
+            "sponsored by Nintendo."
+    )
+
+    companion object {
+        private val LICENSES = """
+            ${Ui.APP_NAME}
+            Copyright © 2026 Quill and Cell LLC. Free software under the GNU General Public License, version 3. Source code: ${AppInfo.SOURCE_URL}
+
+            melonDS
+            Copyright © 2016–2026 melonDS team and contributors
+            Licensed under the GNU General Public License, version 3 or later. ${Ui.APP_NAME} uses melonDS's unmodified source code, available at https://github.com/melonDS-emu/melonDS
+
+            Components included in melonDS
+            teakra (MIT License) · FatFs (BSD 1-Clause) · xxHash (BSD 2-Clause) · tiny-AES-c (Unlicense) · SHA-1 (public domain) · blip_buf (GNU LGPL 2.1 or later) · parts of Dolphin (GNU GPL 2 or later) · melonDS FreeBIOS
+            Each is © its respective authors; see the melonDS source for full notices.
+
+            zlib (rewind compression, part of Android)
+            Copyright © Jean-loup Gailly and Mark Adler. zlib License.
+
+            Apache Commons Compress, Commons IO, Commons Lang (7z support)
+            Copyright © The Apache Software Foundation. Licensed under the Apache License 2.0. See https://www.apache.org/licenses/LICENSE-2.0
+
+            XZ for Java (7z support)
+            By Lasse Collin and Igor Pavlov. Released under the BSD Zero Clause License (0BSD).
+
+            THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+        """.trimIndent()
+    }
+}
