@@ -28,3 +28,6 @@ test-roms/
 
 # Demo game build output
 demos/*/out/
+
+# Signed release outputs (APK/AAB): uploaded to Play, never to GitHub
+app/release/

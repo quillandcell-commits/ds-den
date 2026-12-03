@@ -61,6 +61,10 @@ class ControllerView(context: Context) : View(context) {
     var showRewind = true
         set(v) { field = v; invalidate() }
 
+    /** False when the MIC button is turned off in Settings. */
+    var showMic = true
+        set(v) { field = v; if (!v) stopMic(); invalidate() }
+
     /** False while a physical controller is in use: buttons are hidden, the stylus still works. */
     var buttonsActive = true
         set(v) {
@@ -117,6 +121,7 @@ class ControllerView(context: Context) : View(context) {
     private fun btn(k: Kind) = buttons.first { it.kind == k }
     private fun visible(b: Button) = when (b.kind) {
         Kind.REWIND -> showRewind
+        Kind.MIC -> showMic
         else -> true
     }
 
@@ -391,7 +396,7 @@ class ControllerView(context: Context) : View(context) {
                         postDelayed(ffLongPress, 450)
                         return true
                     }
-                    if (micPointer < 0 && btn(Kind.MIC).contains(x, y, slop)) {
+                    if (showMic && micPointer < 0 && btn(Kind.MIC).contains(x, y, slop)) {
                         micPointer = id
                         buzz()
                         onMic?.invoke(true)

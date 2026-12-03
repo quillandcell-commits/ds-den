@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: what Google backup and phone-to-phone transfer bring along.
+     In-game saves, the library list, cheats, icons and settings. Not the game files themselves,
+     save states or videos (too big; the player re-adds their game folder and saves re-attach). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="saves/" />
+        <include domain="file" path="cheats/" />
+        <include domain="file" path="icons/" />
+        <include domain="file" path="library.json" />
+        <include domain="file" path="library.json.bak" />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="saves/" />
+        <include domain="file" path="cheats/" />
+        <include domain="file" path="icons/" />
+        <include domain="file" path="states/" />
+        <include domain="file" path="roms/" />
+        <include domain="file" path="patches/" />
+        <include domain="file" path="library.json" />
+        <include domain="file" path="library.json.bak" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

@@ -113,6 +113,9 @@ class SettingsActivity : Activity() {
                 .show()
         }
         toggle("Vibrate on button press", null, prefs.haptics) { prefs.haptics = it }
+        toggle("Microphone button", "Shows MIC in game. Hold it to blow into the mic, for the few games that ask you to.", prefs.showMicButton) {
+            prefs.showMicButton = it
+        }
         toggle("Hide touch controls with a controller", "Tap the screen to bring them back", prefs.hideControlsWithGamepad) {
             prefs.hideControlsWithGamepad = it
         }

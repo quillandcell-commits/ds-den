@@ -1,4 +1,4 @@
-GOOGLE PLAY LISTING DRAFT — DS Den
+GOOGLE PLAY LISTING: DS Den
 (Use "DS" / "NDS" only to describe what the app plays. Never use Nintendo logos, console images,
 or screenshots/characters from commercial games in the icon, screenshots or video.)
 
@@ -10,23 +10,59 @@ Cozy, ad-free emulator for your .nds games, with ROM-hack patching and rewind.
 
 FULL DESCRIPTION
 DS Den is a cozy, ad-free emulator for the DS games you own. Point it at a folder and your
-library fills up with each game's own icon and title. Then just play.
+library fills up with each game's own icon and title. Then just play. Two original games
+come built in, so you can try it the moment you install it.
 
 • Your library, your way: game folders that update themselves, tabs, search, play time,
   and screenshots of where you left off. Games play right where you keep them, so they
-  don't take up extra space.
+  don't take up extra space. Adds .nds files plus .zip and .7z archives.
 • ROM hacks made easy: apply .xdelta, .bps, .ups or .ips patches in a tap. Each hack becomes
   its own game with its own saves, and your original file is never changed.
-• Two screens, your layout: stacked, side by side, one big and one small, or one at a time,
-  with one-tap screen swap. Touch the bottom screen like a stylus.
-• Rewind: tap to jump back up to a minute, or hold to rewind smoothly.
+• Two screens, your layout: stacked when upright, side by side when sideways, one big and one
+  small, or one at a time, with one-tap screen swap. Your finger is the stylus.
+• Rewind: tap to jump back, or hold to rewind smoothly. Your in-game saves are never undone.
 • Instant replay and video recording: save the last 10-60 seconds of play, or record a
-  whole session, and share it.
+  whole session with sound, and share it.
 • 20 save-state slots with screenshots, undo last load, and resume exactly where you left off.
-• Fast-forward and slow motion, Action Replay DS cheats, and import/export of .sav and .dsv saves.
+• Microphone button for games that ask you to blow or shout.
+• Fast-forward, Action Replay DS cheats, and import/export of .sav and .dsv saves.
 • Controllers and keyboards, button themes, and a drag-and-resize button editor.
-• No ads, no tracking, no accounts.
+• Your saves come with you to a new phone through Android backup.
+• No ads, no tracking, no accounts, no internet permission.
+
+Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games,
+local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a
+recent phone to run at full speed.
 
 DS Den is free software under the GNU GPL v3, powered by the open-source melonDS core.
-DS Den does not include any games, BIOS or firmware. Only play games you own.
+Source code: https://github.com/quillandcell-commits/ds-den
+DS Den doesn't include any commercial games, BIOS or firmware. Only play games you own.
 DS Den is not affiliated with or endorsed by Nintendo.
+
+RELEASE NOTES (version 1.0)
+First release. Welcome to the Den!
+
+---------------------------------------------------------------------------
+PLAY CONSOLE ANSWERS
+
+App or game: App.  Category: Tools (it's an emulator, not a game itself).
+Tags: Emulator, Retro games
+
+Contact email: support@quillandcell.com
+Website: https://quillandcell.com
+Privacy policy URL: https://quillandcell.com/ds-den/privacy/
+
+Data safety form:
+  - Does your app collect or share any of the required user data types? NO
+  - (The form then ends: "No data collected", "No data shared".)
+  - Is all of the user data collected by your app encrypted in transit? (not asked when nothing is collected)
+  - Do you provide a way for users to request that their data is deleted? (not asked)
+
+App access: All functionality is available without special access (no login).
+Ads: No, my app does not contain ads.
+Content rating questionnaire: category "Utility, Productivity, Communication, or Other"
+  (not "Game", because the app itself contains no game content except two simple demos).
+  Answer "No" to violence, sexuality, language, drugs, gambling, user interaction/chat,
+  sharing location, and purchases of digital goods. Expected rating: Everyone / PEGI 3.
+Target audience: 13 and over (keeps it out of the "Designed for Families" rules).
+Government app / financial features / health: No.

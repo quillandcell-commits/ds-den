@@ -314,6 +314,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         updateSpeedUi()
         applySkin()
         controls.showRewind = prefs.rewind && (emu?.rewindEnabled ?: false)
+        controls.showMic = prefs.showMicButton
         relayout()
         if (!menuOpen) emu?.setPaused(false)
     }
@@ -355,7 +356,9 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     private fun autoSave() {
         val thread = emu ?: return
         if (!loaded || !prefs.autoResume) return
-        thread.postAndWait {
+        // Runs on the emulation thread without making the screen wait. Commands still queued
+        // when the game closes are always run before the game unloads, so it's never skipped.
+        thread.post {
             thread.saveStateNow(
                 library.statePath(game, GameLibrary.AUTO_SLOT),
                 library.thumbPath(game, GameLibrary.AUTO_SLOT)

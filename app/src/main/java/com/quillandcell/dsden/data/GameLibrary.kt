@@ -98,6 +98,9 @@ class GameLibrary(private val context: Context) {
     val statesDir = File(root, "states").apply { mkdirs() }
     val iconsDir = File(root, "icons").apply { mkdirs() }
     private val indexFile = File(root, "library.json")
+    private val backupFile = File(root, "library.json.bak")
+    /** True if the index couldn't be read: then we never overwrite it (no silent data loss). */
+    @Volatile private var indexBroken = false
 
     val games = mutableListOf<Game>()
 
@@ -111,26 +114,63 @@ class GameLibrary(private val context: Context) {
             synchronized(games) { games.clear() }
             return
         }
-        try {
-            val arr = JSONArray(indexFile.readText())
-            val loaded = (0 until arr.length()).map { Game.fromJson(arr.getJSONObject(it)) }
-            synchronized(games) {
-                games.clear()
-                games.addAll(loaded)
-            }
-        } catch (e: Exception) {
-            // A corrupt index should never brick the app; keep a copy for debugging.
-            indexFile.copyTo(File(root, "library.corrupt.json"), overwrite = true)
+        val loaded = readIndex(indexFile) ?: readIndex(backupFile)?.also {
+            // The main index was damaged; the previous good copy is used and becomes current.
+            try { indexFile.copyTo(File(root, "library.corrupt.json"), overwrite = true) } catch (_: Exception) {}
+            try { backupFile.copyTo(indexFile, overwrite = true) } catch (_: Exception) {}
+        }
+        if (loaded == null) {
+            // Neither copy can be read. Keep them untouched rather than replace them with nothing.
+            try { indexFile.copyTo(File(root, "library.corrupt.json"), overwrite = true) } catch (_: Exception) {}
+            indexBroken = true
+            synchronized(games) { games.clear() }
+            return
+        }
+        indexBroken = false
+        synchronized(games) {
+            games.clear()
+            games.addAll(loaded)
         }
     }
 
+    private fun readIndex(f: File): List<Game>? = try {
+        if (!f.exists()) null else {
+            val arr = JSONArray(f.readText())
+            (0 until arr.length()).map { Game.fromJson(arr.getJSONObject(it)) }
+        }
+    } catch (e: Exception) {
+        null
+    }
+
     @Synchronized
+    /** Writes the index safely: temp file, keep the previous copy as a backup, then swap. */
     fun save() {
         val arr = JSONArray()
-        synchronized(games) { games.forEach { arr.put(it.toJson()) } }
-        val tmp = File(root, "library.json.tmp")
-        tmp.writeText(arr.toString())
-        tmp.renameTo(indexFile)
+        synchronized(games) {
+            // If the index couldn't be read and the library is still empty, writing now would
+            // replace the player's library with nothing. Once they add games, start fresh.
+            if (indexBroken && games.isEmpty()) return
+            games.forEach { arr.put(it.toJson()) }
+        }
+        try {
+            val tmp = File(root, "library.json.tmp")
+            tmp.writeText(arr.toString())
+            if (indexFile.exists()) indexFile.copyTo(backupFile, overwrite = true)
+            if (!tmp.renameTo(indexFile)) {
+                indexFile.writeText(arr.toString())
+                tmp.delete()
+            }
+            indexBroken = false
+        } catch (e: Exception) {
+            // Storage full or unavailable: keep playing; the next save tries again.
+        }
+    }
+
+    /** True if the game's file can still be opened (it may have been moved, or this is a new phone). */
+    fun canOpen(g: Game): Boolean {
+        val fd = openRomFd(g) ?: return false
+        try { ParcelFileDescriptor.adoptFd(fd).close() } catch (_: Exception) {}
+        return true
     }
 
     fun find(id: String): Game? = synchronized(games) { games.firstOrNull { it.id == id } }
@@ -170,11 +210,22 @@ class GameLibrary(private val context: Context) {
 
     /** The demo's library entry, if it has been added. */
     fun demoGame(d: Demo): Game? = synchronized(games) { games.firstOrNull { it.romFile == "demo-${d.file}" } }
+        ?.takeIf { File(romsDir, it.romFile!!).exists() }
 
     /** Copies a bundled demo into roms/ and adds it, or returns it if it's already there. Safe off the main thread. */
+    @Synchronized
     fun addDemo(d: Demo): Game? {
         demoGame(d)?.let { return it }
         val dest = File(romsDir, "demo-${d.file}")
+        // Listed but its file is missing (restored from a backup): just put the file back.
+        synchronized(games) { games.firstOrNull { it.romFile == dest.name } }?.let { listed ->
+            return try {
+                context.assets.open("demos/${d.file}").use { input -> FileOutputStream(dest).use { input.copyTo(it) } }
+                listed
+            } catch (e: Exception) {
+                null
+            }
+        }
         try {
             context.assets.open("demos/${d.file}").use { input -> FileOutputStream(dest).use { input.copyTo(it) } }
             val header = FileInputStream(dest).use { NdsHeader.read(it) }
@@ -197,6 +248,19 @@ class GameLibrary(private val context: Context) {
         sortStable()
         save()
         return demoGame(d)
+    }
+
+    /** True for the bundled demo games. */
+    fun isDemo(g: Game) = g.romFile?.startsWith("demo-") == true
+
+    /** Demo entries still in the library whose file went missing (e.g. after restoring a
+     *  backup on a new phone) get their file copied back. Removed demos stay removed. */
+    @Synchronized
+    fun repairDemos() {
+        for (d in DEMOS) {
+            val listed = synchronized(games) { games.any { it.romFile == "demo-${d.file}" } }
+            if (listed && demoGame(d) == null) addDemo(d)
+        }
     }
 
     /** Adds every demo that isn't in the library yet. Returns how many were added. */
@@ -301,7 +365,20 @@ class GameLibrary(private val context: Context) {
     private fun register(h: NdsHeader, fileName: String, romUri: String?, romFile: String?, id: String = newId()): AddOutcome {
         if (h.dsiOnly) return AddOutcome.DSI_ONLY
         synchronized(games) {
-            if (games.any { !it.isPatched && it.fingerprint == h.fingerprint }) return AddOutcome.DUPLICATE
+            if (games.any { !it.isPatched && it.fingerprint == h.fingerprint }) {
+                // Already in the library. If its file can no longer be opened (moved, or the
+                // library came back from a backup on a new phone), point it, and its ROM hacks,
+                // at this file so saves and play time carry on.
+                var relinked = false
+                for (i in games.indices) {
+                    val g = games[i]
+                    if (g.fingerprint == h.fingerprint && !canOpen(g)) {
+                        games[i] = g.copy(romUri = romUri, romFile = romFile)
+                        relinked = true
+                    }
+                }
+                return if (relinked) AddOutcome.ADDED else AddOutcome.DUPLICATE
+            }
             val game = Game(
                 id = id,
                 name = h.title?.takeIf { it.isNotBlank() } ?: cleanName(fileName),
@@ -542,6 +619,9 @@ class GameLibrary(private val context: Context) {
         patchPath(g)?.delete()
         iconPath(g).delete()
         if (g.romFile != null && synchronized(games) { games.none { sameRom(it, g) } }) File(romsDir, g.romFile).delete()
+        // Folder scans skip files they've already seen. Forget that list, or a removed game
+        // could never come back by scanning its folder again.
+        resetScanMemory()
         save()
     }
 

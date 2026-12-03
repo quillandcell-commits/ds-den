@@ -13,6 +13,16 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("sound", true)
         set(v) = sp.edit().putBoolean("sound", v).apply()
 
+    /** The in-game MIC button (only a few games use the microphone). */
+    var showMicButton: Boolean
+        get() = sp.getBoolean("showMic", true)
+        set(v) = sp.edit().putBoolean("showMic", v).apply()
+
+    /** The two demo games are put in the library once, on first launch. */
+    var demosAdded: Boolean
+        get() = sp.getBoolean("demosAdded", false)
+        set(v) = sp.edit().putBoolean("demosAdded", v).apply()
+
     var haptics: Boolean
         get() = sp.getBoolean("haptics", true)
         set(v) = sp.edit().putBoolean("haptics", v).apply()

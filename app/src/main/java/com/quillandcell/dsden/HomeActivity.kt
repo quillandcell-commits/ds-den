@@ -62,6 +62,24 @@ class HomeActivity : Activity() {
             insets
         }
         setContentView(scroll)
+
+        // The demo games go straight into the library on first launch, so there's something
+        // to play right away. (If the player removes one later, it stays removed.)
+        Thread {
+            val prefs = Prefs(this)
+            if (!prefs.demosAdded) {
+                library.addDemos()
+                prefs.demosAdded = true
+            } else {
+                library.repairDemos()
+            }
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    library.load()
+                    build()
+                }
+            }
+        }.start()
     }
 
     override fun onResume() {
@@ -77,7 +95,8 @@ class HomeActivity : Activity() {
         continueCard()
         actionGrid()
         recentRow()
-        if (library.games.isEmpty()) welcomeSection()
+        // "Add your games" help until the player has games of their own (demos don't count).
+        if (library.games.all { library.isDemo(it) }) welcomeSection()
         demoSection()
         content.addView(Ui.text(this, "${Ui.APP_NAME} doesn't include or download any commercial games. Only play games you own.", 12f, Ui.TEXT_DIM).apply {
             gravity = Gravity.CENTER
@@ -308,7 +327,12 @@ class HomeActivity : Activity() {
 
     /** Two small original games that ship with the app, so there's something to try right away. */
     private fun demoSection() {
-        val missing = library.missingDemos()
+        // Show the demos the player hasn't tried yet. A demo they removed from the library stays gone.
+        val seeded = Prefs(this).demosAdded
+        val missing = GameLibrary.DEMOS.filter { d ->
+            val g = library.demoGame(d)
+            if (g != null) g.lastPlayed == 0L else !seeded
+        }
         if (missing.isEmpty()) return
         sectionTitle("Free demo games")
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -342,7 +366,7 @@ class HomeActivity : Activity() {
             })
         }
         content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
-        content.addView(Ui.text(this, "Made just for ${Ui.APP_NAME}. Tap one to play; it's added to your library.", 12f, Ui.TEXT_DIM).apply {
+        content.addView(Ui.text(this, "Made just for ${Ui.APP_NAME}, and already in your library. Tap one to play.", 12f, Ui.TEXT_DIM).apply {
             setPadding(dp(2), 0, 0, dp(16))
         })
     }

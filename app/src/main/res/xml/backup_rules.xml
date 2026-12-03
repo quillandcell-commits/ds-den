@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: the same small set as cloud backup in data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="file" path="saves/" />
+    <include domain="file" path="cheats/" />
+    <include domain="file" path="icons/" />
+    <include domain="file" path="library.json" />
+    <include domain="file" path="library.json.bak" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

@@ -36,7 +36,16 @@ class CheatStore(context: Context, gameId: String) {
         for (c in cheats) {
             arr.put(JSONObject().put("name", c.name).put("code", c.code).put("enabled", c.enabled).put("valid", c.valid))
         }
-        file.writeText(arr.toString())
+        try {
+            val tmp = File(file.path + ".tmp")
+            tmp.writeText(arr.toString())
+            if (!tmp.renameTo(file)) {
+                file.writeText(arr.toString())
+                tmp.delete()
+            }
+        } catch (_: Exception) {
+            // Storage full: the cheats stay as they are in memory for this session.
+        }
     }
 
     val enabledCheats get() = cheats.filter { it.enabled }
