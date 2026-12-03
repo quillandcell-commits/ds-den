@@ -13,6 +13,9 @@ DS Den is a cozy, ad-free emulator for the DS games you own. Point it at a folde
 library fills up with each game's own icon and title. Then just play. Two original games
 come built in, so you can try it the moment you install it.
 
+Launch price: $0.99 for a limited time. One purchase, everything included: no ads,
+no subscriptions, no in-app purchases, ever.
+
 • Your library, your way: game folders that update themselves, tabs, search, play time,
   and screenshots of where you left off. Games play right where you keep them, so they
   don't take up extra space. Adds .nds files plus .zip and .7z archives.
@@ -28,7 +31,7 @@ come built in, so you can try it the moment you install it.
 • Fast-forward, Action Replay DS cheats, and import/export of .sav and .dsv saves.
 • Controllers and keyboards, button themes, and a drag-and-resize button editor.
 • Your saves come with you to a new phone through Android backup.
-• No ads, no tracking, no accounts, no internet permission.
+• One-time purchase. No ads, no subscriptions, no tracking, no accounts, no internet permission.
 
 Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games,
 local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a
@@ -41,6 +44,20 @@ DS Den is not affiliated with or endorsed by Nintendo.
 
 RELEASE NOTES (version 1.0)
 First release. Welcome to the Den!
+
+---------------------------------------------------------------------------
+PRICING PLAN
+- One paid app. No free version, no trial, no in-app purchases (Google's billing code
+  can't go in a GPL app, and a single listing keeps things simple).
+- Set it as PAID before the first release. Google never lets a free app become paid later.
+- Launch: $0.99 (US) for about 2-4 weeks. Then raise it to $3.99.
+- Play Console > Monetize > Products > App pricing: enter $0.99 and let Google convert
+  it for other countries.
+- When you raise the price: change it to $3.99 in the same place, and delete the
+  "Launch price: $0.99 for a limited time" paragraph from the full description at the
+  same time. People who already bought keep the app and all updates.
+- A paid app needs a payments (merchant) profile on the Play account: set it up on the
+  Quill and Cell LLC account before creating the app.
 
 ---------------------------------------------------------------------------
 PLAY CONSOLE ANSWERS
@@ -63,6 +80,7 @@ Ads: No, my app does not contain ads.
 Content rating questionnaire: category "Utility, Productivity, Communication, or Other"
   (not "Game", because the app itself contains no game content except two simple demos).
   Answer "No" to violence, sexuality, language, drugs, gambling, user interaction/chat,
-  sharing location, and purchases of digital goods. Expected rating: Everyone / PEGI 3.
+  sharing location, and purchases of digital goods (the app price itself doesn't count;
+  there are no in-app purchases). Expected rating: Everyone / PEGI 3.
 Target audience: 13 and over (keeps it out of the "Designed for Families" rules).
 Government app / financial features / health: No.
