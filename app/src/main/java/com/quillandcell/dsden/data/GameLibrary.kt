@@ -95,6 +95,8 @@ class GameLibrary(private val context: Context) {
     val romsDir = File(root, "roms").apply { mkdirs() }
     val patchesDir = File(root, "patches").apply { mkdirs() }
     val savesDir = File(root, "saves").apply { mkdirs() }
+    /** The save that was replaced by a save import (not in cloud backup, to stay under its size limit). */
+    val saveBackupsDir = File(root, "save-backups").apply { mkdirs() }
     val statesDir = File(root, "states").apply { mkdirs() }
     val iconsDir = File(root, "icons").apply { mkdirs() }
     private val indexFile = File(root, "library.json")
@@ -110,7 +112,7 @@ class GameLibrary(private val context: Context) {
 
     /** Background imports change [games] while holding its lock; everything else does too. */
     fun load() {
-        if (!indexFile.exists()) {
+        if (!indexFile.exists() && !backupFile.exists()) {
             synchronized(games) { games.clear() }
             return
         }
@@ -460,6 +462,10 @@ class GameLibrary(private val context: Context) {
      * the user removed from the library is not added back. Safe on a background thread.
      */
     fun scanFolder(treeUri: Uri): ImportResult {
+        // Access to a folder doesn't carry over to a new phone (the folder list does, via backup).
+        // Say so, instead of quietly finding nothing, so the player knows to add it again.
+        val held = context.contentResolver.persistedUriPermissions.any { it.uri == treeUri && it.isReadPermission }
+        if (!held) throw SecurityException("No longer allowed to read $treeUri")
         val seen = HashSet<String>()
         if (scannedFile.exists()) seen.addAll(scannedFile.readLines())
         val found = ArrayList<Pair<String, Uri>>()
@@ -505,8 +511,9 @@ class GameLibrary(private val context: Context) {
                     out.add(key to DocumentsContract.buildDocumentUriUsingTree(treeUri, id))
                 }
             }
-        } catch (_: Exception) {
-            return
+        } catch (e: Exception) {
+            if (depth == 0) throw e // the folder itself can't be read: report it
+            return                  // one unreadable subfolder: skip it, keep the rest
         }
         for (d in dirs) walk(treeUri, d, depth + 1, seen, out)
     }
@@ -529,6 +536,26 @@ class GameLibrary(private val context: Context) {
         val valid = magic.startsWith("PATCH") || magic.startsWith("UPS1") || magic.startsWith("BPS1") ||
             (header[0] == 0xD6.toByte() && header[1] == 0xC3.toByte() && header[2] == 0xC4.toByte())
         require(valid) { "That file doesn't look like a valid patch." }
+
+        // Same hack re-applied after its patch file went missing (e.g. restored from a backup on
+        // a new phone): put the patch back into the existing entry so its save and play time return.
+        val orphan = synchronized(games) {
+            games.firstOrNull {
+                it.isPatched && it.fingerprint == base.fingerprint && it.name == cleanName(name) &&
+                    patchPath(it)?.exists() != true
+            }
+        }
+        if (orphan != null) {
+            val restored = File(patchesDir, "${orphan.id}.$ext")
+            context.contentResolver.openInputStream(uri)!!.use { input -> restored.outputStream().use { input.copyTo(it) } }
+            val fixed = orphan.copy(patchFile = restored.name, romUri = base.romUri, romFile = base.romFile)
+            synchronized(games) {
+                val i = games.indexOf(orphan)
+                if (i >= 0) games[i] = fixed
+            }
+            save()
+            return fixed
+        }
 
         val id = newId()
         val dest = File(patchesDir, "$id.$ext")
@@ -575,7 +602,7 @@ class GameLibrary(private val context: Context) {
         require(bytes.isNotEmpty()) { "That file is empty." }
         val data = stripDesmumeFooter(bytes)
         val target = savePath(g)
-        if (target.exists()) target.copyTo(File(savesDir, "${g.id}.sav.bak"), overwrite = true)
+        if (target.exists()) target.copyTo(File(saveBackupsDir, "${g.id}.sav"), overwrite = true)
         target.writeBytes(data)
         // The quick-resume state holds the old in-game memory; drop it so the game boots from the new save.
         statePath(g, AUTO_SLOT).delete()
@@ -615,13 +642,11 @@ class GameLibrary(private val context: Context) {
         CheatStore.deleteFor(context, g.id)
         deleteStates(g)
         savePath(g).delete()
-        File(savesDir, "${g.id}.sav.bak").delete()
+        File(saveBackupsDir, "${g.id}.sav").delete()
+        File(savesDir, "${g.id}.sav.bak").delete() // older versions kept it here
         patchPath(g)?.delete()
         iconPath(g).delete()
         if (g.romFile != null && synchronized(games) { games.none { sameRom(it, g) } }) File(romsDir, g.romFile).delete()
-        // Folder scans skip files they've already seen. Forget that list, or a removed game
-        // could never come back by scanning its folder again.
-        resetScanMemory()
         save()
     }
 

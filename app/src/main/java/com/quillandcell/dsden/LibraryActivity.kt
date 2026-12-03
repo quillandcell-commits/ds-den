@@ -676,6 +676,9 @@ class LibraryActivity : Activity() {
         val inFolder = synchronized(library.games) { library.games.filter { it.romUri?.startsWith(prefix) == true } }
         fun drop(alsoGames: Boolean) {
             prefs.romFolders = prefs.romFolders - folder
+            // Folder scans skip files they've seen before (so a game you removed doesn't keep
+            // coming back). Removing the folder starts fresh: adding it again finds every game.
+            library.resetScanMemory()
             if (alsoGames || inFolder.isEmpty()) {
                 inFolder.forEach { library.remove(it) }
                 try {

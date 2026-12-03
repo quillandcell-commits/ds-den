@@ -158,6 +158,12 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         registerBack()
 
         NativeCore.nativeInit(filesDir.absolutePath)
+        if (game.isPatched && library.patchPath(game)?.exists() != true) {
+            showFatal("This ROM hack's patch file is missing (this happens after moving to a new phone). " +
+                "In your library, long-press the original game, choose \u201cApply ROM-hack patch\u201d and pick the same " +
+                "patch file: this hack and its save will come back.")
+            return
+        }
         val fd = library.openRomFd(game)
         if (fd == null) {
             showFatal("The game file couldn't be opened. It may have been moved, renamed or deleted. " +

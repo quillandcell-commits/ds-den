@@ -114,9 +114,13 @@ class EmulatorThread(
         val ok = NativeCore.nativeSaveState(state.absolutePath)
         if (ok) {
             bitmap?.let { bmp ->
+                // Temp file + rename, so the library never shows a half-written picture.
+                val tmp = File(thumb.path + ".tmp")
                 try {
-                    FileOutputStream(thumb).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    FileOutputStream(tmp).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    if (!tmp.renameTo(thumb)) tmp.delete()
                 } catch (_: Exception) {
+                    tmp.delete()
                 }
             }
         }
@@ -237,10 +241,12 @@ class EmulatorThread(
     fun undoLoadNow(undo: File): Boolean {
         if (!undo.exists()) return false
         val swap = File(undo.parentFile, undo.name + ".swap")
-        NativeCore.nativeSaveState(swap.absolutePath)
+        // Keep the current moment so the undo can be undone. If that save fails (e.g. storage
+        // full), leave the undo file as it is rather than replace it with a broken one.
+        val saved = NativeCore.nativeSaveState(swap.absolutePath) && swap.length() > 0
         val ok = NativeCore.nativeLoadState(undo.absolutePath)
         if (ok) {
-            swap.renameTo(undo)
+            if (saved) swap.renameTo(undo) else swap.delete()
             afterJump()
         } else {
             swap.delete()

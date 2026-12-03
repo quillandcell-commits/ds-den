@@ -140,6 +140,26 @@ class SettingsActivity : Activity() {
                 }
             }.start()
         }
+        row("Contact support", AppInfo.SUPPORT_EMAIL) {
+            val body = "\n\n---\n${Ui.APP_NAME} $version · Android ${android.os.Build.VERSION.RELEASE} · " +
+                "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+            val intent = android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:"))
+                .putExtra(android.content.Intent.EXTRA_EMAIL, arrayOf(AppInfo.SUPPORT_EMAIL))
+                .putExtra(android.content.Intent.EXTRA_SUBJECT, "${Ui.APP_NAME} support")
+                .putExtra(android.content.Intent.EXTRA_TEXT, body)
+            try {
+                startActivity(intent)
+            } catch (_: Exception) {
+                showText("Contact support", "Email us at ${AppInfo.SUPPORT_EMAIL}")
+            }
+        }
+        row("Privacy policy", "${Ui.APP_NAME} collects no personal data. Tap to read the policy.") {
+            try {
+                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.PRIVACY_URL)))
+            } catch (_: Exception) {
+                showText("Privacy policy", AppInfo.PRIVACY_URL)
+            }
+        }
         row("Source code", "${Ui.APP_NAME} is free software under the GNU GPL v3. Tap to get the source code.") {
             try {
                 startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.SOURCE_URL)))
