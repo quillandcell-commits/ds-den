@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Disc Den: a console-grey "den" with a glowing round lid window, power dots, four face
+     buttons (generic coloured dots, deliberately NOT any console maker's symbols), a door,
+     and pixel smoke from the chimney. Original artwork, after Craig's sketch. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="52" android:pivotY="48" android:scaleX="0.78" android:scaleY="0.78" android:translateX="2" android:translateY="6">
+        <path android:fillColor="#CDD3DE" android:pathData="M54,21 L82.5,44.5 Q84.8,46.6 82.2,47.6 L76,47.6 L76,82 Q76,86 72,86 L36,86 Q32,86 32,82 L32,47.6 L25.8,47.6 Q23.2,46.6 25.5,44.5 Z"/>
+        <path android:fillColor="#CDD3DE" android:pathData="M66,26 h6.5 v11.5 l-6.5,-5.4 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M41.8,57 a12.2,12.2 0 1,0 24.4,0 a12.2,12.2 0 1,0 -24.4,0 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M44.6,57 a9.4,9.4 0 1,0 18.8,0 a9.4,9.4 0 1,0 -18.8,0 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M49.5,86 L49.5,78.5 A4.5,4.5 0 0,1 58.5,78.5 L58.5,86 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M55.85,82.6 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M37.1,73.5 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M43.1,73.5 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 Z"/>
+        <path android:fillColor="#3FA6A0" android:pathData="M63.4,69.2 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z"/>
+        <path android:fillColor="#E2736A" android:pathData="M67.9,73.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z"/>
+        <path android:fillColor="#5470C8" android:pathData="M63.4,77.8 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M58.9,73.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M74.5,18.5 h3.2 v3.2 h-3.2 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M70.8,13.2 h2.6 v2.6 h-2.6 Z"/>
+        <path android:fillColor="#E9A531" android:pathData="M75.6,8.8 h2 v2 h-2 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M53.1,47.6 h1.8 v18.8 h-1.8 Z"/>
+        <path android:fillColor="#171A42" android:pathData="M44.6,56.1 h18.8 v1.8 h-18.8 Z"/>
+    </group>
+</vector>

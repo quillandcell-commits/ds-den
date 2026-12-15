@@ -122,6 +122,12 @@ class SettingsActivity : Activity() {
         slider("Touch controls opacity", prefs.controlsOpacity) { prefs.controlsOpacity = it }
         row("Controller & keyboard buttons", "Face buttons match by position, like a real DS: right = A, bottom = B, top = X, left = Y. Left stick click opens the menu, right stick click toggles fast-forward. The bottom screen always works by touch. Keyboard: arrows, X = A, Z = B, S = X, A = Y, Q/W = L/R, Enter = Start, Backspace = Select.") {}
 
+        val denRows = com.quillandcell.dsden.den.DenFamily.settingsRows(this, Ui.denStyle)
+        if (denRows.isNotEmpty()) {
+            section("More from the Den")
+            denRows.forEach { list.addView(it) }
+        }
+
         section("About")
         val version = try {
             packageManager.getPackageInfo(packageName, 0).versionName

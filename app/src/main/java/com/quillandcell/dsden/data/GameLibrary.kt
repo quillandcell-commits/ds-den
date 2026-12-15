@@ -34,7 +34,9 @@ data class Game(
     val gameCode: String,
     val addedAt: Long,
     var lastPlayed: Long = 0,
-    var playSeconds: Long = 0
+    var playSeconds: Long = 0,
+    /** For patched entries: CRC32 of the patch file, used to reconnect it after a phone move. */
+    val patchCrc: Long = 0
 ) {
     val isPatched get() = patchFile != null
 
@@ -46,6 +48,7 @@ data class Game(
         put("baseName", baseName ?: JSONObject.NULL)
         put("platform", platform); put("fp", fingerprint); put("code", gameCode); put("addedAt", addedAt)
         put("lastPlayed", lastPlayed); put("playSeconds", playSeconds)
+        if (patchCrc != 0L) put("pcrc", patchCrc)
     }
 
     companion object {
@@ -63,7 +66,8 @@ data class Game(
             gameCode = o.optString("code", ""),
             addedAt = o.optLong("addedAt", 0),
             lastPlayed = o.optLong("lastPlayed", 0),
-            playSeconds = o.optLong("playSeconds", 0)
+            playSeconds = o.optLong("playSeconds", 0),
+            patchCrc = o.optLong("pcrc", 0)
         )
     }
 }
@@ -536,19 +540,32 @@ class GameLibrary(private val context: Context) {
         val valid = magic.startsWith("PATCH") || magic.startsWith("UPS1") || magic.startsWith("BPS1") ||
             (header[0] == 0xD6.toByte() && header[1] == 0xC3.toByte() && header[2] == 0xC4.toByte())
         require(valid) { "That file doesn't look like a valid patch." }
+        val crc = java.util.zip.CRC32().also { c ->
+            context.contentResolver.openInputStream(uri)!!.use { input ->
+                val buf = ByteArray(1 shl 16)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    c.update(buf, 0, n)
+                }
+            }
+        }.value
 
         // Same hack re-applied after its patch file went missing (e.g. restored from a backup on
         // a new phone): put the patch back into the existing entry so its save and play time return.
+        // Matched by the patch file's contents first, so a hack the user renamed still reconnects;
+        // falls back to the name for entries made before the CRC was stored.
         val orphan = synchronized(games) {
-            games.firstOrNull {
-                it.isPatched && it.fingerprint == base.fingerprint && it.name == cleanName(name) &&
-                    patchPath(it)?.exists() != true
+            val missing = games.filter {
+                it.isPatched && it.fingerprint == base.fingerprint && patchPath(it)?.exists() != true
             }
+            missing.firstOrNull { it.patchCrc != 0L && it.patchCrc == crc }
+                ?: missing.firstOrNull { it.patchCrc == 0L && it.name == cleanName(name) }
         }
         if (orphan != null) {
             val restored = File(patchesDir, "${orphan.id}.$ext")
             context.contentResolver.openInputStream(uri)!!.use { input -> restored.outputStream().use { input.copyTo(it) } }
-            val fixed = orphan.copy(patchFile = restored.name, romUri = base.romUri, romFile = base.romFile)
+            val fixed = orphan.copy(patchFile = restored.name, romUri = base.romUri, romFile = base.romFile, patchCrc = crc)
             synchronized(games) {
                 val i = games.indexOf(orphan)
                 if (i >= 0) games[i] = fixed
@@ -572,7 +589,8 @@ class GameLibrary(private val context: Context) {
             platform = base.platform,
             fingerprint = base.fingerprint,
             gameCode = base.gameCode,
-            addedAt = System.currentTimeMillis()
+            addedAt = System.currentTimeMillis(),
+            patchCrc = crc
         )
         iconPath(base).takeIf { it.exists() }?.copyTo(iconPath(game), overwrite = true)
         synchronized(games) { games.add(game) }

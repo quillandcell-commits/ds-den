@@ -31,3 +31,7 @@ demos/*/out/
 
 # Signed release outputs (APK/AAB): uploaded to Play, never to GitHub
 app/release/
+
+# Screenshot scratch (raw captures, logs, UI dumps)
+store-assets/screenshots/raw/
+store-assets/shoot/probe.bat

@@ -1,0 +1,5 @@
+sh settings put system user_rotation 0
+sh settings put system accelerometer_rotation 1
+sh am broadcast -a com.android.systemui.demo -e command exit
+sh rm -rf /sdcard/dsshoot /data/local/tmp/a1b2c3d4e5f6.ips /data/local/tmp/b2c3d4e5f6a7.ips /data/local/tmp/c0ffee000001.nds /data/local/tmp/c0ffee000002.nds /data/local/tmp/library.json
+sh reboot -p

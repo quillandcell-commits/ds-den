@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original artwork: a cozy house-shaped handheld with a window screen, a door and chimney smoke. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.95" android:scaleY="0.95">
+        <!-- pixel smoke -->
+        <path android:fillColor="#E8B24A"
+            android:pathData="M69.5,16 h3 v3 h-3 z M74,11.5 h2.6 v2.6 h-2.6 z M78,7.5 h2.2 v2.2 h-2.2 z" />
+        <!-- chimney -->
+        <path android:fillColor="#5EBCB2" android:pathData="M64,22 h7 v12 l-7,-4.5 z" />
+        <!-- house body -->
+        <path android:fillColor="#5EBCB2"
+            android:pathData="M54,19 L82,38 Q84.5,40 81.5,40 H78.5 V84 Q78.5,88 74.5,88 H33.5 Q29.5,88 29.5,84 V40 H26.5 Q23.5,40 26,38 Z" />
+        <!-- screen / window -->
+        <path android:fillColor="#161B3D"
+            android:pathData="M38,44 H70 Q72,44 72,46 V64 Q72,66 70,66 H38 Q36,66 36,64 V46 Q36,44 38,44 Z" />
+        <path android:fillColor="#E8B24A" android:pathData="M41,47.5 H67 V62.5 H41 Z" />
+        <path android:fillColor="#161B3D" android:pathData="M53.2,47.5 H54.8 V62.5 H53.2 Z M41,54.2 H67 V55.8 H41 Z" />
+        <!-- d-pad -->
+        <path android:fillColor="#161B3D"
+            android:pathData="M37.5,71 H41 V67.5 H44 V71 H47.5 V74 H44 V77.5 H41 V74 H37.5 Z" />
+        <!-- buttons -->
+        <path android:fillColor="#E8B24A"
+            android:pathData="M61.2,73.5 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0 Z M68.2,71 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0 Z" />
+        <!-- door -->
+        <path android:fillColor="#161B3D" android:pathData="M48.5,88 V79.5 Q48.5,74 54,74 Q59.5,74 59.5,79.5 V88 Z" />
+        <path android:fillColor="#E8B24A" android:pathData="M56.4,82 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 Z" />
+    </group>
+</vector>

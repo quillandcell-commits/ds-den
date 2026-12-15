@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16-Bit Den logo: a cozy little house (the "den") with a game controller in the window.
+     Original artwork for Quill and Cell LLC; no console logos or trade dress. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- chimney -->
+    <path android:fillColor="#B9A7F5" android:pathData="M67,34h7v13h-7z" />
+    <!-- roof -->
+    <path android:fillColor="#B9A7F5" android:strokeColor="#B9A7F5" android:strokeWidth="4"
+        android:strokeLineJoin="round" android:pathData="M29,52L54,31L79,52Z" />
+    <!-- house body -->
+    <path android:fillColor="#FFF4E0"
+        android:pathData="M37,50H71Q75,50 75,54V77Q75,81 71,81H37Q33,81 33,77V54Q33,50 37,50Z" />
+    <!-- controller -->
+    <path android:fillColor="#2B1B4A"
+        android:pathData="M45,57H63A8,8.5 0 0,1 63,74H45A8,8.5 0 0,1 45,57Z" />
+    <!-- d-pad -->
+    <path android:fillColor="#FFF4E0" android:pathData="M41.5,64.2h9v3h-9z" />
+    <path android:fillColor="#FFF4E0" android:pathData="M44.5,61.2h3v9h-3z" />
+    <!-- face buttons -->
+    <path android:fillColor="#F2B8C6" android:pathData="M60.2,62.4a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0z" />
+    <path android:fillColor="#B9A7F5" android:pathData="M63.6,65.7a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0z" />
+    <path android:fillColor="#F2B8C6" android:pathData="M60.2,69.0a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0z" />
+    <path android:fillColor="#B9A7F5" android:pathData="M56.8,65.7a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0z" />
+</vector>

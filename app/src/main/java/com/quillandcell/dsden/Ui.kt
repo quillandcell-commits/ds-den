@@ -28,6 +28,11 @@ object Ui {
     /** Dark text reads better than white on the orange accent. */
     val ON_ACCENT = Color.parseColor("#2A1405")
 
+    /** Colors for the shared "More from the Den" section (den/DenFamily.kt). */
+    val denStyle get() = com.quillandcell.dsden.den.DenFamily.Style(
+        surface = SURFACE, text = TEXT, textDim = TEXT_DIM, accent = ACCENT, onAccent = ON_ACCENT
+    )
+
     fun Context.dp(v: Float): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, resources.displayMetrics).toInt()
 

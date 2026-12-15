@@ -98,6 +98,7 @@ class HomeActivity : Activity() {
         // "Add your games" help until the player has games of their own (demos don't count).
         if (library.games.all { library.isDemo(it) }) welcomeSection()
         demoSection()
+        denSection()
         content.addView(Ui.text(this, "${Ui.APP_NAME} doesn't include or download any commercial games. Only play games you own.", 12f, Ui.TEXT_DIM).apply {
             gravity = Gravity.CENTER
             setPadding(dp(12), dp(28), dp(12), 0)
@@ -386,6 +387,14 @@ class HomeActivity : Activity() {
         val i = Intent(this, LibraryActivity::class.java)
         if (action != null) i.putExtra(LibraryActivity.EXTRA_ACTION, action)
         startActivity(i)
+    }
+
+    // ---------------------------------------------------------------- more from the den
+
+    /** The shared "More from the Den" row of sister apps (hidden in release builds until one is listed). */
+    private fun denSection() {
+        val section = com.quillandcell.dsden.den.DenFamily.homeSection(this, Ui.denStyle) ?: return
+        content.addView(section, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
     }
 
     // ---------------------------------------------------------------- helpers
