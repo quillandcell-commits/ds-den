@@ -10,6 +10,7 @@
     <queries>
         <package android:name="com.quillandcell.cartridgeden" />
         <package android:name="com.quillandcell.bitden" />
+        <package android:name="com.quillandcell.megaden" />
         <package android:name="com.quillandcell.den64" />
         <package android:name="com.quillandcell.discden" />
     </queries>

@@ -49,10 +49,11 @@ object DenFamily {
 
     val APPS = listOf(
         DenApp("cartden", "com.quillandcell.cartridgeden", "Cartridge Den", "Plays your .gba, .gbc and .gb games", listed = true),
-        DenApp("dsden", "com.quillandcell.dsden", "DS Den", "Plays your .nds dual-screen games", listed = false),
-        DenApp("bitden", "com.quillandcell.bitden", "16-Bit Den", "Plays your .sfc and .smc games", listed = false),
-        DenApp("den64", "com.quillandcell.den64", "Den64", "Plays your .z64, .n64 and .v64 games", listed = false),
-        DenApp("discden", "com.quillandcell.discden", "Disc Den", "Plays your .cue, .chd and .pbp disc games", listed = false)
+        DenApp("dsden", "com.quillandcell.dsden", "DS Den", "Plays your .nds dual-screen games", listed = true),
+        DenApp("bitden", "com.quillandcell.bitden", "16-Bit Den", "Plays your .sfc and .smc games", listed = true),
+        DenApp("megaden", "com.quillandcell.megaden", "Mega Den", "Plays your .md, .gen and .smd games", listed = true),
+        DenApp("den64", "com.quillandcell.den64", "Den64", "Plays your .z64, .n64 and .v64 games", listed = true),
+        DenApp("discden", "com.quillandcell.discden", "Disc Den", "Plays your .cue, .chd and .pbp disc games", listed = true)
     )
 
     /** Colors so each app can match its own theme. */

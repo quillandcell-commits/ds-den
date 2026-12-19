@@ -1,19 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Den64 mark: a little "den" (house) with an analog stick as its doorway. Original artwork. -->
+<!-- Den64 mark: a lit-up den (house) built like a 64-bit-era controller: stick, buttons, a
+     four-colour band under the roof and pixel smoke. Original artwork for Quill and Cell LLC,
+     from Craig's concept; no console logos. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- roof -->
-    <path android:fillColor="#FFB547"
-        android:pathData="M54,28 L81,50 Q83,52 80.5,53.5 L76,53.5 L76,50.5 L54,33 L32,50.5 L32,53.5 L27.5,53.5 Q25,52 27,50 Z" />
-    <!-- body -->
-    <path android:fillColor="#FFB547"
-        android:pathData="M35,50 L54,35 L73,50 L73,76 Q73,80 69,80 L39,80 Q35,80 35,76 Z" />
-    <!-- stick well -->
-    <path android:fillColor="#1B2A49"
-        android:pathData="M54,52 a13,13 0 1,1 -0.01,0 Z" />
-    <!-- stick shaft + knob -->
-    <path android:fillColor="#FFE3A3" android:pathData="M51.5,58 h5 v8 h-5 Z" />
-    <path android:fillColor="#FFE3A3" android:pathData="M54,52.5 a7,7 0 1,1 -0.01,0 Z" />
-    <path android:fillColor="#FFB547" android:pathData="M54,55.5 a3,3 0 1,1 -0.01,0 Z" />
+    <path android:fillColor="#EDB447" android:pathData="M70.12,26.86H71.62V28.36H70.12Z" />
+    <path android:fillColor="#EDB447" android:pathData="M67.47,29.51H69.25V31.33H67.47Z" />
+    <path android:fillColor="#EDB447" android:pathData="M64.47,32.59H66.44V34.57H64.47Z" />
+    <path android:fillColor="#3543AE" android:pathData="M60.72,36.66H65.45V45.23H60.72Z" />
+    <path android:fillColor="#3543AE" android:pathData="M54.0,34.64L73.16,47.92Q73.87,48.71 72.68,48.71L35.32,48.71Q34.13,48.71 34.84,47.92Z" />
+    <path android:fillColor="#D82529" android:pathData="M37.61,48.71H45.82V49.89H37.61Z" />
+    <path android:fillColor="#2F6DE0" android:pathData="M45.82,48.71H54.04V49.89H45.82Z" />
+    <path android:fillColor="#1AA74F" android:pathData="M54.04,48.71H62.22V49.89H54.04Z" />
+    <path android:fillColor="#F0B90F" android:pathData="M62.22,48.71H70.47V49.89H62.22Z" />
+    <path android:fillColor="#868C9C" android:pathData="M37.61,49.89H70.47V79.08A1.9,1.9 0 0 1 68.58,80.98H39.5A1.9,1.9 0 0 1 37.61,79.08Z" />
+    <path android:fillColor="#141640" android:pathData="M42.980000000000004,51.39H65.06A1.03,1.03 0 0 1 66.09,52.42V65.06A1.03,1.03 0 0 1 65.06,66.09H42.980000000000004A1.03,1.03 0 0 1 41.95,65.06V52.42A1.03,1.03 0 0 1 42.980000000000004,51.39Z" />
+    <path android:fillColor="#EDB447" android:pathData="M45.27,53.72H53.49V58.27H45.27Z" />
+    <path android:fillColor="#EDB447" android:pathData="M54.51,53.72H62.81V58.27H54.51Z" />
+    <path android:fillColor="#EDB447" android:pathData="M45.27,59.25H53.49V63.8H45.27Z" />
+    <path android:fillColor="#EDB447" android:pathData="M54.51,59.25H62.81V63.8H54.51Z" />
+    <path android:fillColor="#141640" android:pathData="M40.45,71.62A3.56,3.56 0 1 0 47.57,71.62A3.56,3.56 0 1 0 40.45,71.62Z" />
+    <path android:fillColor="#484C6A" android:pathData="M41.76,71.62A2.25,2.25 0 1 0 46.26,71.62A2.25,2.25 0 1 0 41.76,71.62Z" />
+    <path android:fillColor="#363A55" android:pathData="M42.23,71.62A1.78,1.78 0 1 0 45.79,71.62A1.78,1.78 0 1 0 42.23,71.62Z" />
+    <path android:fillColor="#141640" android:pathData="M50.33,80.98V74.07Q50.33,71.5 54.04,71.5Q57.75,71.5 57.75,74.07V80.98Z" />
+    <path android:fillColor="#EDB447" android:pathData="M55.66,76.87A0.59,0.59 0 1 0 56.84,76.87A0.59,0.59 0 1 0 55.66,76.87Z" />
+    <path android:fillColor="#1E78F0" android:pathData="M58.98,71.81A1.34,1.34 0 1 0 61.66,71.81A1.34,1.34 0 1 0 58.98,71.81Z" />
+    <path android:fillColor="#18C058" android:pathData="M61.63,74.5A1.34,1.34 0 1 0 64.31,74.5A1.34,1.34 0 1 0 61.63,74.5Z" />
+    <path android:fillColor="#EDB447" android:pathData="M65.02,68.61A0.95,0.95 0 1 0 66.92,68.61A0.95,0.95 0 1 0 65.02,68.61Z" />
+    <path android:fillColor="#EDB447" android:pathData="M63.16,70.47A0.95,0.95 0 1 0 65.06,70.47A0.95,0.95 0 1 0 63.16,70.47Z" />
+    <path android:fillColor="#EDB447" android:pathData="M66.88,70.47A0.95,0.95 0 1 0 68.78,70.47A0.95,0.95 0 1 0 66.88,70.47Z" />
+    <path android:fillColor="#EDB447" android:pathData="M65.02,72.37A0.95,0.95 0 1 0 66.92,72.37A0.95,0.95 0 1 0 65.02,72.37Z" />
 </vector>

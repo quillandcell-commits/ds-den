@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mega Den logo: the Den house in glossy console black with a red roof and speed stripes,
+     and a curvy three-button pad in the window (three plain round buttons in an arc).
+     Original artwork for Quill and Cell LLC; no console logos, wordmarks or trade dress. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- chimney -->
+    <path android:fillColor="#E53935" android:pathData="M67,33h7v14h-7z" />
+    <!-- roof -->
+    <path android:fillColor="#E53935" android:strokeColor="#E53935" android:strokeWidth="4"
+        android:strokeLineJoin="round" android:pathData="M28,52L54,30L80,52Z" />
+    <!-- house body (console black) -->
+    <path android:fillColor="#2B2B33"
+        android:pathData="M37,50H71Q75,50 75,54V78Q75,82 71,82H37Q33,82 33,78V54Q33,50 37,50Z" />
+    <!-- speed stripes -->
+    <path android:fillColor="#E53935" android:pathData="M33,75h42v2.2h-42z" />
+    <path android:fillColor="#9E9EAA" android:pathData="M33,78.6h42v1.2h-42z" />
+    <!-- controller: rounded, wider in the middle -->
+    <path android:fillColor="#F4F1EA"
+        android:pathData="M44,55H64Q71,55 71,62.5Q71,71 64,71Q59,71 57,67.5H51Q49,71 44,71Q37,71 37,62.5Q37,55 44,55Z" />
+    <!-- d-pad (round plate + cross) -->
+    <path android:fillColor="#2B2B33" android:pathData="M40.2,62.8a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0z" />
+    <path android:fillColor="#F4F1EA" android:pathData="M41.6,62h6.4v1.6h-6.4z" />
+    <path android:fillColor="#F4F1EA" android:pathData="M44,59.6h1.6v6.4h-1.6z" />
+    <!-- three face buttons in an arc -->
+    <path android:fillColor="#2B2B33" android:pathData="M56.0,65.2a2.1,2.1 0 1,0 4.2,0a2.1,2.1 0 1,0 -4.2,0z" />
+    <path android:fillColor="#2B2B33" android:pathData="M60.4,62.6a2.1,2.1 0 1,0 4.2,0a2.1,2.1 0 1,0 -4.2,0z" />
+    <path android:fillColor="#E53935" android:pathData="M64.8,60.0a2.1,2.1 0 1,0 4.2,0a2.1,2.1 0 1,0 -4.2,0z" />
+</vector>
