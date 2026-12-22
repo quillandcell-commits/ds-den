@@ -1,0 +1,46 @@
+DS Den – Play Console Data safety answers (version 1.1.0 and later)
+
+Why this changes: version 1.1.0 can download cover art. To do that, the phone sends a game's
+name (in an image URL) to GitHub's servers. Google counts anything sent off the device as
+"collected", even if it goes to a third party and never to us, so the form no longer says
+"No data collected". Nothing is shared with us, and the feature is optional.
+
+DATA COLLECTION AND SECURITY
+1. Does your app collect or share any of the required user data types?          YES   (was: No)
+2. Is all of the user data collected by your app encrypted in transit?          YES   (HTTPS only)
+3. Do you provide a way for users to request that their data is deleted?        NO
+   (We never receive or store it. In the app, "Clear cover cache" deletes the downloaded
+   covers, and turning off "Download cover art" stops all requests.)
+
+DATA TYPES – tick only this one:
+   Files and docs  ->  "Files and docs"   (Google's description: your files or information
+                                          about them, such as file names)
+   Everything else: not collected (no location, personal info, financial info, health,
+   messages, photos/videos, audio, contacts, calendar, app activity, web browsing,
+   app info/performance, or device/other IDs).
+
+FILES AND DOCS – the questions Play asks:
+   Is this data collected, shared, or both?     Collected   (not "Shared": it goes only to the
+                                                image host to fetch the picture the user asked
+                                                for, and to no one else)
+   Is this data processed ephemerally?          Yes   (the app sends it in a single request and
+                                                keeps nothing; it is not stored by us)
+   Is this data required, or can users choose?  Users can choose whether this data is
+                                                collected (Optional)
+   Why is this data collected?                  App functionality   (only this box)
+
+WHAT THE STORE PAGE WILL THEN SHOW
+   Data collected: Files and docs (optional)
+   Data shared: No data shared with third parties
+   Data is encrypted in transit
+   (No "you can request that data be deleted" line, because we don't hold any.)
+
+WHAT DOESN'T CHANGE
+   Ads: No. App access: everything is available without special access (no login).
+   Privacy policy URL: https://quillandcell.com/ds-den/privacy/  (deploy the queued update
+   first, so the page describes cover downloads before this version goes live).
+
+A note on judgment calls: Google's form has no type that fits "a game title in an image
+request" exactly. "Files and docs" (information about the user's files, such as file names)
+is the closest honest match, and declaring it is the cautious choice. If Google ever flags it,
+the explanation above is the one to give.

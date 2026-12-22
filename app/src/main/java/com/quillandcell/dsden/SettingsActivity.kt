@@ -122,6 +122,26 @@ class SettingsActivity : Activity() {
         slider("Touch controls opacity", prefs.controlsOpacity) { prefs.controlsOpacity = it }
         row("Controller & keyboard buttons", "Face buttons match by position, like a real DS: right = A, bottom = B, top = X, left = Y. Left stick click opens the menu, right stick click toggles fast-forward. The bottom screen always works by touch. Keyboard: arrows, X = A, Z = B, S = X, A = Y, Q/W = L/R, Enter = Start, Backspace = Select.") {}
 
+        section("Library")
+        toggle("Download cover art", "Fetches box art for your games from the libretro-thumbnails collection on GitHub. Only game names are sent, to fetch images. No accounts or tracking.", prefs.coverDownloads) {
+            prefs.coverDownloads = it
+            prefs.coverPromptShown = true
+            if (it) com.quillandcell.dsden.data.CoverArt.update(this,
+                com.quillandcell.dsden.data.GameLibrary(this).games.toList(), force = false)
+        }
+        row("Clear cover cache", coverCacheLabel()) {
+            AlertDialog.Builder(this)
+                .setTitle("Clear cover cache?")
+                .setMessage("Deletes downloaded covers and copied cover images. Covers you set yourself are kept. Downloaded covers come back next time the library looks for them (on Wi-Fi), unless downloads are off.")
+                .setPositiveButton("Clear") { _, _ ->
+                    com.quillandcell.dsden.data.CoverArt.clearCache(this)
+                    android.widget.Toast.makeText(this, "Cover cache cleared", android.widget.Toast.LENGTH_SHORT).show()
+                    build()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+
         val denRows = com.quillandcell.dsden.den.DenFamily.settingsRows(this, Ui.denStyle)
         if (denRows.isNotEmpty()) {
             section("More from the Den")
@@ -159,7 +179,7 @@ class SettingsActivity : Activity() {
                 showText("Contact support", "Email us at ${AppInfo.SUPPORT_EMAIL}")
             }
         }
-        row("Privacy policy", "${Ui.APP_NAME} collects no personal data. Tap to read the policy.") {
+        row("Privacy policy", "${Ui.APP_NAME} collects no personal data. Cover art downloads send only game names. Tap to read the policy.") {
             try {
                 startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.PRIVACY_URL)))
             } catch (_: Exception) {
@@ -176,6 +196,12 @@ class SettingsActivity : Activity() {
         row("Open-source licenses", "melonDS (GPL v3) and its components") { showLicenses() }
         row("Full license text", "GNU General Public License, version 3") { showGpl() }
         row("Legal", "Trademarks and disclaimer") { showLegal() }
+    }
+
+    private fun coverCacheLabel(): String {
+        val bytes = com.quillandcell.dsden.data.CoverArt.cacheBytes(this)
+        val size = if (bytes < 1024 * 1024) "${(bytes + 1023) / 1024} KB" else String.format(java.util.Locale.US, "%.1f MB", bytes / 1048576.0)
+        return "Downloaded and copied covers use $size. Covers you set yourself are kept."
     }
 
     // ---------------- rows ----------------
@@ -345,6 +371,12 @@ class SettingsActivity : Activity() {
 
             Apache Commons Compress, Commons IO, Commons Lang (7z support)
             Copyright © The Apache Software Foundation. Licensed under the Apache License 2.0. See https://www.apache.org/licenses/LICENSE-2.0
+
+            libretro-database (game names for cover matching)
+            Nintendo DS name list from the libretro-database project (https://github.com/libretro/libretro-database), based on No-Intro data. Licensed under Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Included as assets/covers/nds-names.tsv, reformatted to serial code, CRC32 and name; that file is under the same license.
+
+            Cover art
+            Downloaded box art comes from the libretro-thumbnails project (https://github.com/libretro-thumbnails) and is fetched on your phone only. No cover art is included in ${Ui.APP_NAME}. Box art belongs to its respective owners.
 
             XZ for Java (7z support)
             By Lasse Collin and Igor Pavlov. Released under the BSD Zero Clause License (0BSD).

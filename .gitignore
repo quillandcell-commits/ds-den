@@ -35,3 +35,10 @@ app/release/
 # Screenshot scratch (raw captures, logs, UI dumps)
 store-assets/screenshots/raw/
 store-assets/shoot/probe.bat
+store-assets/shoot/covertest/
+store-assets/shoot/steps_cleanup_old.txt
+store-assets/shoot/diag.bat
+store-assets/shoot/start2.*
+store-assets/shoot/run2.*
+store-assets/shoot/steps_phase1.txt
+_to_delete/

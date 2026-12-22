@@ -664,6 +664,7 @@ class GameLibrary(private val context: Context) {
         File(savesDir, "${g.id}.sav.bak").delete() // older versions kept it here
         patchPath(g)?.delete()
         iconPath(g).delete()
+        CoverArt.forget(context, g)
         if (g.romFile != null && synchronized(games) { games.none { sameRom(it, g) } }) File(romsDir, g.romFile).delete()
         save()
     }

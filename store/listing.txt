@@ -3,22 +3,24 @@ GOOGLE PLAY LISTING: DS Den
 or screenshots/characters from commercial games in the icon, screenshots or video.)
 
 APP NAME (max 30 characters)
-DS Den: NDS Emulator
+DS Den: DS Emulator
 
-SHORT DESCRIPTION (max 80 characters)
-Cozy, ad-free emulator for your .nds games, with ROM-hack patching and rewind.
+SHORT DESCRIPTION (max 80 characters; no price/promo words like "no ads", "free", "sale")
+DS emulator for your .nds games: cover-art library, ROM hacks and rewind.
 
 FULL DESCRIPTION
-DS Den is a cozy, ad-free emulator for the DS games you own. Point it at a folder and your
-library fills up with each game's own icon and title. Then just play. Two original games
+DS Den is an ad-free emulator for the DS games you own. Point it at a folder and your
+library fills up with cover art, titles and play time. Then just play. Two original games
 come built in, so you can try it the moment you install it.
 
-Launch price: $0.99 for a limited time. One purchase, everything included: no ads,
-no subscriptions, no in-app purchases, ever.
+One purchase, everything included: no ads, no subscriptions, no in-app purchases, ever.
 
-• Your library, your way: game folders that update themselves, tabs, search, play time,
-  and screenshots of where you left off. Games play right where you keep them, so they
-  don't take up extra space. Adds .nds files plus .zip and .7z archives.
+• Your library, your way: a grid of cover tiles or a compact list, search, and sorting by
+  name, recently played, most played or recently added. Game folders update themselves,
+  and games play right where you keep them, so they don't take up extra space.
+  Adds .nds files plus .zip and .7z archives.
+• Cover art: uses your own pictures, images next to your game files, or optional box art
+  downloads matched to each game. Set or reset any cover with a long press.
 • ROM hacks made easy: apply .xdelta, .bps, .ups or .ips patches in a tap. Each hack becomes
   its own game with its own saves, and your original file is never changed.
 • Two screens, your layout: stacked when upright, side by side when sideways, one big and one
@@ -31,7 +33,8 @@ no subscriptions, no in-app purchases, ever.
 • Fast-forward, Action Replay DS cheats, and import/export of .sav and .dsv saves.
 • Controllers and keyboards, button themes, and a drag-and-resize button editor.
 • Your saves come with you to a new phone through Android backup.
-• One-time purchase. No ads, no subscriptions, no tracking, no accounts, no internet permission.
+• Optional cover art download; no ads, no tracking, no accounts. Only game names are sent,
+  to fetch images, and you can turn it off in Settings.
 
 Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games,
 local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a
@@ -39,11 +42,10 @@ recent phone to run at full speed.
 
 DS Den is free software under the GNU GPL v3, powered by the open-source melonDS core.
 Source code: https://github.com/quillandcell-commits/ds-den
-DS Den doesn't include any commercial games, BIOS or firmware. Only play games you own.
+DS Den doesn't include any commercial games, BIOS, firmware or cover art. Only play games you own.
 DS Den is not affiliated with or endorsed by Nintendo.
 
-RELEASE NOTES (version 1.0)
-First release. Welcome to the Den!
+RELEASE NOTES (version 1.1.0): see store/release-notes-1.1.0.txt (all languages)
 
 ---------------------------------------------------------------------------
 PRICING PLAN
@@ -69,11 +71,8 @@ Contact email: support@quillandcell.com
 Website: https://quillandcell.com
 Privacy policy URL: https://quillandcell.com/ds-den/privacy/
 
-Data safety form:
-  - Does your app collect or share any of the required user data types? NO
-  - (The form then ends: "No data collected", "No data shared".)
-  - Is all of the user data collected by your app encrypted in transit? (not asked when nothing is collected)
-  - Do you provide a way for users to request that their data is deleted? (not asked)
+Data safety form (from version 1.1.0, which downloads cover art): see
+  store/data-safety-1.1.0.txt for the full answers.
 
 App access: All functionality is available without special access (no login).
 Ads: No, my app does not contain ads.

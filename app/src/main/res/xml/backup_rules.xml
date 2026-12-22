@@ -4,6 +4,7 @@
     <include domain="file" path="saves/" />
     <include domain="file" path="cheats/" />
     <include domain="file" path="icons/" />
+    <include domain="file" path="covers/user/" />
     <include domain="file" path="library.json" />
     <include domain="sharedpref" path="." />
 </full-backup-content>

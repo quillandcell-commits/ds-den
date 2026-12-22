@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 8-Bit Den logo: the Den house in light console grey with a slate-blue roof and a black
+     stripe, and a flat rectangular two-button pad in the window (cross on the left, two round
+     red buttons on the right). Original artwork for Quill and Cell LLC; no console logos,
+     wordmarks or trade dress. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- chimney -->
+    <path android:fillColor="#4A7CC0" android:pathData="M67,33h7v14h-7z" />
+    <!-- roof -->
+    <path android:fillColor="#4A7CC0" android:strokeColor="#4A7CC0" android:strokeWidth="4"
+        android:strokeLineJoin="round" android:pathData="M28,52L54,30L80,52Z" />
+    <!-- house body (light console grey, squared like an 8-bit console) -->
+    <path android:fillColor="#D9D9DE"
+        android:pathData="M35,50H73Q75,50 75,52V80Q75,82 73,82H35Q33,82 33,80V52Q33,50 35,50Z" />
+    <!-- black stripe + darker grey base -->
+    <path android:fillColor="#1E1E24" android:pathData="M33,73h42v3h-42z" />
+    <path android:fillColor="#9A9AA4" android:pathData="M33,76h42v6h-42z" />
+    <!-- controller: a flat rectangle -->
+    <path android:fillColor="#1E1E24"
+        android:pathData="M39,55H69Q70.5,55 70.5,56.5V68.5Q70.5,70 69,70H39Q37.5,70 37.5,68.5V56.5Q37.5,55 39,55Z" />
+    <path android:fillColor="#5C5C66" android:pathData="M50.5,60.5h7v1.6h-7zM50.5,63.6h7v1.6h-7z" />
+    <!-- cross -->
+    <path android:fillColor="#D9D9DE" android:pathData="M41,61.4h7.4v2.4h-7.4z" />
+    <path android:fillColor="#D9D9DE" android:pathData="M43.5,58.9h2.4v7.4h-2.4z" />
+    <!-- two round red buttons -->
+    <path android:fillColor="#E53935" android:pathData="M59.4,64.6a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z" />
+    <path android:fillColor="#E53935" android:pathData="M64.2,60.6a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z" />
+</vector>

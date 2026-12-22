@@ -109,8 +109,23 @@ class Prefs(context: Context) {
         get() = sp.getString("layoutL", null)
         set(v) = sp.edit().putString("layoutL", v).apply()
 
-    /** 0 = recently played, 1 = name */
+    /** 0 = recently played, 1 = A–Z, 2 = most played, 3 = recently added */
     var librarySort: Int
-        get() = sp.getInt("sort", 0)
+        get() = sp.getInt("sort", 0).coerceIn(0, 3)
         set(v) = sp.edit().putInt("sort", v).apply()
+
+    /** Library layout: 0 = grid of cover tiles, 1 = list. */
+    var libraryView: Int
+        get() = sp.getInt("libView", 0)
+        set(v) = sp.edit().putInt("libView", v).apply()
+
+    /** Download box art for games (the only thing the app uses the network for). */
+    var coverDownloads: Boolean
+        get() = sp.getBoolean("coverDl", true)
+        set(v) = sp.edit().putBoolean("coverDl", v).apply()
+
+    /** The one-time "Download cover art?" question has been answered. */
+    var coverPromptShown: Boolean
+        get() = sp.getBoolean("coverAsked", false)
+        set(v) = sp.edit().putBoolean("coverAsked", v).apply()
 }

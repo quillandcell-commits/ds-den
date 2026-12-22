@@ -1,0 +1,39 @@
+<en-US>
+New: grid and list library views, search, sorting and automatic cover art. Long-press a game to set or reset its cover. Cover downloads are optional and send only game names; turn them off in Settings. More from the Den now lists all seven Den emulators.
+</en-US>
+<es-419>
+Novedades: vistas de biblioteca en cuadrícula y lista, búsqueda, orden y portadas automáticas. Mantén pulsado un juego para cambiar o restablecer su portada. La descarga de portadas es opcional y solo envía nombres de juegos; puedes desactivarla en Ajustes. La sección «More from the Den» ahora muestra los siete emuladores Den.
+</es-419>
+<es-US>
+Novedades: vistas de biblioteca en cuadrícula y lista, búsqueda, orden y portadas automáticas. Mantén presionado un juego para cambiar o restablecer su portada. La descarga de portadas es opcional y solo envía nombres de juegos; puedes desactivarla en Configuración. La sección «More from the Den» ahora muestra los siete emuladores Den.
+</es-US>
+<es-ES>
+Novedades: vistas de biblioteca en cuadrícula y lista, búsqueda, orden y carátulas automáticas. Mantén pulsado un juego para cambiar o restablecer su carátula. La descarga de carátulas es opcional y solo envía nombres de juegos; puedes desactivarla en Ajustes. La sección «More from the Den» ahora muestra los siete emuladores Den.
+</es-ES>
+<pt-BR>
+Novidades: biblioteca em grade e em lista, busca, ordenação e capas automáticas. Toque e segure um jogo para trocar ou redefinir a capa. O download de capas é opcional e envia apenas os nomes dos jogos; desative nas Configurações. A seção "More from the Den" agora mostra os sete emuladores Den.
+</pt-BR>
+<fr-FR>
+Nouveautés : bibliothèque en grille ou en liste, recherche, tri et jaquettes automatiques. Appuyez longuement sur un jeu pour changer ou réinitialiser sa jaquette. Le téléchargement des jaquettes est facultatif et n'envoie que le nom des jeux ; désactivez-le dans les Paramètres. La section « More from the Den » affiche maintenant les sept émulateurs Den.
+</fr-FR>
+<de-DE>
+Neu: Bibliothek als Raster oder Liste, Suche, Sortierung und automatische Cover. Halte ein Spiel gedrückt, um sein Cover zu ändern oder zurückzusetzen. Der Cover-Download ist optional und sendet nur Spielnamen; du kannst ihn in den Einstellungen ausschalten. „More from the Den" zeigt jetzt alle sieben Den-Emulatoren.
+</de-DE>
+<it-IT>
+Novità: libreria a griglia o a elenco, ricerca, ordinamento e copertine automatiche. Tieni premuto un gioco per cambiare o ripristinare la copertina. Il download delle copertine è facoltativo e invia solo i nomi dei giochi; puoi disattivarlo nelle Impostazioni. La sezione "More from the Den" ora mostra tutti e sette gli emulatori Den.
+</it-IT>
+<ja-JP>
+新機能：ライブラリのグリッド表示とリスト表示、検索、並べ替え、パッケージ画像の自動表示。ゲームを長押しすると画像を変更・リセットできます。画像のダウンロードは任意で、送信されるのはゲーム名だけです。設定でオフにできます。「More from the Den」に7つのDenエミュレーターすべてが表示されるようになりました。
+</ja-JP>
+<ko-KR>
+새 기능: 그리드·목록 라이브러리 보기, 검색, 정렬, 자동 표지. 게임을 길게 눌러 표지를 바꾸거나 초기화할 수 있습니다. 표지 다운로드는 선택 사항이며 게임 이름만 전송됩니다. 설정에서 끌 수 있습니다. "More from the Den"에 7개 Den 에뮬레이터가 모두 표시됩니다.
+</ko-KR>
+<id>
+Baru: tampilan pustaka kisi dan daftar, pencarian, pengurutan, dan sampul otomatis. Tekan lama sebuah game untuk mengganti atau menyetel ulang sampulnya. Unduhan sampul bersifat opsional dan hanya mengirim nama game; matikan di Setelan. More from the Den kini menampilkan ketujuh emulator Den.
+</id>
+<tr-TR>
+Yeni: ızgara ve liste kitaplık görünümleri, arama, sıralama ve otomatik kapaklar. Kapağını değiştirmek veya sıfırlamak için bir oyuna uzun bas. Kapak indirme isteğe bağlıdır ve yalnızca oyun adlarını gönderir; Ayarlar'dan kapatabilirsin. More from the Den artık yedi Den emülatörünün hepsini gösteriyor.
+</tr-TR>
+<pl-PL>
+Nowość: biblioteka w siatce lub na liście, wyszukiwanie, sortowanie i automatyczne okładki. Przytrzymaj grę, aby zmienić lub zresetować okładkę. Pobieranie okładek jest opcjonalne i wysyła tylko nazwy gier; wyłączysz je w Ustawieniach. More from the Den pokazuje teraz wszystkie siedem emulatorów Den.
+</pl-PL>

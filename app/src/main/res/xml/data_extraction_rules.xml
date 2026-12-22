@@ -7,6 +7,7 @@
         <include domain="file" path="saves/" />
         <include domain="file" path="cheats/" />
         <include domain="file" path="icons/" />
+        <include domain="file" path="covers/user/" />
         <include domain="file" path="library.json" />
         <include domain="sharedpref" path="." />
     </cloud-backup>
@@ -14,6 +15,7 @@
         <include domain="file" path="saves/" />
         <include domain="file" path="cheats/" />
         <include domain="file" path="icons/" />
+        <include domain="file" path="covers/user/" />
         <include domain="file" path="states/" />
         <include domain="file" path="roms/" />
         <include domain="file" path="patches/" />

@@ -3,84 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DS Den Privacy Policy · Quill and Cell</title>
-<meta name="description" content="Privacy policy for DS Den, an Android app by Quill and Cell LLC. DS Den collects no personal data.">
+<title>DS Den Privacy Policy | Quill and Cell LLC</title>
+<meta name="description" content="Privacy policy for the DS Den app for Android. DS Den collects no personal information. Its only internet use is optional cover art downloads, which send just a game name.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
-  :root { --bg:#1C1714; --surface:#2A221D; --text:#FFF3E0; --dim:#C9B8A4; --accent:#F28C38; --accent2:#FFC98B; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:48px 22px 64px; }
-  .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
-  h1 { font-size:34px; line-height:1.2; margin:6px 0 4px; }
-  .meta { color:var(--dim); font-size:15px; margin-bottom:28px; }
-  .summary { background:var(--surface); border-left:4px solid var(--accent); border-radius:12px; padding:18px 20px; margin:0 0 30px; }
-  .summary strong { color:var(--accent2); }
-  h2 { font-size:21px; margin:34px 0 8px; color:var(--accent2); }
-  p, li { color:var(--text); }
-  ul { padding-left:22px; }
-  a { color:var(--accent); }
-  footer { margin-top:44px; color:var(--dim); font-size:14px; border-top:1px solid #3a2f27; padding-top:18px; }
+.shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:16px 0; }
+.shots img { width:100%; border-radius:12px; border:1px solid var(--line); }
+.appicon { width:72px; height:72px; border-radius:18px; float:right; margin:0 0 12px 16px; }
+.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:600; }
+.short { background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:12px 20px; margin:16px 0; }
+details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 16px; margin:8px 0; }
+summary { cursor:pointer; font-weight:600; }
 </style>
 </head>
 <body>
-<main>
-  <div class="eyebrow">Quill and Cell</div>
+<header><div class="wrap"><nav>
+  <a class="brand" href="/"><img src="/favicon.png" alt="" width="32" height="32" style="vertical-align:middle;border-radius:6px;margin-right:8px">Quill <span>&amp;</span> Cell</a>
+  <div class="links"><a href="/#products">Products</a><a href="/#about">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</nav></div></header>
+<main><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/ds-den/">DS Den</a> / Privacy</p>
   <h1>DS Den Privacy Policy</h1>
-  <div class="meta">Effective December 3, 2026</div>
-
-  <div class="summary">
-    <strong>In short:</strong> DS Den does not collect, share or sell any information about you, and we
-    never receive any of it. It has no ads, no analytics, no accounts, and no permission to use the
-    internet. Your data stays on your device, except for Android's own backup, which you control (see below).
+  <p class="meta">Effective December 22, 2026 (version 1.1.0 and later)</p>
+  <div class="short">
+    <p><strong>The short version</strong></p>
+    <ul>
+      <li>DS Den does not collect, send or sell any personal information.</li>
+      <li>Its only use of the internet is optional cover art: to fetch a picture of a game's box, it asks GitHub's servers for an image named after the game. Nothing personal is sent, and you can turn it off.</li>
+      <li>No ads, no analytics, no tracking and no accounts.</li>
+      <li>Your games, saves and recordings stay on your device (and in your own Android backup, if you use it).</li>
+    </ul>
   </div>
-
-  <p>This policy explains how DS Den (the "app"), an Android app made by Quill and Cell LLC, an Indiana
-  limited liability company ("we", "us"), handles information.</p>
-
+  <p>This policy explains how the DS Den app for Android ("the app") handles information. The app is published by Quill and Cell LLC, an Indiana limited liability company ("we", "us"). Our general <a href="/privacy/">privacy policy</a> covers our other products.</p>
   <h2>Information we collect</h2>
-  <p>None. DS Den does not ask for your name, email address, location, contacts or any other personal
-  information, and it does not request Android's internet permission, so it cannot send data off your
-  device.</p>
-
-  <h2>What stays on your device</h2>
-  <p>To work, DS Den keeps some files on your phone or tablet. They never leave it unless you choose
-  to share them:</p>
+  <p>None. The app does not ask for your name, email address, location, contacts or any other personal information, and nothing is ever sent to us. We do not use analytics, crash-reporting, advertising or tracking tools, and the app has no sign-in or account system. The app's only use of the internet is the optional cover art download described below.</p>
+  <h2>Cover art downloads</h2>
+  <p>Starting with version 1.1.0, the library can show box art for your games. Here is exactly how that works:</p>
   <ul>
-    <li><strong>Your game library:</strong> the game files and folders you choose to add. DS Den reads them
-      where you keep them, or keeps its own copy when you add a game from an archive.</li>
-    <li><strong>Game saves and save states</strong>, with small screenshots for the save slots.</li>
-    <li><strong>Settings</strong>, such as screen layout and button positions.</li>
-    <li><strong>Videos you record</strong>, which are saved to your device's gallery (Movies/DS Den).
-      They only leave your device if you share them yourself.</li>
+    <li><strong>What is sent:</strong> to get a cover, the app makes one secure (HTTPS) request for an image whose file name is the game's name, for example "Game Name (USA).png", from the public libretro-thumbnails collection hosted on GitHub (raw.githubusercontent.com). The game name comes from the game's built-in serial code or its file name. Nothing else is added: no account, no device ID, no advertising ID, and a plain app name instead of your phone model.</li>
+    <li><strong>What GitHub sees:</strong> like any website, GitHub's servers see the request itself and your internet (IP) address, and handle it under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. We do not receive or see any of it.</li>
+    <li><strong>What stays on your device:</strong> each cover is downloaded once and kept on your phone, so the library then works fully offline. Automatic downloads wait for Wi-Fi or another unmetered network; tapping "Refresh covers" can also use mobile data.</li>
+    <li><strong>Your choice:</strong> the app asks once before downloading. You can turn "Download cover art" off at any time in Settings, and "Clear cover cache" deletes downloaded covers. With downloads off, the app makes no internet requests at all.</li>
+    <li><strong>Your own covers:</strong> pictures you choose with "Set cover…", and images you keep next to your game files, are copied into the app's private storage and never uploaded.</li>
   </ul>
+  <h2>What stays on your device</h2>
+  <p>To work, the app keeps these files on your device only:</p>
+  <ul>
+    <li><strong>Games you add.</strong> When you pick game files or a folder through Android's file picker, the app plays them where you keep them. Games that come inside an archive are copied into the app's private storage. The app can only see the files and folders you choose.</li>
+    <li><strong>Saves and settings.</strong> In-game saves, save states (with small preview pictures), cheats, ROM-hack patch files, button layouts and your settings.</li>
+    <li><strong>Covers.</strong> Cover pictures you set yourself, copies of images found next to your games, and downloaded box art.</li>
+    <li><strong>Recordings.</strong> Videos you choose to record are saved to your device's gallery in Movies/DS Den. They are only shared if you share them yourself.</li>
+  </ul>
+  <p>Uninstalling the app deletes its private storage. Recordings in your gallery and files you exported stay until you delete them. You can also remove games, save states and recordings at any time inside the app.</p>
   <h2>Android backup</h2>
-  <p>If Android's backup is turned on for your device, Android may include DS Den's in-game saves, cheats,
-  game list and settings in your device backup, so they come back when you set up a new phone. That backup
-  is made by Android and stored in your Google account under Google's terms; DS Den and Quill and Cell
-  never receive or see it. Your game files, save states and videos are not part of the cloud backup.
-  You can turn backup off in your device's settings.</p>
-  <p>Uninstalling DS Den removes its data from the device, except files you exported and videos in your
-  gallery (a copy may remain in your Android backup, as described above).</p>
-
+  <p>If you have turned on backup in your Android settings, Android may include the app's game list, in-game saves, cheats, covers you set yourself and settings in your device's backup to your Google account, and copy them to a new phone you set up. This is done by Android and Google under your account, and we never receive or see that data. Game files, save states, downloaded covers and videos are not part of the online backup. You can turn backup off at any time in Android's settings.</p>
   <h2>Microphone</h2>
-  <p>DS Den does not use your device's microphone. The in-app "MIC" button only simulates sound for games
-  that expect it.</p>
-
-  <h2>Ads, analytics and third parties</h2>
-  <p>DS Den contains no advertising, analytics, tracking or crash-reporting services, and shares no data
-  with third parties. When you download DS Den, Google Play handles the purchase and download under
-  <a href="https://policies.google.com/privacy">Google's own privacy policy</a>.</p>
-
+  <p>The app does not use your device's microphone. Its "MIC" button only simulates sound for games that ask you to blow or shout.</p>
+  <h2>Links to our other apps</h2>
+  <p>The app may show our other Android apps. Tapping one opens that app if it's installed, or its Google Play page. Checking whether one of our apps is installed happens on your device only; nothing is sent to us.</p>
+  <h2>Purchases</h2>
+  <p>If you buy the app, Google Play handles the payment. We receive only the standard order information Google provides to developers (for example, that an order happened and its amount). We never see your payment card details. Google's handling of that information is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <h2>Support emails</h2>
+  <p>If you use the app's "Contact support" button, your email app opens a message to us that includes the app version and your phone model. It is only sent if you send it, and we use it only to answer you.</p>
+  <h2>Sharing</h2>
+  <p>We do not share, sell or rent any information. If you use the app's Share button for a recording or save file, Android sends that file only to the app you choose.</p>
   <h2>Children</h2>
-  <p>DS Den collects no personal information from anyone, including children.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
-
+  <p>The app is not directed at children under 13, and it collects no information from anyone, including children.</p>
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update this page and the date at the top. If a future version of the app ever collects information, this page will say so before that version is released.</p>
   <h2>Contact</h2>
-  <p>Questions about this policy or about DS Den: <a href="mailto:support@quillandcell.com">support@quillandcell.com</a></p>
-
-  <footer>© 2026 Quill and Cell LLC · Fishers, Indiana · DS Den is not affiliated with or endorsed by Nintendo.</footer>
-</main>
+  <p>Questions about privacy: <a href="mailto:support@quillandcell.com">support@quillandcell.com</a><br>Quill and Cell LLC, Fishers, Indiana, USA</p>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Quill and Cell LLC &middot; Fishers, Indiana, USA &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div></footer>
 </body>
 </html>

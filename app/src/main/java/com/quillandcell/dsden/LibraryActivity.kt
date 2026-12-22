@@ -29,6 +29,7 @@ import android.widget.FrameLayout
 import android.widget.GridView
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
+import android.widget.ListView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -39,16 +40,21 @@ import com.quillandcell.dsden.data.Game
 import com.quillandcell.dsden.ui.MenuItem
 import com.quillandcell.dsden.ui.Menus
 import com.quillandcell.dsden.data.GameLibrary
+import com.quillandcell.dsden.data.CoverArt
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.Executors
-import kotlin.math.abs
 
 class LibraryActivity : Activity() {
 
     private lateinit var library: GameLibrary
     private lateinit var prefs: Prefs
     private lateinit var grid: GridView
+    private lateinit var listView: ListView
+    private lateinit var viewButton: TextView
+    private val rowAdapter = RowAdapter()
+    private val coversChanged: () -> Unit = { if (!isFinishing && !isDestroyed) { adapter.notifyDataSetChanged(); rowAdapter.notifyDataSetChanged() } }
+    private var coversRequested = false
     private lateinit var emptyView: View
     private lateinit var searchBox: EditText
     private lateinit var sortButton: TextView
@@ -98,6 +104,50 @@ class LibraryActivity : Activity() {
         if (!scanning) library.load()
         refresh()
         scanRomFolders(force = false)
+        CoverArt.addListener(coversChanged)
+        maybeAskAboutCovers()
+        if (!coversRequested) { coversRequested = true; requestCovers(force = false) }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        CoverArt.removeListener(coversChanged)
+    }
+
+    // ---------------- cover art ----------------
+
+    private fun allGames() = synchronized(library.games) { library.games.toList() }
+
+    private fun requestCovers(force: Boolean) {
+        CoverArt.update(this, allGames(), force)
+    }
+
+    /** One time only: covers are on by default; the player can say no here or later in Settings. */
+    private fun maybeAskAboutCovers() {
+        if (prefs.coverPromptShown || allGames().isEmpty()) return
+        prefs.coverPromptShown = true
+        AlertDialog.Builder(this)
+            .setTitle("Download cover art?")
+            .setMessage("Download cover art for your games? Only game names are sent, to fetch images. No accounts or tracking.\n\nYou can change this any time in Settings.")
+            .setPositiveButton("Yes") { _, _ -> prefs.coverDownloads = true; requestCovers(force = false) }
+            .setNegativeButton("No thanks") { _, _ -> prefs.coverDownloads = false }
+            .setOnCancelListener { prefs.coverDownloads = true; requestCovers(force = false) }
+            .show()
+    }
+
+    private fun refreshCovers() {
+        if (!prefs.coverDownloads) {
+            AlertDialog.Builder(this)
+                .setTitle("Cover downloads are off")
+                .setMessage("${Ui.APP_NAME} will still use covers you set yourself and images next to your game files. Turn on downloads to fetch box art too? Only game names are sent, to fetch images.")
+                .setPositiveButton("Turn on") { _, _ -> prefs.coverDownloads = true; refreshCovers() }
+                .setNegativeButton("Just check my files") { _, _ -> requestCovers(force = true) }
+                .show()
+            return
+        }
+        val metered = !CoverArt.onUnmetered(this)
+        Toast.makeText(this, if (metered) "Looking for covers (using mobile data)…" else "Looking for covers…", Toast.LENGTH_SHORT).show()
+        requestCovers(force = true)
     }
 
     override fun onDestroy() {
@@ -136,10 +186,12 @@ class LibraryActivity : Activity() {
         }
         titleBox.addView(subtitleView)
         header.addView(titleBox, LinearLayout.LayoutParams(0, -2, 1f))
-        sortButton = iconButton("⇅") { toggleSort() }
+        sortButton = iconButton("⇅") { showSortMenu() }.apply { contentDescription = "Sort and covers" }
+        viewButton = iconButton(if (prefs.libraryView == 1) "▦" else "☰") { toggleView() }
         header.addView(iconButton("🎬") { startActivity(Intent(this, RecordingsActivity::class.java)) }
             .apply { contentDescription = "Recordings" })
         header.addView(iconButton("📂") { showFolderDialog() }.apply { contentDescription = "Game folders" })
+        header.addView(viewButton)
         header.addView(sortButton)
         header.addView(iconButton("⚙") { startActivity(Intent(this, SettingsActivity::class.java)) })
         column.addView(header)
@@ -193,6 +245,17 @@ class LibraryActivity : Activity() {
             setOnItemLongClickListener { _, _, pos, _ -> showGameMenu(visible[pos]); true }
         }
         body.addView(grid, FrameLayout.LayoutParams(-1, -1))
+        listView = ListView(this).apply {
+            divider = android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
+            dividerHeight = dp(8)
+            setPadding(dp(12), dp(4), dp(12), dp(96))
+            clipToPadding = false
+            selector = GradientDrawable().apply { setColor(Color.TRANSPARENT) }
+            adapter = rowAdapter
+            setOnItemClickListener { _, _, pos, _ -> EmulatorActivity.start(this@LibraryActivity, visible[pos]) }
+            setOnItemLongClickListener { _, _, pos, _ -> showGameMenu(visible[pos]); true }
+        }
+        body.addView(listView, FrameLayout.LayoutParams(-1, -1))
         emptyView = buildEmptyView()
         body.addView(emptyView, FrameLayout.LayoutParams(-1, -1))
         column.addView(body, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -227,6 +290,7 @@ class LibraryActivity : Activity() {
             (fab.layoutParams as FrameLayout.LayoutParams).bottomMargin = dp(24) + bottom
             fab.requestLayout()
             grid.setPadding(dp(16), dp(4), dp(16), dp(96) + bottom)
+            listView.setPadding(dp(12), dp(4), dp(12), dp(96) + bottom)
             insets
         }
         return root
@@ -282,6 +346,7 @@ class LibraryActivity : Activity() {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 library.load()
                 refresh()
+                if (n > 0) requestCovers(force = false)
                 Toast.makeText(this, if (n > 0) "Added $n demo game${if (n == 1) "" else "s"}" else "The demo games are already in your library",
                     Toast.LENGTH_SHORT).show()
             }
@@ -315,6 +380,7 @@ class LibraryActivity : Activity() {
                     prefs.libraryTab = t
                     refresh()
                     grid.setSelection(0)
+                    listView.setSelection(0)
                 }
             }
             tabsRow.addView(chip, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
@@ -335,24 +401,48 @@ class LibraryActivity : Activity() {
                     (it.baseName?.lowercase(Locale.getDefault())?.contains(q) ?: false)
             }
         }
-        list = if (prefs.librarySort == 1) {
-            list.sortedBy { it.name.lowercase(Locale.getDefault()) }
-        } else {
-            list.sortedWith(compareByDescending<Game> { maxOf(it.lastPlayed, it.addedAt) })
+        val byName = compareBy<Game> { it.name.lowercase(Locale.getDefault()) }
+        list = when (prefs.librarySort) {
+            1 -> list.sortedWith(byName)
+            2 -> list.sortedWith(compareByDescending<Game> { it.playSeconds }.thenByDescending { it.lastPlayed }.then(byName))
+            3 -> list.sortedWith(compareByDescending<Game> { it.addedAt }.then(byName))
+            else -> list.sortedWith(compareByDescending<Game> { maxOf(it.lastPlayed, it.addedAt) }.then(byName))
         }
         visible = list
         adapter.notifyDataSetChanged()
+        rowAdapter.notifyDataSetChanged()
         val empty = all.isEmpty()
+        val asList = prefs.libraryView == 1
         emptyView.visibility = if (empty) View.VISIBLE else View.GONE
-        grid.visibility = if (empty) View.GONE else View.VISIBLE
-        searchBox.visibility = if (all.size >= 6) View.VISIBLE else View.GONE
-        sortButton.contentDescription = if (prefs.librarySort == 1) "Sorted by name" else "Sorted by recently played"
+        grid.visibility = if (empty || asList) View.GONE else View.VISIBLE
+        listView.visibility = if (empty || !asList) View.GONE else View.VISIBLE
+        searchBox.visibility = if (empty) View.GONE else View.VISIBLE
+        viewButton.text = if (asList) "▦" else "☰"
+        viewButton.contentDescription = if (asList) "Show as grid" else "Show as list"
+        sortButton.contentDescription = "Sorted by " + SORT_NAMES[prefs.librarySort].lowercase(Locale.getDefault())
     }
 
-    private fun toggleSort() {
-        prefs.librarySort = if (prefs.librarySort == 1) 0 else 1
-        Toast.makeText(this, if (prefs.librarySort == 1) "Sorted A–Z" else "Sorted by recently played", Toast.LENGTH_SHORT).show()
+    private fun toggleView() {
+        prefs.libraryView = if (prefs.libraryView == 1) 0 else 1
         refresh()
+    }
+
+    private fun showSortMenu() {
+        val current = prefs.librarySort
+        val sorts = SORT_NAMES.mapIndexed { i, label ->
+            MenuItem(SORT_ICONS[i], label, selected = i == current) {
+                prefs.librarySort = i
+                refresh()
+                grid.setSelection(0); listView.setSelection(0)
+            }
+        }
+        val covers = listOf(
+            MenuItem("🖼", "Refresh covers", "Look for cover art again", Ui.ACCENT_2) { refreshCovers() }
+        )
+        Menus.show(this, "Sort library", null, listOf(
+            com.quillandcell.dsden.ui.MenuSection(null, sorts),
+            com.quillandcell.dsden.ui.MenuSection("Cover art", covers)
+        ))
     }
 
     // ---------------- game actions ----------------
@@ -363,6 +453,12 @@ class LibraryActivity : Activity() {
             MenuItem("▶", "Play") { EmulatorActivity.start(this, g) },
             MenuItem("🧩", "Apply ROM-hack patch", ".xdelta, .bps, .ups or .ips", Ui.PATCH) { pendingGameId = g.id; pickFile(REQ_PATCH) },
             MenuItem("✎", "Rename", null, Ui.ACCENT_2) { rename(g) },
+            MenuItem("🖼", "Set cover…", "Use a picture from your phone", Ui.ACCENT_2) { pendingGameId = g.id; pickCover() },
+            MenuItem("↺", "Reset cover", if (CoverArt.hasUserCover(this, g)) "Go back to the automatic cover" else "Look for its cover again", Ui.ACCENT_2) {
+                CoverArt.resetCover(this, g)
+                coverCache.evictAll()
+                refresh()
+            },
             MenuItem("🎬", "Recordings", "Videos and instant replays", Color.parseColor("#C98BDB")) {
                 startActivity(Intent(this, RecordingsActivity::class.java).putExtra(RecordingsActivity.EXTRA_GAME_ID, g.id))
             },
@@ -546,6 +642,7 @@ class LibraryActivity : Activity() {
                 subtitleView.text = "Your games and ROM hacks"
                 if (added > 0) library.save()
                 refresh()
+                if (added > 0) requestCovers(force = false)
                 if (unreadable.isNotEmpty()) {
                     Toast.makeText(this, "Couldn't read ${unreadable.joinToString()}. Remove it and add it again from the 📂 button.", Toast.LENGTH_LONG).show()
                 }
@@ -576,6 +673,14 @@ class LibraryActivity : Activity() {
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
         startActivityForResult(intent, REQ_IMPORT)
+    }
+
+    private fun pickCover() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "image/*"
+        }
+        startActivityForResult(intent, REQ_COVER)
     }
 
     private fun pickFile(request: Int) {
@@ -651,6 +756,19 @@ class LibraryActivity : Activity() {
                     }
                 }
             }
+            REQ_COVER -> {
+                val g = pendingGameId?.let { library.find(it) } ?: return
+                val uri = data.data ?: return
+                io.execute {
+                    val ok = runCatching { CoverArt.setUserCover(this, g, uri) }.getOrDefault(false)
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        coverCache.evictAll()
+                        refresh()
+                        Toast.makeText(this, if (ok) "Cover set" else "Couldn't open that picture.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
             REQ_SAVE_EXPORT -> {
                 val g = pendingGameId?.let { library.find(it) } ?: return
                 val uri = data.data ?: return
@@ -721,6 +839,7 @@ class LibraryActivity : Activity() {
                 library.save()
                 if (!isFinishing && !isDestroyed && progress.isShowing) progress.dismiss()
                 refresh()
+                if (result.added > 0) { requestCovers(force = false); maybeAskAboutCovers() }
                 val parts = mutableListOf<String>()
                 if (result.added > 0) parts.add("Added ${result.added} game${if (result.added > 1) "s" else ""}")
                 if (result.duplicates > 0) parts.add("${result.duplicates} already in your library")
@@ -733,7 +852,11 @@ class LibraryActivity : Activity() {
         }
     }
 
-    // ---------------- grid adapter ----------------
+    // ---------------- grid and list ----------------
+
+    private val coverCache = object : LruCache<String, Bitmap>(16 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.byteCount
+    }
 
     /** Save-state screenshots hold both screens stacked; tiles show the top one. */
     private fun loadThumb(file: File): Bitmap? {
@@ -753,6 +876,54 @@ class LibraryActivity : Activity() {
         return bmp
     }
 
+    private fun loadCover(file: File): Bitmap? {
+        val key = "${file.path}:${file.lastModified()}"
+        coverCache.get(key)?.let { return it }
+        val bmp = BitmapFactory.decodeFile(file.path) ?: return null
+        coverCache.put(key, bmp)
+        return bmp
+    }
+
+    /**
+     * What a game's picture is, best first: its cover (set by the player, found next to the
+     * file, or downloaded), else a screenshot of where you left off, else a drawn tile with the
+     * game's own DS icon and title.
+     */
+    private fun showArt(g: Game, image: ImageView, small: Boolean) {
+        val cover = CoverArt.coverFile(this, g)?.first?.let { loadCover(it) }
+        if (cover != null) {
+            image.scaleType = ImageView.ScaleType.CENTER_CROP
+            image.setImageDrawable(BitmapDrawable(resources, cover))
+            return
+        }
+        val thumb = if (small) null else library.tileThumb(g)?.let { loadThumb(it) }
+        if (thumb != null) {
+            image.scaleType = ImageView.ScaleType.CENTER_CROP
+            image.setImageDrawable(BitmapDrawable(resources, thumb).apply { isFilterBitmap = false })
+            return
+        }
+        val icon = library.iconPath(g).takeIf { it.exists() }?.let { loadIcon(it) }
+        image.scaleType = ImageView.ScaleType.FIT_XY
+        image.setImageDrawable(CoverArt.Placeholder(g.name, g.platform, icon, resources.displayMetrics.density))
+    }
+
+    private fun lastPlayedText(g: Game): String {
+        if (g.lastPlayed <= 0) return "Not played yet"
+        val days = (System.currentTimeMillis() - g.lastPlayed) / 86_400_000L
+        return when {
+            days <= 0 -> "Played today"
+            days == 1L -> "Played yesterday"
+            days < 30 -> "Played $days days ago"
+            else -> "Played " + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(g.lastPlayed))
+        }
+    }
+
+    private fun formatOf(g: Game): String {
+        val name = g.romUri?.let { Uri.parse(it).lastPathSegment?.substringAfterLast('/') } ?: g.romFile
+        val ext = name?.substringAfterLast('.', "")?.lowercase(Locale.US)?.takeIf { it.isNotEmpty() && it.length <= 4 } ?: "nds"
+        return "." + if (g.romFile != null && !library.isDemo(g)) "nds" else ext
+    }
+
     private inner class GameAdapter : BaseAdapter() {
         override fun getCount() = visible.size
         override fun getItem(position: Int) = visible[position]
@@ -765,6 +936,24 @@ class LibraryActivity : Activity() {
         }
     }
 
+    private inner class RowAdapter : BaseAdapter() {
+        override fun getCount() = visible.size
+        override fun getItem(position: Int) = visible[position]
+        override fun getItemId(position: Int) = visible[position].id.hashCode().toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val holder = (convertView?.tag as? RowHolder) ?: RowHolder(this@LibraryActivity)
+            holder.bind(visible[position])
+            return holder.root
+        }
+    }
+
+    private fun badge(text: String, color: Int) = Ui.text(this, text, 10f, Color.WHITE, bold = true).apply {
+        background = Ui.rounded(color, dp(6).toFloat())
+        setPadding(dp(6), dp(2), dp(6), dp(2))
+        layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(4) }
+    }
+
     private inner class TileHolder(context: Context) {
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -773,8 +962,7 @@ class LibraryActivity : Activity() {
             layoutParams = AbsListView.LayoutParams(-1, -2)
         }
         private val frame = AspectFrame(context)
-        private val image = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
-        private val initials = Ui.text(context, "", 28f, Color.WHITE, bold = true).apply { gravity = Gravity.CENTER }
+        private val image = ImageView(context)
         private val badges = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         private val title = Ui.text(context, "", 15f, Ui.TEXT, bold = true).apply {
             // Always two lines tall: equal-height tiles keep the grid from scrolling into blank space.
@@ -787,7 +975,6 @@ class LibraryActivity : Activity() {
         init {
             frame.clipToOutline = true
             frame.background = Ui.rounded(Ui.SURFACE_2, dp(10).toFloat())
-            frame.addView(initials, FrameLayout.LayoutParams(-1, -1))
             frame.addView(image, FrameLayout.LayoutParams(-1, -1))
             frame.addView(badges, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply {
                 setMargins(dp(6), dp(6), 0, 0)
@@ -806,54 +993,64 @@ class LibraryActivity : Activity() {
                 g.lastPlayed > 0 -> "Played recently"
                 else -> "Not played yet"
             }
-            val thumb = library.tileThumb(g)?.let { loadThumb(it) }
-            val icon = if (thumb == null) library.iconPath(g).takeIf { it.exists() }?.let { loadIcon(it) } else null
-            if (thumb != null) {
-                image.scaleType = ImageView.ScaleType.CENTER_CROP
-                image.setBackgroundColor(Color.TRANSPARENT)
-                image.setImageDrawable(BitmapDrawable(resources, thumb).apply { isFilterBitmap = false })
-                image.visibility = View.VISIBLE
-                initials.visibility = View.GONE
-                image.setPadding(0, 0, 0, 0)
-            } else {
-                initials.visibility = View.VISIBLE
-                val hue = (abs(g.name.hashCode()) % 360).toFloat()
-                initials.background = GradientDrawable(
-                    GradientDrawable.Orientation.TL_BR,
-                    intArrayOf(Color.HSVToColor(floatArrayOf(hue, 0.55f, 0.55f)), Color.HSVToColor(floatArrayOf((hue + 40) % 360, 0.6f, 0.3f)))
-                )
-                if (icon != null) {
-                    // The game's own 32x32 icon, big and sharp, on a colored background.
-                    initials.text = ""
-                    image.scaleType = ImageView.ScaleType.FIT_CENTER
-                    image.setBackgroundColor(Color.TRANSPARENT)
-                    image.setPadding(dp(28), dp(18), dp(28), dp(18))
-                    image.setImageDrawable(BitmapDrawable(resources, icon).apply { isFilterBitmap = false })
-                    image.visibility = View.VISIBLE
-                } else {
-                    image.setImageDrawable(null)
-                    image.visibility = View.GONE
-                    initials.text = g.name.split(" ").filter { it.isNotEmpty() }.take(2)
-                        .joinToString("") { it.first().uppercase() }
-                }
-            }
+            showArt(g, image, small = false)
             badges.removeAllViews()
             badges.addView(badge(g.platform, Color.argb(200, 0, 0, 0)))
             if (g.isPatched) badges.addView(badge("HACK", Ui.PATCH))
         }
+    }
 
-        private fun badge(text: String, color: Int) = Ui.text(this@LibraryActivity, text, 10f, Color.WHITE, bold = true).apply {
-            background = Ui.rounded(color, dp(6).toFloat())
-            setPadding(dp(6), dp(2), dp(6), dp(2))
-            layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(4) }
+    private inner class RowHolder(context: Context) {
+        val root = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Ui.rounded(Ui.SURFACE, dp(14).toFloat())
+            setPadding(dp(8), dp(8), dp(12), dp(8))
+            layoutParams = AbsListView.LayoutParams(-1, -2)
+        }
+        private val image = ImageView(context).apply {
+            clipToOutline = true
+            background = Ui.rounded(Ui.SURFACE_2, dp(8).toFloat())
+        }
+        private val title = Ui.text(context, "", 16f, Ui.TEXT, bold = true).apply {
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+        }
+        private val meta = Ui.text(context, "", 13f, Ui.TEXT_DIM).apply {
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+        }
+        private val played = Ui.text(context, "", 12f, Ui.TEXT_DIM).apply {
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+        }
+        private val hack = badge("HACK", Ui.PATCH)
+
+        init {
+            root.addView(image, LinearLayout.LayoutParams(dp(56), dp(56)))
+            val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(4), 0) }
+            val top = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            top.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
+            top.addView(hack)
+            texts.addView(top)
+            texts.addView(meta)
+            texts.addView(played)
+            root.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
+            root.tag = this
+        }
+
+        fun bind(g: Game) {
+            title.text = g.name
+            meta.text = if (g.isPatched) "${g.platform} · ROM hack of ${g.baseName}" else "${g.platform} · ${formatOf(g)}" +
+                (if (g.playSeconds >= 60) " · " + formatPlayTime(g.playSeconds) else "")
+            played.text = lastPlayedText(g)
+            hack.visibility = if (g.isPatched) View.VISIBLE else View.GONE
+            showArt(g, image, small = true)
         }
     }
 
-    /** Keeps a 4:3 box (one DS screen). */
+    /** Square tiles: DS boxes are close to square, and screenshots crop nicely too. */
     private class AspectFrame(context: Context) : FrameLayout(context) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
             val w = MeasureSpec.getSize(widthMeasureSpec)
-            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(w * 3 / 4, MeasureSpec.EXACTLY))
+            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY))
         }
     }
 
@@ -866,6 +1063,9 @@ class LibraryActivity : Activity() {
         private const val REQ_SAVE_IMPORT = 3
         private const val REQ_SAVE_EXPORT = 4
         private const val REQ_FOLDER = 5
+        private const val REQ_COVER = 6
+        val SORT_NAMES = listOf("Recently played", "A–Z", "Most played", "Recently added")
+        val SORT_ICONS = listOf("🕘", "🔤", "⏱", "✨")
 
         fun formatPlayTime(seconds: Long): String {
             val h = seconds / 3600
