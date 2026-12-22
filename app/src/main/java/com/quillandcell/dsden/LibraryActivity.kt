@@ -123,24 +123,34 @@ class LibraryActivity : Activity() {
     }
 
     /** One time only: covers are on by default; the player can say no here or later in Settings. */
+    private var coverQuestion: AlertDialog? = null
+
+    /** Nothing goes online until this is answered: the answer is saved only when the player
+     *  taps a button (or dismisses the dialog, which counts as the default, Yes). */
     private fun maybeAskAboutCovers() {
-        if (prefs.coverPromptShown || allGames().isEmpty()) return
-        prefs.coverPromptShown = true
-        AlertDialog.Builder(this)
+        if (prefs.coverPromptShown || allGames().isEmpty() || coverQuestion?.isShowing == true) return
+        fun answer(yes: Boolean) {
+            prefs.coverDownloads = yes
+            prefs.coverPromptShown = true
+            coverQuestion = null
+            if (yes) requestCovers(force = false)
+        }
+        coverQuestion = AlertDialog.Builder(this)
             .setTitle("Download cover art?")
             .setMessage("Download cover art for your games? Only game names are sent, to fetch images. No accounts or tracking.\n\nYou can change this any time in Settings.")
-            .setPositiveButton("Yes") { _, _ -> prefs.coverDownloads = true; requestCovers(force = false) }
-            .setNegativeButton("No thanks") { _, _ -> prefs.coverDownloads = false }
-            .setOnCancelListener { prefs.coverDownloads = true; requestCovers(force = false) }
+            .setPositiveButton("Yes") { _, _ -> answer(true) }
+            .setNegativeButton("No thanks") { _, _ -> answer(false) }
+            .setOnCancelListener { answer(true) }
             .show()
     }
 
     private fun refreshCovers() {
+        if (!prefs.coverPromptShown) { maybeAskAboutCovers(); return }
         if (!prefs.coverDownloads) {
             AlertDialog.Builder(this)
                 .setTitle("Cover downloads are off")
                 .setMessage("${Ui.APP_NAME} will still use covers you set yourself and images next to your game files. Turn on downloads to fetch box art too? Only game names are sent, to fetch images.")
-                .setPositiveButton("Turn on") { _, _ -> prefs.coverDownloads = true; refreshCovers() }
+                .setPositiveButton("Turn on") { _, _ -> prefs.coverDownloads = true; prefs.coverPromptShown = true; refreshCovers() }
                 .setNegativeButton("Just check my files") { _, _ -> requestCovers(force = true) }
                 .show()
             return
@@ -171,18 +181,25 @@ class LibraryActivity : Activity() {
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(20), dp(16), dp(12), dp(8))
+            setPadding(dp(12), dp(16), dp(8), dp(8))
         }
         header.addView(iconButton("‹") { goHome() }.apply {
             contentDescription = "Home"
             textSize = 30f
         })
         val titleBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        // The toolbar has five buttons, so the title shrinks to fit instead of being cut off
+        // (big font or display-size settings leave little room).
         titleBox.addView(Ui.text(this, "My library", 24f, Ui.TEXT, bold = true).apply {
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-        })
-        subtitleView = Ui.text(this, "Your games and ROM hacks", 13f, Ui.TEXT_DIM).apply {
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            maxLines = 1
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                setAutoSizeTextTypeUniformWithConfiguration(14, 24, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+            } else {
+                ellipsize = TextUtils.TruncateAt.END
+            }
+        }, LinearLayout.LayoutParams(-1, dp(32)))
+        subtitleView = Ui.text(this, "Your games and ROM hacks", 12f, Ui.TEXT_DIM).apply {
+            maxLines = 2; ellipsize = TextUtils.TruncateAt.END
         }
         titleBox.addView(subtitleView)
         header.addView(titleBox, LinearLayout.LayoutParams(0, -2, 1f))
@@ -305,7 +322,7 @@ class LibraryActivity : Activity() {
         Ui.text(this, symbol, 22f, Ui.TEXT).apply {
             gravity = Gravity.CENTER
             Ui.ripple(this, Color.TRANSPARENT, dp(22).toFloat())
-            layoutParams = LinearLayout.LayoutParams(dp(42), dp(44))
+            layoutParams = LinearLayout.LayoutParams(dp(40), dp(44))
             setOnClickListener { onClick() }
         }
 

@@ -81,9 +81,24 @@ object CoverArt {
 
     enum class Source { USER, LOCAL, ONLINE, NONE }
 
+    /** The bundled demo games ship with their own original box art (assets/demos/<name>-cover.png),
+     *  copied out once. Nothing is ever looked up online for them. */
+    private fun demoCover(ctx: Context, g: Game): File? {
+        val rom = g.romFile ?: return null
+        if (!rom.startsWith("demo-")) return null
+        val name = rom.removePrefix("demo-").substringBeforeLast('.')
+        val f = File(dir(ctx, "demo"), "$name.png")
+        if (f.exists()) return f
+        return try {
+            ctx.assets.open("demos/$name-cover.png").use { input -> f.outputStream().use { input.copyTo(it) } }
+            f
+        } catch (_: Exception) { f.delete(); null }
+    }
+
     /** The best cover image file for [g], or null (then draw [placeholder]). Cheap: file checks only. */
     fun coverFile(ctx: Context, g: Game): Pair<File, Source>? {
         userFile(ctx, g).takeIf { it.exists() }?.let { return it to Source.USER }
+        demoCover(ctx, g)?.let { return it to Source.LOCAL }
         localFile(ctx, g).takeIf { it.exists() }?.let { return it to Source.LOCAL }
         onlineFile(ctx, g).takeIf { it.exists() }?.let { return it to Source.ONLINE }
         return null
@@ -181,10 +196,13 @@ object CoverArt {
 
     private fun pass(ctx: Context, games: List<Game>, force: Boolean) {
         val prefs = Prefs(ctx)
-        val download = prefs.coverDownloads && (force || onUnmetered(ctx))
+        // Nothing is downloaded until the player has answered the one-time question
+        // (or switched downloads on in Settings).
+        val download = prefs.coverDownloads && prefs.coverPromptShown && (force || onUnmetered(ctx))
         val now = System.currentTimeMillis()
         for (g in games) {
             if (userFile(ctx, g).exists()) continue
+            if (demoCover(ctx, g) != null) continue
             // 2. An image next to the game file (re-checked on Refresh).
             val local = localFile(ctx, g)
             if (force || !local.exists()) {
