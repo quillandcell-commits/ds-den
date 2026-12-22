@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portable Den mark: a lit-up den (house) shaped like a wide handheld, with a window for a screen,
+     a thumb nub, plain dots for buttons and pixel smoke. Original artwork for Quill and Cell LLC;
+     no console maker's logo, symbols or product design. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#EDB447" android:pathData="M72.6,19.6H74.6V21.6H72.6Z" />
+    <path android:fillColor="#EDB447" android:pathData="M69.4,23.4H71.80000000000001V25.799999999999997H69.4Z" />
+    <path android:fillColor="#EDB447" android:pathData="M65.8,27.6H68.39999999999999V30.200000000000003H65.8Z" />
+    <path android:fillColor="#3FA39A" android:pathData="M63.4,32H69.0V41H63.4Z" />
+    <path android:fillColor="#3FA39A" android:pathData="M54,28.6L79.2,45.2Q80.6,47 78.4,47L29.6,47Q27.4,47 28.8,45.2Z" />
+    <path android:fillColor="#D9DDE8" android:pathData="M34.5,47H73.5A9,9 0 0 1 82.5,56V69A9,9 0 0 1 73.5,78H34.5A9,9 0 0 1 25.5,69V56A9,9 0 0 1 34.5,47Z" />
+    <path android:fillColor="#141640" android:pathData="M40.4,50.2H67.60000000000001A1.8,1.8 0 0 1 69.4,52.0V65.8A1.8,1.8 0 0 1 67.60000000000001,67.6H40.4A1.8,1.8 0 0 1 38.6,65.8V52.0A1.8,1.8 0 0 1 40.4,50.2Z" />
+    <path android:fillColor="#EDB447" android:pathData="M41.0,52.6H53.3V58.300000000000004H41.0Z" />
+    <path android:fillColor="#EDB447" android:pathData="M54.7,52.6H67.0V58.300000000000004H54.7Z" />
+    <path android:fillColor="#EDB447" android:pathData="M41.0,59.5H53.3V65.2H41.0Z" />
+    <path android:fillColor="#EDB447" android:pathData="M54.7,59.5H67.0V65.2H54.7Z" />
+    <path android:fillColor="#141640" android:pathData="M30.6,54.2H33.4V56.8H36V59.6H33.4V62.2H30.6V59.6H28V56.8H30.6Z" />
+    <path android:fillColor="#141640" android:pathData="M30.70,69.2A2.9,2.9 0 1 0 36.50,69.2A2.9,2.9 0 1 0 30.70,69.2Z" />
+    <path android:fillColor="#AEB5C7" android:pathData="M31.90,69.2A1.7,1.7 0 1 0 35.30,69.2A1.7,1.7 0 1 0 31.90,69.2Z" />
+    <path android:fillColor="#3FA39A" android:pathData="M74.45,54.9A1.55,1.55 0 1 0 77.55,54.9A1.55,1.55 0 1 0 74.45,54.9Z" />
+    <path android:fillColor="#EDB447" android:pathData="M77.75,58.2A1.55,1.55 0 1 0 80.85,58.2A1.55,1.55 0 1 0 77.75,58.2Z" />
+    <path android:fillColor="#E2736A" android:pathData="M74.45,61.5A1.55,1.55 0 1 0 77.55,61.5A1.55,1.55 0 1 0 74.45,61.5Z" />
+    <path android:fillColor="#5470C8" android:pathData="M71.15,58.2A1.55,1.55 0 1 0 74.25,58.2A1.55,1.55 0 1 0 71.15,58.2Z" />
+    <path android:fillColor="#141640" android:pathData="M64.45,71.6H66.75A0.85,0.85 0 0 1 67.6,72.44999999999999V72.45A0.85,0.85 0 0 1 66.75,73.3H64.45A0.85,0.85 0 0 1 63.6,72.45V72.44999999999999A0.85,0.85 0 0 1 64.45,71.6Z" />
+    <path android:fillColor="#141640" android:pathData="M70.05,71.6H72.35000000000001A0.85,0.85 0 0 1 73.2,72.44999999999999V72.45A0.85,0.85 0 0 1 72.35000000000001,73.3H70.05A0.85,0.85 0 0 1 69.2,72.45V72.44999999999999A0.85,0.85 0 0 1 70.05,71.6Z" />
+    <path android:fillColor="#141640" android:pathData="M49.6,78V73.6Q49.6,70.4 54,70.4Q58.4,70.4 58.4,73.6V78Z" />
+    <path android:fillColor="#EDB447" android:pathData="M55.75,74.8A0.65,0.65 0 1 0 57.05,74.8A0.65,0.65 0 1 0 55.75,74.8Z" />
+</vector>
