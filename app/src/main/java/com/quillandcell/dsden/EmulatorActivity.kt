@@ -84,12 +84,13 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         library = GameLibrary(this)
-        prefs = Prefs(this)
         val found = intent.getStringExtra(EXTRA_GAME_ID)?.let { library.find(it) }
         if (found == null) {
             finish(); return
         }
         game = found
+        // This game's own settings ("Game settings…") win over the global ones.
+        prefs = Prefs(this, game.id)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= 28) {
@@ -244,10 +245,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             listOf(MenuSection(null, LayoutMode.values().map { m ->
                 MenuItem("", m.title, m.description, selected = m == current,
                     iconView = { ctx -> LayoutPreview(ctx, m, portrait) }) {
-                    prefs.setScreensFor(portrait, m)
-                    relayout()
-                    flash(m.title)
-                    closeMenu()
+                    chooseScope(prefs.screensKey(portrait), m.name, m.title) { prefs.setScreensFor(portrait, m) }
                 }
             })),
             onCancel = { closeMenu() }
@@ -305,6 +303,12 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         super.onResume()
         activityResumed = true
         resumedAt = System.currentTimeMillis()
+        applySettings()
+        if (!menuOpen) emu?.setPaused(false)
+    }
+
+    /** Applies every setting again (after Settings or Game settings changed something). */
+    private fun applySettings() {
         // "Reset button layout" in Settings may have cleared the saved layouts.
         if (!controls.editMode) {
             controls.importLayout(true, prefs.layoutPortrait)
@@ -322,7 +326,6 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         controls.showRewind = prefs.rewind && (emu?.rewindEnabled ?: false)
         controls.showMic = prefs.showMicButton
         relayout()
-        if (!menuOpen) emu?.setPaused(false)
     }
 
     override fun onPause() {
@@ -441,6 +444,12 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
                 iconView = { ctx -> LayoutPreview(ctx, prefs.screensFor(portrait), portrait) }) { pickScreenLayout() },
             MenuItem("⇅", "Swap screens", if (prefs.swapScreens) "Swapped" else "Top screen first", Ui.PATCH) { swapScreens(); closeMenu() },
             MenuItem("🎮", "Customize controls", "Move and resize buttons", Ui.PATCH) { startEditingControls() },
+            MenuItem("⚙", "Game settings", prefs.ownCount().let { n ->
+                if (n > 0) "$n setting${if (n == 1) "" else "s"} just for this game" else "Orientation, layout and more, just for this game"
+            }, Ui.PATCH) {
+                // The game stays paused while the settings are open, and resumes when they close.
+                GameSettings.show(this, game, onChanged = { applySettings() }, onClose = { closeMenu() })
+            },
             MenuItem("⚙", "Settings", null, Ui.TEXT_DIM) {
                 menuOpen = false
                 startActivity(Intent(this, SettingsActivity::class.java))
@@ -1087,6 +1096,19 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     }
 
     private val hideFlash = Runnable { toastView.visibility = View.GONE }
+
+    /**
+     * An in-game change to a setting a game can have its own value for: if this game already has
+     * its own, change that; otherwise ask whether it's for this game only or for all games.
+     */
+    private fun chooseScope(key: String, value: Any, label: String, setForAll: () -> Unit) {
+        fun done() { relayout(); flash(label); closeMenu() }
+        if (prefs.hasOwn(key)) { prefs.setOwn(key, value); done(); return }
+        Menus.list(this, label, "Use this for…", listOf(
+            MenuItem("🎮", "This game only", game.name, Ui.ACCENT) { prefs.setOwn(key, value); done() },
+            MenuItem("🌐", "All games", "Changes it in Settings too", Ui.PATCH) { setForAll(); done() }
+        ), onCancel = { closeMenu() })
+    }
 
     private fun flash(message: String) {
         toastView.text = message

@@ -13,8 +13,8 @@ android {
         applicationId = "com.quillandcell.dsden"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 for new apps (since Aug 31, 2026)
-        versionCode = 4
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.2.0"
 
         ndk {
             // arm64 = real phones; x86_64 = the Android Studio emulator

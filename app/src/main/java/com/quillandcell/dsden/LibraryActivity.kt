@@ -476,6 +476,9 @@ class LibraryActivity : Activity() {
                 coverCache.evictAll()
                 refresh()
             },
+            MenuItem("⚙", "Game settings…", Prefs(this, g.id).ownCount().let { n ->
+                if (n > 0) "$n setting${if (n == 1) "" else "s"} just for this game" else "Orientation, layout, speed and more, just for this game"
+            }, Ui.PATCH) { GameSettings.show(this, g) },
             MenuItem("🎬", "Recordings", "Videos and instant replays", Color.parseColor("#C98BDB")) {
                 startActivity(Intent(this, RecordingsActivity::class.java).putExtra(RecordingsActivity.EXTRA_GAME_ID, g.id))
             },

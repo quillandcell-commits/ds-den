@@ -658,6 +658,7 @@ class GameLibrary(private val context: Context) {
     fun remove(g: Game) {
         synchronized(games) { games.remove(g) }
         CheatStore.deleteFor(context, g.id)
+        com.quillandcell.dsden.Prefs(context).forgetGame(g.id)
         deleteStates(g)
         savePath(g).delete()
         File(saveBackupsDir, "${g.id}.sav").delete()

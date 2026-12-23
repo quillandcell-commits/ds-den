@@ -4,10 +4,70 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.quillandcell.dsden.ui.LayoutMode
 
-/** All user settings in one place. */
-class Prefs(context: Context) {
+/**
+ * All user settings in one place.
+ *
+ * With a [gameId], the settings in [PER_GAME] are read from that game's own choice when it has one
+ * ("Game settings…"), and otherwise from the global setting. Writing one of them changes the game's
+ * own choice if it has one, else the global setting. Everything else is always global.
+ */
+class Prefs(context: Context, val gameId: String? = null) {
     private val sp: SharedPreferences =
         context.getSharedPreferences("dsden_settings", Context.MODE_PRIVATE)
+
+    companion object {
+        const val K_ORIENTATION = "orientation"
+        const val K_SCREENS_P = "screensPortrait"
+        const val K_SCREENS_L = "screensLandscape"
+        const val K_SWAP = "swap"
+        const val K_SMOOTH = "smooth"
+        const val K_FF = "ffSpeedX"
+        const val K_SKIN = "skin"
+        const val K_OPACITY = "opacity"
+        const val K_RESUME = "autoResume"
+        /** The settings a game can have its own value for. */
+        val PER_GAME = listOf(K_ORIENTATION, K_SCREENS_P, K_SCREENS_L, K_SWAP, K_SMOOTH, K_FF, K_SKIN, K_OPACITY, K_RESUME)
+    }
+
+    private fun gameKey(id: String, key: String) = "g:$id:$key"
+    /** The key to read and write: the game's own if it has one, else the global one. */
+    private fun rk(key: String): String =
+        if (gameId != null && key in PER_GAME && sp.contains(gameKey(gameId, key))) gameKey(gameId, key) else key
+
+    /** True if this game has its own value for [key]. */
+    fun hasOwn(key: String) = gameId != null && sp.contains(gameKey(gameId, key))
+
+    /** Number of settings this game has its own value for. */
+    fun ownCount() = if (gameId == null) 0 else PER_GAME.count { sp.contains(gameKey(gameId, it)) }
+
+    /** Gives this game its own value for [key] (Boolean, Int, Float or String), or removes it with null. */
+    fun setOwn(key: String, value: Any?) {
+        val id = gameId ?: return
+        val e = sp.edit()
+        when (value) {
+            null -> e.remove(gameKey(id, key))
+            is Boolean -> e.putBoolean(gameKey(id, key), value)
+            is Int -> e.putInt(gameKey(id, key), value)
+            is Float -> e.putFloat(gameKey(id, key), value)
+            is String -> e.putString(gameKey(id, key), value)
+        }
+        e.apply()
+    }
+
+    /** Back to the global settings for this game. */
+    fun clearOwn() {
+        val id = gameId ?: return
+        val e = sp.edit()
+        PER_GAME.forEach { e.remove(gameKey(id, it)) }
+        e.apply()
+    }
+
+    /** Forgets a removed game's own settings. */
+    fun forgetGame(id: String) {
+        val e = sp.edit()
+        PER_GAME.forEach { e.remove(gameKey(id, it)) }
+        e.apply()
+    }
 
     var sound: Boolean
         get() = sp.getBoolean("sound", true)
@@ -28,22 +88,22 @@ class Prefs(context: Context) {
         set(v) = sp.edit().putBoolean("haptics", v).apply()
 
     var smoothScaling: Boolean
-        get() = sp.getBoolean("smooth", false)
-        set(v) = sp.edit().putBoolean("smooth", v).apply()
+        get() = sp.getBoolean(rk(K_SMOOTH), false)
+        set(v) = sp.edit().putBoolean(rk(K_SMOOTH), v).apply()
 
     /** 20..100 */
     var controlsOpacity: Int
-        get() = sp.getInt("opacity", 70)
-        set(v) = sp.edit().putInt("opacity", v.coerceIn(20, 100)).apply()
+        get() = sp.getInt(rk(K_OPACITY), 70)
+        set(v) = sp.edit().putInt(rk(K_OPACITY), v.coerceIn(20, 100)).apply()
 
     /** Speed used when the fast-forward button is on: e.g. 0.5, 2, 3, 8, or 0 for unlimited. */
     var fastForwardSpeed: Float
-        get() = sp.getFloat("ffSpeedX", 3f)
-        set(v) = sp.edit().putFloat("ffSpeedX", v).apply()
+        get() = sp.getFloat(rk(K_FF), 3f)
+        set(v) = sp.edit().putFloat(rk(K_FF), v).apply()
 
     var autoResume: Boolean
-        get() = sp.getBoolean("autoResume", true)
-        set(v) = sp.edit().putBoolean("autoResume", v).apply()
+        get() = sp.getBoolean(rk(K_RESUME), true)
+        set(v) = sp.edit().putBoolean(rk(K_RESUME), v).apply()
 
     var hideControlsWithGamepad: Boolean
         get() = sp.getBoolean("hidePad", true)
@@ -51,24 +111,24 @@ class Prefs(context: Context) {
 
     /** 0 = auto-rotate, 1 = portrait, 2 = landscape */
     var orientation: Int
-        get() = sp.getInt("orientation", 0)
-        set(v) = sp.edit().putInt("orientation", v).apply()
+        get() = sp.getInt(rk(K_ORIENTATION), 0)
+        set(v) = sp.edit().putInt(rk(K_ORIENTATION), v).apply()
 
     /** How the two DS screens are arranged, chosen separately for portrait and landscape. */
     fun screensFor(portrait: Boolean): LayoutMode {
         val default = if (portrait) LayoutMode.STACKED else LayoutMode.SIDE_BY_SIDE
-        return runCatching { LayoutMode.valueOf(sp.getString(screensKey(portrait), default.name)!!) }.getOrDefault(default)
+        return runCatching { LayoutMode.valueOf(sp.getString(rk(screensKey(portrait)), default.name)!!) }.getOrDefault(default)
     }
 
     fun setScreensFor(portrait: Boolean, mode: LayoutMode) =
-        sp.edit().putString(screensKey(portrait), mode.name).apply()
+        sp.edit().putString(rk(screensKey(portrait)), mode.name).apply()
 
-    private fun screensKey(portrait: Boolean) = if (portrait) "screensPortrait" else "screensLandscape"
+    fun screensKey(portrait: Boolean) = if (portrait) K_SCREENS_P else K_SCREENS_L
 
     /** Show the bottom screen where the top one normally goes (and vice versa). */
     var swapScreens: Boolean
-        get() = sp.getBoolean("swap", false)
-        set(v) = sp.edit().putBoolean("swap", v).apply()
+        get() = sp.getBoolean(rk(K_SWAP), false)
+        set(v) = sp.edit().putBoolean(rk(K_SWAP), v).apply()
 
     /** Persisted tree URIs of the auto-scanned game folders. */
     var romFolders: List<String>
@@ -97,8 +157,8 @@ class Prefs(context: Context) {
 
     /** Index into ControlSkins.ALL. */
     var controlSkin: Int
-        get() = sp.getInt("skin", 0)
-        set(v) = sp.edit().putInt("skin", v).apply()
+        get() = sp.getInt(rk(K_SKIN), 0)
+        set(v) = sp.edit().putInt(rk(K_SKIN), v).apply()
 
     /** Custom button positions/sizes (JSON), one per orientation. */
     var layoutPortrait: String?

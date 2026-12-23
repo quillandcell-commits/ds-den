@@ -1,0 +1,39 @@
+<en-US>
+New: Game settings. Long-press a game in your library and choose Game settings to give it its own screen orientation, layouts, swap screens, smoothing, fast-forward speed, button theme and opacity. Anything you leave alone follows your normal settings. You can also open Game settings from the in-game menu.
+</en-US>
+<es-419>
+Nuevo: Ajustes del juego. Mantén presionado un juego en tu biblioteca y elige Ajustes del juego para darle su propia orientación, diseños de pantalla, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones. Lo que no cambies sigue tus ajustes normales. También puedes abrirlos desde el menú del juego.
+</es-419>
+<es-US>
+Nuevo: Ajustes del juego. Mantén presionado un juego en tu biblioteca y elige Ajustes del juego para darle su propia orientación, diseños de pantalla, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones. Lo que no cambies sigue tus ajustes normales. También puedes abrirlos desde el menú del juego.
+</es-US>
+<es-ES>
+Novedad: Ajustes del juego. Mantén pulsado un juego en tu biblioteca y elige Ajustes del juego para darle su propia orientación, diseños de pantalla, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones. Lo que no cambies sigue tus ajustes normales. También puedes abrirlos desde el menú del juego.
+</es-ES>
+<pt-BR>
+Novo: Configurações do jogo. Toque e segure um jogo na biblioteca e escolha Configurações do jogo para dar a ele sua própria orientação de tela, layouts, troca de telas, suavização, velocidade de avanço rápido, tema e opacidade dos botões. O que você não mudar segue suas configurações normais. Também dá para abrir pelo menu do jogo.
+</pt-BR>
+<fr-FR>
+Nouveau : Réglages du jeu. Appuyez longuement sur un jeu de votre bibliothèque et choisissez Réglages du jeu pour lui donner sa propre orientation, ses dispositions d'écran, l'inversion des écrans, le lissage, la vitesse d'avance rapide, le thème et l'opacité des boutons. Le reste suit vos réglages habituels. Accessible aussi depuis le menu en jeu.
+</fr-FR>
+<de-DE>
+Neu: Spieleinstellungen. Tippe in deiner Bibliothek lange auf ein Spiel und wähle Spieleinstellungen, um ihm eigene Ausrichtung, Bildschirm-Layouts, Bildschirmtausch, Glättung, Vorspulgeschwindigkeit, Tasten-Design und Deckkraft zu geben. Alles andere folgt deinen normalen Einstellungen. Auch über das Spielmenü erreichbar.
+</de-DE>
+<it-IT>
+Novità: Impostazioni del gioco. Tieni premuto un gioco nella libreria e scegli Impostazioni del gioco per dargli orientamento, layout dello schermo, scambio schermi, smussatura, velocità di avanzamento rapido, tema e opacità dei pulsanti tutti suoi. Il resto segue le impostazioni normali. Disponibili anche dal menu di gioco.
+</it-IT>
+<ja-JP>
+新機能：ゲームごとの設定。ライブラリでゲームを長押しして「ゲーム設定」を選ぶと、画面の向き、レイアウト、画面の入れ替え、スムージング、早送り速度、ボタンのテーマと不透明度をそのゲームだけに設定できます。変更しない項目は通常の設定に従います。ゲーム中のメニューからも開けます。
+</ja-JP>
+<ko-KR>
+새 기능: 게임별 설정. 라이브러리에서 게임을 길게 누르고 게임 설정을 선택하면 화면 방향, 레이아웃, 화면 바꾸기, 부드럽게 표시, 빨리 감기 속도, 버튼 테마와 투명도를 그 게임에만 따로 지정할 수 있습니다. 바꾸지 않은 항목은 기본 설정을 따릅니다. 게임 중 메뉴에서도 열 수 있습니다.
+</ko-KR>
+<id>
+Baru: Pengaturan game. Tekan lama sebuah game di pustaka lalu pilih Pengaturan game untuk memberinya orientasi layar, tata letak, tukar layar, penghalusan, kecepatan maju cepat, tema dan opasitas tombol sendiri. Yang tidak Anda ubah tetap mengikuti pengaturan biasa. Bisa juga dibuka dari menu dalam game.
+</id>
+<tr-TR>
+Yeni: Oyun ayarları. Kitaplığınızda bir oyuna uzun basıp Oyun ayarları'nı seçerek ona özel ekran yönü, düzenler, ekran değiştirme, yumuşatma, hızlı ileri sarma hızı, düğme teması ve opaklığı verin. Değiştirmedikleriniz normal ayarlarınızı izler. Oyun içi menüden de açılabilir.
+</tr-TR>
+<pl-PL>
+Nowość: Ustawienia gry. Przytrzymaj grę w bibliotece i wybierz Ustawienia gry, aby nadać jej własną orientację ekranu, układy, zamianę ekranów, wygładzanie, prędkość przewijania, motyw i przezroczystość przycisków. Reszta działa według zwykłych ustawień. Dostępne też z menu w grze.
+</pl-PL>
