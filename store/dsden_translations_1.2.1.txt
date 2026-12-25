@@ -1,0 +1,1121 @@
+DS Den store listing translations (1.2.1 ASO update)
+
+=== Spanish (Latin America) – es-419 ===
+App name: DS Den: emulador de DS y NDS
+Short description: Emulador de NDS para tus juegos .nds: portadas, ROM hacks, rebobinado y mandos.
+Full description:
+Pruébalo gratis durante 90 minutos antes de comprarlo. DS Den es un emulador de DS y NDS sin anuncios, basado en melonDS, para los juegos de DS que tienes.
+
+Elige una carpeta y tu biblioteca se llena con portadas, títulos y tiempo de juego. Luego, solo juega. Incluye dos juegos originales para que lo pruebes en cuanto lo instales.
+
+Una sola compra, todo incluido: sin anuncios, sin suscripciones y sin compras dentro de la app.
+
+TU BIBLIOTECA, A TU MANERA
+• Cuadrícula de portadas o lista compacta, con búsqueda y orden por nombre, jugados recientemente, más jugados o añadidos recientemente.
+• Las carpetas se actualizan solas y los juegos se abren donde los guardas, sin ocupar espacio extra. Admite archivos .nds y archivos comprimidos .zip y .7z.
+• Portadas de tus propias imágenes, de imágenes junto a tus juegos o de descargas opcionales de carátulas. Cambia o restablece cualquier portada con una pulsación larga.
+
+DOS PANTALLAS A TU GUSTO
+• Apiladas con el teléfono en vertical, lado a lado en horizontal.
+• Seis diseños: apiladas, lado a lado, lado a lado más grandes, lado a lado completas, una grande y una pequeña, o una sola pantalla.
+• Intercambia las pantallas con un toque, o mantén pulsado el botón para cambiar el diseño sin abrir menús. Tu dedo es el lápiz en la pantalla táctil.
+• Escalado suave si prefieres una imagen más suave que los píxeles nítidos.
+• Se adapta a teléfonos, tabletas y plegables en cualquier orientación.
+
+AJUSTES PARA CADA JUEGO
+• Dale a cada juego su propia orientación, diseños, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones.
+• Lo que no cambies sigue tus ajustes normales.
+
+ROM HACKS FÁCILES
+• Aplica parches .xdelta, .bps, .ups o .ips con un toque.
+• Cada hack es un juego aparte con sus propias partidas, y tu archivo original nunca se modifica.
+
+GUARDA, REBOBINA, REPITE
+• 20 ranuras de guardado con capturas, deshacer la última carga y continuar justo donde lo dejaste.
+• Rebobinado: toca para volver atrás o mantén pulsado para rebobinar con suavidad. Tus partidas guardadas nunca se deshacen.
+• Repetición instantánea: guarda los últimos 10-60 segundos como video, o graba una sesión completa con sonido y compártela.
+• Importa y exporta partidas .sav y .dsv; tus partidas pasan a tu nuevo teléfono con la copia de seguridad de Android.
+
+CONTROLES
+• Mandos y teclados funcionan al instante, con los botones colocados por posición como en una DS real. Ideal para consolas portátiles Android con controles integrados.
+• Los botones en pantalla pueden ocultarse mientras usas un mando y vuelven con un toque.
+• Nueve temas de botones, opacidad ajustable, vibración y un editor para mover y cambiar el tamaño de los botones.
+• Botón de micrófono para los juegos que piden soplar o gritar.
+• Avance rápido hasta 8x y trucos Action Replay DS.
+
+PRIVADO DESDE EL DISEÑO
+• Sin anuncios, sin rastreo y sin cuentas.
+• La descarga de portadas es opcional. Solo se envían los nombres de los juegos para obtener imágenes, y puedes desactivarla en Ajustes.
+
+Ten en cuenta: DS Den ejecuta juegos de DS, incluidos los mejorados para DSi en modo DS. Los juegos solo para DSi, el multijugador inalámbrico local y los accesorios de ranura GBA no son compatibles. Los juegos 3D grandes necesitan un teléfono reciente para ir a máxima velocidad.
+
+Más de la Den: DS Den forma parte de una familia de emuladores sin anuncios para otros sistemas retro, todos con el mismo diseño acogedor.
+
+DS Den es software libre bajo la GNU GPL v3, con el núcleo de código abierto melonDS.
+Código fuente: https://github.com/quillandcell-commits/ds-den
+DS Den no incluye juegos comerciales, BIOS, firmware ni portadas. Usa solo juegos que poseas.
+DS Den no está afiliado ni respaldado por Nintendo.
+
+=== Spanish (United States) – es-US ===
+App name: DS Den: emulador de DS y NDS
+Short description: Emulador NDS para tus juegos .nds: portadas, ROM hacks, rebobinado, controles.
+Full description:
+Pruébalo gratis durante 90 minutos antes de comprarlo. DS Den es un emulador de DS y NDS sin anuncios, basado en melonDS, para los juegos de DS que tienes.
+
+Elige una carpeta y tu biblioteca se llena con portadas, títulos y tiempo de juego. Luego, solo juega. Incluye dos juegos originales para que lo pruebes en cuanto lo instales.
+
+Una sola compra, todo incluido: sin anuncios, sin suscripciones y sin compras dentro de la app.
+
+TU BIBLIOTECA, A TU MANERA
+• Cuadrícula de portadas o lista compacta, con búsqueda y orden por nombre, jugados recientemente, más jugados o añadidos recientemente.
+• Las carpetas se actualizan solas y los juegos se abren donde los guardas, sin ocupar espacio extra. Admite archivos .nds y archivos comprimidos .zip y .7z.
+• Portadas de tus propias imágenes, de imágenes junto a tus juegos o de descargas opcionales de carátulas. Cambia o restablece cualquier portada con una pulsación larga.
+
+DOS PANTALLAS A TU GUSTO
+• Apiladas con el teléfono en vertical, lado a lado en horizontal.
+• Seis diseños: apiladas, lado a lado, lado a lado más grandes, lado a lado completas, una grande y una pequeña, o una sola pantalla.
+• Intercambia las pantallas con un toque, o mantén presionado el botón para cambiar el diseño sin abrir menús. Tu dedo es el lápiz en la pantalla táctil.
+• Escalado suave si prefieres una imagen más suave que los píxeles nítidos.
+• Se adapta a teléfonos, tabletas y plegables en cualquier orientación.
+
+AJUSTES PARA CADA JUEGO
+• Dale a cada juego su propia orientación, diseños, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones.
+• Lo que no cambies sigue tus ajustes normales.
+
+ROM HACKS FÁCILES
+• Aplica parches .xdelta, .bps, .ups o .ips con un toque.
+• Cada hack es un juego aparte con sus propias partidas, y tu archivo original nunca se modifica.
+
+GUARDA, REBOBINA, REPITE
+• 20 ranuras de guardado con capturas, deshacer la última carga y continuar justo donde lo dejaste.
+• Rebobinado: toca para volver atrás o mantén presionado para rebobinar con suavidad. Tus partidas guardadas nunca se deshacen.
+• Repetición instantánea: guarda los últimos 10-60 segundos como video, o graba una sesión completa con sonido y compártela.
+• Importa y exporta partidas .sav y .dsv; tus partidas pasan a tu nuevo teléfono con la copia de seguridad de Android.
+
+CONTROLES
+• Controles y teclados funcionan al instante, con los botones colocados por posición como en una DS real. Ideal para consolas portátiles Android con controles integrados.
+• Los botones en pantalla pueden ocultarse mientras usas un control y vuelven con un toque.
+• Nueve temas de botones, opacidad ajustable, vibración y un editor para mover y cambiar el tamaño de los botones.
+• Botón de micrófono para los juegos que piden soplar o gritar.
+• Avance rápido hasta 8x y trucos Action Replay DS.
+
+PRIVADO DESDE EL DISEÑO
+• Sin anuncios, sin rastreo y sin cuentas.
+• La descarga de portadas es opcional. Solo se envían los nombres de los juegos para obtener imágenes, y puedes desactivarla en Ajustes.
+
+Ten en cuenta: DS Den ejecuta juegos de DS, incluidos los mejorados para DSi en modo DS. Los juegos solo para DSi, el multijugador inalámbrico local y los accesorios de ranura GBA no son compatibles. Los juegos 3D grandes necesitan un teléfono reciente para ir a máxima velocidad.
+
+Más de la Den: DS Den forma parte de una familia de emuladores sin anuncios para otros sistemas retro, todos con el mismo diseño acogedor.
+
+DS Den es software libre bajo la GNU GPL v3, con el núcleo de código abierto melonDS.
+Código fuente: https://github.com/quillandcell-commits/ds-den
+DS Den no incluye juegos comerciales, BIOS, firmware ni portadas. Usa solo juegos que poseas.
+DS Den no está afiliado ni respaldado por Nintendo.
+
+=== Spanish (Spain) – es-ES ===
+App name: DS Den: emulador de DS y NDS
+Short description: Emulador de NDS para tus juegos .nds: carátulas, ROM hacks, rebobinado y mandos.
+Full description:
+Pruébalo gratis durante 90 minutos antes de comprarlo. DS Den es un emulador de DS y NDS sin anuncios, basado en melonDS, para los juegos de DS que tienes.
+
+Elige una carpeta y tu biblioteca se llena con carátulas, títulos y tiempo de juego. Luego, solo juega. Incluye dos juegos originales para que lo pruebes nada más instalarlo.
+
+Una sola compra, todo incluido: sin anuncios, sin suscripciones y sin compras dentro de la aplicación.
+
+TU BIBLIOTECA, A TU MANERA
+• Cuadrícula de carátulas o lista compacta, con búsqueda y orden por nombre, jugados recientemente, más jugados o añadidos recientemente.
+• Las carpetas se actualizan solas y los juegos se abren donde los guardas, sin ocupar espacio extra. Admite archivos .nds y archivos comprimidos .zip y .7z.
+• Carátulas de tus propias imágenes, de imágenes junto a tus juegos o de descargas opcionales. Cambia o restablece cualquier carátula con una pulsación larga.
+
+DOS PANTALLAS A TU GUSTO
+• Apiladas con el móvil en vertical, una al lado de la otra en horizontal.
+• Seis diseños: apiladas, lado a lado, lado a lado más grandes, lado a lado completas, una grande y una pequeña, o una sola pantalla.
+• Intercambia las pantallas con un toque, o mantén pulsado el botón para cambiar el diseño sin abrir menús. Tu dedo es el lápiz en la pantalla táctil.
+• Escalado suave si prefieres una imagen más suave que los píxeles nítidos.
+• Se adapta a móviles, tabletas y plegables en cualquier orientación.
+
+AJUSTES PARA CADA JUEGO
+• Dale a cada juego su propia orientación, diseños, intercambio de pantallas, suavizado, velocidad de avance rápido, tema y opacidad de botones.
+• Lo que no cambies sigue tus ajustes normales.
+
+ROM HACKS FÁCILES
+• Aplica parches .xdelta, .bps, .ups o .ips con un toque.
+• Cada hack es un juego aparte con sus propias partidas, y tu archivo original nunca se modifica.
+
+GUARDA, REBOBINA, REPITE
+• 20 ranuras de guardado con capturas, deshacer la última carga y continuar justo donde lo dejaste.
+• Rebobinado: toca para volver atrás o mantén pulsado para rebobinar con suavidad. Tus partidas guardadas nunca se deshacen.
+• Repetición instantánea: guarda los últimos 10-60 segundos como vídeo, o graba una sesión completa con sonido y compártela.
+• Importa y exporta partidas .sav y .dsv; tus partidas pasan a tu nuevo móvil con la copia de seguridad de Android.
+
+CONTROLES
+• Mandos y teclados funcionan al instante, con los botones colocados por posición como en una DS real. Ideal para consolas portátiles Android con controles integrados.
+• Los botones en pantalla pueden ocultarse mientras usas un mando y vuelven con un toque.
+• Nueve temas de botones, opacidad ajustable, vibración y un editor para mover y cambiar el tamaño de los botones.
+• Botón de micrófono para los juegos que piden soplar o gritar.
+• Avance rápido hasta 8x y trucos Action Replay DS.
+
+PRIVADO DESDE EL DISEÑO
+• Sin anuncios, sin rastreo y sin cuentas.
+• La descarga de carátulas es opcional. Solo se envían los nombres de los juegos para obtener imágenes, y puedes desactivarla en Ajustes.
+
+Ten en cuenta: DS Den ejecuta juegos de DS, incluidos los mejorados para DSi en modo DS. Los juegos solo para DSi, el multijugador inalámbrico local y los accesorios de ranura GBA no son compatibles. Los juegos 3D grandes necesitan un móvil reciente para ir a máxima velocidad.
+
+Más de la Den: DS Den forma parte de una familia de emuladores sin anuncios para otros sistemas retro, todos con el mismo diseño acogedor.
+
+DS Den es software libre bajo la GNU GPL v3, con el núcleo de código abierto melonDS.
+Código fuente: https://github.com/quillandcell-commits/ds-den
+DS Den no incluye juegos comerciales, BIOS, firmware ni carátulas. Usa solo juegos que poseas.
+DS Den no está afiliado ni respaldado por Nintendo.
+
+=== Portuguese (Brazil) – pt-BR ===
+App name: DS Den: emulador de DS e NDS
+Short description: Emulador de NDS para seus jogos .nds: capas, ROM hacks, retroceder e controles.
+Full description:
+Experimente grátis por 90 minutos antes de comprar. O DS Den é um emulador de DS e NDS sem anúncios, baseado no melonDS, para os jogos de DS que você possui.
+
+Escolha uma pasta e sua biblioteca se enche de capas, títulos e tempo de jogo. Depois, é só jogar. Vem com dois jogos originais para você testar assim que instalar.
+
+Uma compra, tudo incluído: sem anúncios, sem assinaturas e sem compras no app.
+
+SUA BIBLIOTECA, DO SEU JEITO
+• Grade de capas ou lista compacta, com busca e ordenação por nome, jogados recentemente, mais jogados ou adicionados recentemente.
+• As pastas se atualizam sozinhas e os jogos rodam de onde você os guarda, sem ocupar espaço extra. Aceita arquivos .nds e arquivos compactados .zip e .7z.
+• Capas das suas próprias imagens, de imagens ao lado dos jogos ou de downloads opcionais. Defina ou redefina qualquer capa com um toque longo.
+
+DUAS TELAS, DO SEU JEITO
+• Empilhadas com o celular em pé, lado a lado na horizontal.
+• Seis layouts: empilhadas, lado a lado, lado a lado maior, lado a lado em tela cheia, uma grande e uma pequena, ou uma tela por vez.
+• Troque as telas com um toque, ou segure o botão para mudar o layout sem abrir menus. Seu dedo é a caneta na tela de toque.
+• Suavização se você prefere uma imagem mais suave que pixels nítidos.
+• Funciona em celulares, tablets e dobráveis em qualquer orientação.
+
+CONFIGURAÇÕES PARA CADA JOGO
+• Dê a cada jogo sua própria orientação, layouts, troca de telas, suavização, velocidade de avanço rápido, tema e opacidade dos botões.
+• O que você não mudar segue suas configurações normais.
+
+ROM HACKS FÁCEIS
+• Aplique patches .xdelta, .bps, .ups ou .ips com um toque.
+• Cada hack vira um jogo separado com seus próprios saves, e seu arquivo original nunca é alterado.
+
+SALVE, RETROCEDA, REVEJA
+• 20 espaços de save state com capturas, desfazer o último carregamento e continuar exatamente de onde parou.
+• Retroceder: toque para voltar ou segure para retroceder suavemente. Seus saves do jogo nunca são desfeitos.
+• Replay instantâneo: salve os últimos 10-60 segundos como vídeo, ou grave uma sessão inteira com som e compartilhe.
+• Importe e exporte saves .sav e .dsv; seus saves vão para o celular novo com o backup do Android.
+
+CONTROLES
+• Controles e teclados funcionam na hora, com os botões combinados por posição como num DS de verdade. Ótimo em portáteis Android com controles embutidos.
+• Os botões na tela podem se esconder enquanto você usa um controle e voltam com um toque.
+• Nove temas de botões, opacidade ajustável, vibração e um editor para mover e redimensionar os botões.
+• Botão de microfone para jogos que pedem para soprar ou gritar.
+• Avanço rápido até 8x e cheats Action Replay DS.
+
+PRIVADO POR PADRÃO
+• Sem anúncios, sem rastreamento e sem contas.
+• O download de capas é opcional. Só os nomes dos jogos são enviados, para buscar imagens, e você pode desativar isso nas Configurações.
+
+Bom saber: o DS Den roda jogos de DS, incluindo os aprimorados para DSi no modo DS. Jogos exclusivos de DSi, multijogador sem fio local e acessórios do slot GBA não são compatíveis. Jogos 3D grandes precisam de um celular recente para rodar na velocidade máxima.
+
+Mais da Den: o DS Den faz parte de uma família de emuladores sem anúncios para outros sistemas retrô, todos com o mesmo design aconchegante.
+
+O DS Den é software livre sob a GNU GPL v3, com o núcleo de código aberto melonDS.
+Código-fonte: https://github.com/quillandcell-commits/ds-den
+O DS Den não inclui jogos comerciais, BIOS, firmware nem capas. Jogue apenas jogos que você possui.
+O DS Den não é afiliado nem endossado pela Nintendo.
+
+=== French (France) – fr-FR ===
+App name: DS Den : émulateur DS et NDS
+Short description: Émulateur NDS pour vos jeux .nds : jaquettes, ROM hacks, rembobinage, manettes.
+Full description:
+Essayez-le gratuitement pendant 90 minutes avant de l'acheter. DS Den est un émulateur DS et NDS sans publicité, basé sur melonDS, pour les jeux DS que vous possédez.
+
+Choisissez un dossier et votre bibliothèque se remplit de jaquettes, de titres et de temps de jeu. Ensuite, jouez. Deux jeux originaux sont inclus pour l'essayer dès l'installation.
+
+Un seul achat, tout compris : pas de publicité, pas d'abonnement, pas d'achats intégrés.
+
+VOTRE BIBLIOTHÈQUE, À VOTRE FAÇON
+• Grille de jaquettes ou liste compacte, avec recherche et tri par nom, joués récemment, les plus joués ou ajoutés récemment.
+• Les dossiers se mettent à jour tout seuls et les jeux se lancent là où vous les rangez, sans prendre de place en plus. Accepte les fichiers .nds et les archives .zip et .7z.
+• Jaquettes issues de vos images, d'images à côté de vos jeux ou de téléchargements facultatifs. Définissez ou réinitialisez une jaquette d'un appui long.
+
+DEUX ÉCRANS, VOTRE DISPOSITION
+• Empilés quand le téléphone est à la verticale, côte à côte à l'horizontale.
+• Six dispositions : empilés, côte à côte, côte à côte plus grands, côte à côte plein écran, un grand et un petit, ou un écran à la fois.
+• Inversez les écrans d'un toucher, ou maintenez le bouton pour changer de disposition sans ouvrir de menu. Votre doigt sert de stylet sur l'écran tactile.
+• Lissage si vous préférez une image plus douce aux pixels nets.
+• S'adapte aux téléphones, tablettes et pliables, dans tous les sens.
+
+DES RÉGLAGES POUR CHAQUE JEU
+• Donnez à chaque jeu sa propre orientation, ses dispositions, l'inversion des écrans, le lissage, la vitesse d'avance rapide, le thème et l'opacité des boutons.
+• Tout ce que vous ne changez pas suit vos réglages habituels.
+
+ROM HACKS FACILES
+• Appliquez des patchs .xdelta, .bps, .ups ou .ips en un toucher.
+• Chaque hack devient un jeu à part avec ses propres sauvegardes, et votre fichier d'origine n'est jamais modifié.
+
+SAUVEGARDER, REVENIR, REVOIR
+• 20 emplacements de sauvegarde d'état avec captures, annulation du dernier chargement et reprise exactement où vous en étiez.
+• Retour arrière : touchez pour revenir en arrière ou maintenez pour rembobiner en douceur. Vos sauvegardes en jeu ne sont jamais annulées.
+• Replay instantané : enregistrez les 10 à 60 dernières secondes en vidéo, ou toute une session avec le son, et partagez-la.
+• Importez et exportez les sauvegardes .sav et .dsv ; elles vous suivent sur un nouveau téléphone grâce à la sauvegarde Android.
+
+COMMANDES
+• Manettes et claviers fonctionnent tout de suite, avec les boutons placés par position comme sur une vraie DS. Idéal sur les consoles portables Android à commandes intégrées.
+• Les boutons à l'écran peuvent se masquer quand vous utilisez une manette, et reviennent d'un toucher.
+• Neuf thèmes de boutons, opacité réglable, vibration et un éditeur pour déplacer et redimensionner les boutons.
+• Bouton micro pour les jeux qui demandent de souffler ou de crier.
+• Avance rapide jusqu'à 8x et codes Action Replay DS.
+
+CONFIDENTIEL PAR NATURE
+• Pas de publicité, pas de suivi, pas de compte.
+• Le téléchargement des jaquettes est facultatif. Seuls les noms des jeux sont envoyés, pour trouver les images, et vous pouvez le désactiver dans les Réglages.
+
+Bon à savoir : DS Den lit les jeux DS, y compris ceux améliorés pour DSi en mode DS. Les jeux exclusifs DSi, le multijoueur sans fil local et les accessoires du port GBA ne sont pas pris en charge. Les gros jeux 3D demandent un téléphone récent pour tourner à pleine vitesse.
+
+Plus de la Den : DS Den fait partie d'une famille d'émulateurs sans publicité pour d'autres consoles rétro, tous avec le même design chaleureux.
+
+DS Den est un logiciel libre sous licence GNU GPL v3, propulsé par le cœur open source melonDS.
+Code source : https://github.com/quillandcell-commits/ds-den
+DS Den n'inclut aucun jeu commercial, BIOS, firmware ni jaquette. Ne jouez qu'aux jeux que vous possédez.
+DS Den n'est ni affilié à Nintendo ni approuvé par Nintendo.
+
+=== German – de-DE ===
+App name: DS Den: DS- & NDS-Emulator
+Short description: NDS-Emulator für deine .nds-Spiele: Cover, ROM-Hacks, Zurückspulen, Controller.
+Full description:
+Teste 90 Minuten kostenlos, bevor du kaufst. DS Den ist ein werbefreier DS- und NDS-Emulator auf Basis von melonDS, für die DS-Spiele, die du besitzt.
+
+Wähle einen Ordner, und deine Bibliothek füllt sich mit Covern, Titeln und Spielzeit. Dann einfach spielen. Zwei eigene Spiele sind dabei, damit du sofort nach der Installation loslegen kannst.
+
+Ein Kauf, alles inklusive: keine Werbung, keine Abos, keine In-App-Käufe.
+
+DEINE BIBLIOTHEK, WIE DU SIE WILLST
+• Raster mit Covern oder kompakte Liste, mit Suche und Sortierung nach Name, zuletzt gespielt, meistgespielt oder zuletzt hinzugefügt.
+• Spieleordner aktualisieren sich selbst, und Spiele laufen dort, wo du sie speicherst, ohne zusätzlichen Platz. Unterstützt .nds-Dateien sowie .zip- und .7z-Archive.
+• Cover aus deinen eigenen Bildern, aus Bildern neben deinen Spieldateien oder aus optionalen Cover-Downloads. Lange drücken, um ein Cover festzulegen oder zurückzusetzen.
+
+ZWEI BILDSCHIRME, DEIN LAYOUT
+• Übereinander im Hochformat, nebeneinander im Querformat.
+• Sechs Layouts: übereinander, nebeneinander, nebeneinander größer, nebeneinander voll, einer groß und einer klein, oder ein Bildschirm auf einmal.
+• Bildschirme mit einem Tipp tauschen, oder den Tausch-Knopf halten, um das Layout ohne Menü zu wechseln. Dein Finger ist der Stylus auf dem Touchscreen.
+• Weiche Skalierung, wenn du ein weicheres Bild statt scharfer Pixel möchtest.
+• Passt auf Handys, Tablets und Foldables, in jeder Ausrichtung.
+
+EINSTELLUNGEN FÜR JEDES SPIEL
+• Gib jedem Spiel eigene Ausrichtung, Layouts, Bildschirmtausch, Glättung, Vorspulgeschwindigkeit, Tasten-Design und Deckkraft.
+• Alles, was du nicht änderst, folgt deinen normalen Einstellungen.
+
+ROM-HACKS GANZ EINFACH
+• Wende .xdelta-, .bps-, .ups- oder .ips-Patches mit einem Tipp an.
+• Jeder Hack wird ein eigenes Spiel mit eigenen Spielständen, und deine Originaldatei bleibt unverändert.
+
+SPEICHERN, ZURÜCKSPULEN, WIEDERHOLEN
+• 20 Speicherstand-Plätze mit Screenshots, letztes Laden rückgängig machen und genau dort weitermachen, wo du aufgehört hast.
+• Zurückspulen: tippen, um zurückzuspringen, oder halten, um flüssig zurückzuspulen. Deine Spielstände im Spiel werden nie rückgängig gemacht.
+• Sofort-Wiederholung: speichere die letzten 10-60 Sekunden als Video, oder nimm eine ganze Sitzung mit Ton auf und teile sie.
+• Importiere und exportiere .sav- und .dsv-Spielstände; per Android-Backup ziehen sie mit auf dein neues Handy um.
+
+STEUERUNG
+• Controller und Tastaturen funktionieren sofort, die Tasten sind nach Position belegt wie bei einem echten DS. Ideal für Android-Handhelds mit eingebauter Steuerung.
+• Die Bildschirmtasten können sich ausblenden, während du einen Controller nutzt, und kommen mit einem Tipp zurück.
+• Neun Tasten-Designs, einstellbare Deckkraft, Vibration und ein Editor zum Verschieben und Skalieren der Tasten.
+• Mikrofon-Taste für Spiele, in denen du pusten oder rufen sollst.
+• Vorspulen bis 8x und Action Replay DS-Cheats.
+
+PRIVAT VON GRUND AUF
+• Keine Werbung, kein Tracking, keine Konten.
+• Cover-Downloads sind optional. Es werden nur Spielenamen gesendet, um Bilder zu finden, und du kannst es in den Einstellungen ausschalten.
+
+Gut zu wissen: DS Den spielt DS-Spiele, auch DSi-erweiterte im DS-Modus. Reine DSi-Spiele, lokaler Drahtlos-Mehrspieler und GBA-Slot-Zubehör werden nicht unterstützt. Große 3D-Spiele brauchen ein aktuelles Handy für volle Geschwindigkeit.
+
+Mehr aus der Den: DS Den gehört zu einer Familie werbefreier Emulatoren für andere Retro-Systeme, alle im gleichen gemütlichen Design.
+
+DS Den ist freie Software unter der GNU GPL v3, angetrieben vom Open-Source-Kern melonDS.
+Quellcode: https://github.com/quillandcell-commits/ds-den
+DS Den enthält keine kommerziellen Spiele, kein BIOS, keine Firmware und keine Cover. Spiele nur Spiele, die du besitzt.
+DS Den ist nicht mit Nintendo verbunden und wird nicht von Nintendo unterstützt.
+
+=== Italian – it-IT ===
+App name: DS Den: emulatore DS e NDS
+Short description: Emulatore NDS per i tuoi giochi .nds: copertine, ROM hack, rewind, controller.
+Full description:
+Provalo gratis per 90 minuti prima di acquistarlo. DS Den è un emulatore DS e NDS senza pubblicità, basato su melonDS, per i giochi DS che possiedi.
+
+Scegli una cartella e la tua libreria si riempie di copertine, titoli e tempo di gioco. Poi, gioca. Include due giochi originali per provarlo appena installato.
+
+Un solo acquisto, tutto incluso: niente pubblicità, niente abbonamenti, niente acquisti in-app.
+
+LA TUA LIBRERIA, A MODO TUO
+• Griglia di copertine o elenco compatto, con ricerca e ordinamento per nome, giocati di recente, più giocati o aggiunti di recente.
+• Le cartelle si aggiornano da sole e i giochi partono da dove li tieni, senza occupare spazio in più. Supporta file .nds e archivi .zip e .7z.
+• Copertine dalle tue immagini, da immagini accanto ai giochi o da download facoltativi. Imposta o ripristina una copertina con una pressione prolungata.
+
+DUE SCHERMI, LA TUA DISPOSIZIONE
+• Uno sopra l'altro in verticale, affiancati in orizzontale.
+• Sei disposizioni: impilati, affiancati, affiancati più grandi, affiancati a tutto schermo, uno grande e uno piccolo, o uno schermo alla volta.
+• Scambia gli schermi con un tocco, o tieni premuto il pulsante per cambiare disposizione senza aprire menu. Il tuo dito è lo stilo sul touch screen.
+• Scalatura morbida se preferisci un'immagine più morbida ai pixel nitidi.
+• Si adatta a telefoni, tablet e pieghevoli in ogni orientamento.
+
+IMPOSTAZIONI PER OGNI GIOCO
+• Dai a ogni gioco orientamento, disposizioni, scambio schermi, smussatura, velocità di avanzamento rapido, tema e opacità dei pulsanti tutti suoi.
+• Tutto ciò che non cambi segue le impostazioni normali.
+
+ROM HACK FACILI
+• Applica patch .xdelta, .bps, .ups o .ips con un tocco.
+• Ogni hack diventa un gioco a sé con i propri salvataggi, e il file originale non viene mai modificato.
+
+SALVA, RIAVVOLGI, RIVEDI
+• 20 slot di salvataggio rapido con screenshot, annulla l'ultimo caricamento e riprendi esattamente da dove avevi lasciato.
+• Riavvolgi: tocca per tornare indietro o tieni premuto per riavvolgere in modo fluido. I salvataggi di gioco non vengono mai annullati.
+• Replay istantaneo: salva gli ultimi 10-60 secondi come video, o registra un'intera sessione con l'audio e condividila.
+• Importa ed esporta salvataggi .sav e .dsv; con il backup di Android passano al tuo nuovo telefono.
+
+CONTROLLI
+• Controller e tastiere funzionano subito, con i tasti abbinati per posizione come su un vero DS. Ottimo sulle console portatili Android con controlli integrati.
+• I pulsanti su schermo possono nascondersi mentre usi un controller e tornano con un tocco.
+• Nove temi per i pulsanti, opacità regolabile, vibrazione e un editor per spostare e ridimensionare i pulsanti.
+• Pulsante microfono per i giochi che chiedono di soffiare o gridare.
+• Avanzamento rapido fino a 8x e trucchi Action Replay DS.
+
+PRIVATO PER SCELTA
+• Niente pubblicità, niente tracciamento, niente account.
+• Il download delle copertine è facoltativo. Vengono inviati solo i nomi dei giochi, per trovare le immagini, e puoi disattivarlo nelle Impostazioni.
+
+Da sapere: DS Den esegue giochi DS, compresi quelli migliorati per DSi in modalità DS. I giochi solo DSi, il multigiocatore wireless locale e gli accessori per lo slot GBA non sono supportati. I grandi giochi 3D richiedono un telefono recente per girare a piena velocità.
+
+Altro dalla Den: DS Den fa parte di una famiglia di emulatori senza pubblicità per altri sistemi retrò, tutti con lo stesso design accogliente.
+
+DS Den è software libero con licenza GNU GPL v3, basato sul core open source melonDS.
+Codice sorgente: https://github.com/quillandcell-commits/ds-den
+DS Den non include giochi commerciali, BIOS, firmware o copertine. Gioca solo ai giochi che possiedi.
+DS Den non è affiliato né approvato da Nintendo.
+
+=== Japanese – ja-JP ===
+App name: DS Den：DS・NDSエミュレーター
+Short description: お手持ちの.ndsゲーム用NDSエミュレーター：パッケージ画像、ROMハック、巻き戻し、コントローラー。
+Full description:
+購入前に90分間無料でお試しいただけます。DS Denは、melonDSをベースにした広告なしのDS・NDSエミュレーターです。お手持ちのDSゲームをお楽しみください。
+
+フォルダーを選ぶだけで、パッケージ画像、タイトル、プレイ時間がライブラリにそろいます。あとは遊ぶだけ。オリジナルゲームを2本内蔵しているので、インストールしてすぐに試せます。
+
+一度の購入ですべて利用可能：広告なし、サブスクなし、アプリ内課金なし。
+
+自分好みのライブラリ
+• パッケージ画像のグリッドまたはコンパクトなリスト。検索と、名前・最近遊んだ順・よく遊ぶ順・最近追加した順での並べ替えに対応。
+• ゲームフォルダーは自動で更新され、保存場所から直接プレイするので余分な容量を使いません。.ndsファイルと.zip・.7zアーカイブに対応。
+• パッケージ画像は自分の画像、ゲームファイルの横にある画像、または任意のダウンロードから。長押しで設定・リセットできます。
+
+2画面を好きなレイアウトで
+• 縦持ちでは上下、横持ちでは左右に表示。
+• 6つのレイアウト：上下、左右、左右（大きめ）、左右（全画面）、大小、1画面ずつ。
+• タップで画面を入れ替え、長押しでメニューを開かずにレイアウトを変更。タッチ画面では指がタッチペンになります。
+• くっきりしたドットより柔らかい表示が好みならスムージングも。
+• スマホ、タブレット、折りたたみ端末のどの向きにもフィット。
+
+ゲームごとの設定
+• ゲームごとに画面の向き、レイアウト、画面の入れ替え、スムージング、早送り速度、ボタンのテーマと不透明度を個別に設定。
+• 変更しない項目は通常の設定に従います。
+
+かんたんROMハック
+• .xdelta、.bps、.ups、.ipsパッチをワンタップで適用。
+• ハックごとに独立したゲームとセーブデータになり、元のファイルは変更されません。
+
+セーブ、巻き戻し、リプレイ
+• スクリーンショット付きの20個のステートセーブ枠、直前のロードの取り消し、中断した場所からの再開。
+• 巻き戻し：タップで少し戻り、長押しでなめらかに巻き戻し。ゲーム内のセーブは取り消されません。
+• インスタントリプレイ：直近10〜60秒を動画で保存。音声付きでプレイ全体を録画して共有も。
+• .savと.dsvのセーブデータのインポート・エクスポートに対応。Androidのバックアップで新しいスマホにも引き継げます。
+
+操作
+• コントローラーとキーボードがすぐに使え、ボタンは本物のDSと同じ位置で割り当て。コントローラー内蔵のAndroid携帯ゲーム機にも最適。
+• コントローラー使用中は画面上のボタンを隠せて、タップで再表示。
+• 9種類のボタンテーマ、不透明度の調整、振動、ドラッグで位置とサイズを変えられるボタンエディター。
+• 息を吹きかけたり叫んだりするゲーム用のマイクボタン。
+• 最大8倍の早送りとAction Replay DSのチート。
+
+プライバシー重視
+• 広告なし、トラッキングなし、アカウント不要。
+• パッケージ画像のダウンロードは任意です。画像の取得にはゲーム名だけを送信し、設定でオフにできます。
+
+ご注意：DS DenはDSゲーム（DSi対応ソフトはDSモード）を遊べます。DSi専用ソフト、ローカル通信の対戦・協力プレイ、GBAスロット用周辺機器には対応していません。大型の3Dゲームをフルスピードで動かすには新しいスマホが必要です。
+
+Denファミリー：DS Denは、ほかのレトロゲーム機向けの広告なしエミュレーターシリーズの一つで、どれも同じ居心地のよいデザインです。
+
+DS DenはGNU GPL v3のフリーソフトウェアで、オープンソースのmelonDSコアで動作します。
+ソースコード：https://github.com/quillandcell-commits/ds-den
+DS Denには市販ゲーム、BIOS、ファームウェア、パッケージ画像は含まれていません。お持ちのゲームのみでお楽しみください。
+DS Denは任天堂とは関係がなく、任天堂の承認を受けたものではありません。
+
+=== Korean – ko-KR ===
+App name: DS Den: DS·NDS 에뮬레이터
+Short description: 내 .nds 게임용 NDS 에뮬레이터: 표지 라이브러리, ROM 핵, 되감기, 컨트롤러.
+Full description:
+구매 전 90분 동안 무료로 체험해 보세요. DS Den은 melonDS 기반의 광고 없는 DS·NDS 에뮬레이터로, 내가 가진 DS 게임을 위한 앱입니다.
+
+폴더를 고르면 라이브러리가 표지, 제목, 플레이 시간으로 채워집니다. 그다음엔 플레이만 하면 됩니다. 오리지널 게임 2개가 들어 있어 설치하자마자 바로 체험할 수 있습니다.
+
+한 번 구매로 모든 기능: 광고 없음, 구독 없음, 인앱 결제 없음.
+
+내 방식대로 라이브러리
+• 표지 그리드 또는 간단한 목록, 검색 및 이름·최근 플레이·많이 플레이·최근 추가 순 정렬.
+• 게임 폴더가 자동으로 업데이트되고, 게임을 저장된 위치에서 바로 실행해 추가 공간을 쓰지 않습니다. .nds 파일과 .zip·.7z 압축 파일 지원.
+• 표지는 내 사진, 게임 파일 옆의 이미지 또는 선택형 다운로드로. 길게 눌러 설정하거나 초기화하세요.
+
+두 화면, 내 레이아웃
+• 세로로 들면 위아래로, 가로로 들면 나란히.
+• 6가지 레이아웃: 위아래, 나란히, 나란히(크게), 나란히(전체), 큰 화면과 작은 화면, 한 번에 한 화면.
+• 탭 한 번으로 화면 전환, 길게 누르면 메뉴 없이 레이아웃 변경. 터치 화면에서는 손가락이 스타일러스입니다.
+• 선명한 픽셀보다 부드러운 화면을 원하면 부드러운 확대.
+• 휴대폰, 태블릿, 폴더블 기기를 어떤 방향으로 들어도 맞춰집니다.
+
+게임별 설정
+• 게임마다 화면 방향, 레이아웃, 화면 바꾸기, 부드럽게 표시, 빨리 감기 속도, 버튼 테마와 투명도를 따로 지정하세요.
+• 바꾸지 않은 항목은 기본 설정을 따릅니다.
+
+쉬운 ROM 핵
+• .xdelta, .bps, .ups, .ips 패치를 탭 한 번으로 적용.
+• 각 핵은 자체 저장 데이터를 가진 별도 게임이 되며, 원본 파일은 절대 바뀌지 않습니다.
+
+저장, 되감기, 다시 보기
+• 스크린샷이 있는 20개의 상태 저장 슬롯, 마지막 불러오기 취소, 멈춘 곳에서 그대로 이어하기.
+• 되감기: 탭하면 조금 뒤로, 길게 누르면 부드럽게 되감기. 게임 내 저장은 절대 취소되지 않습니다.
+• 즉시 리플레이: 최근 10~60초를 동영상으로 저장하거나, 소리와 함께 전체 플레이를 녹화해 공유하세요.
+• .sav와 .dsv 저장 파일 가져오기/내보내기, Android 백업으로 새 휴대폰에도 그대로.
+
+조작
+• 컨트롤러와 키보드를 바로 사용할 수 있고, 버튼은 실제 DS처럼 위치에 맞춰 배치됩니다. 컨트롤러가 내장된 Android 휴대용 게임기에도 좋습니다.
+• 컨트롤러를 쓰는 동안 화면 버튼을 숨길 수 있고, 탭하면 다시 나타납니다.
+• 9가지 버튼 테마, 투명도 조절, 진동, 드래그로 위치와 크기를 바꾸는 버튼 편집기.
+• 불거나 소리쳐야 하는 게임을 위한 마이크 버튼.
+• 최대 8배 빨리 감기와 Action Replay DS 치트.
+
+개인정보 보호 중심
+• 광고 없음, 추적 없음, 계정 없음.
+• 표지 다운로드는 선택 사항입니다. 이미지를 가져오기 위해 게임 이름만 전송되며, 설정에서 끌 수 있습니다.
+
+참고: DS Den은 DS 게임을 실행하며, DSi 강화 게임은 DS 모드로 실행됩니다. DSi 전용 게임, 로컬 무선 멀티플레이, GBA 슬롯 주변기기는 지원하지 않습니다. 대형 3D 게임을 최고 속도로 실행하려면 최신 휴대폰이 필요합니다.
+
+Den 패밀리: DS Den은 다른 레트로 기기를 위한 광고 없는 에뮬레이터 시리즈의 하나로, 모두 같은 아늑한 디자인입니다.
+
+DS Den은 GNU GPL v3 자유 소프트웨어이며, 오픈소스 melonDS 코어로 작동합니다.
+소스 코드: https://github.com/quillandcell-commits/ds-den
+DS Den에는 상용 게임, BIOS, 펌웨어, 표지가 포함되어 있지 않습니다. 직접 소유한 게임만 플레이하세요.
+DS Den은 Nintendo와 제휴하거나 Nintendo의 승인을 받지 않았습니다.
+
+=== Indonesian – id ===
+App name: DS Den: Emulator DS & NDS
+Short description: Emulator NDS untuk game .nds milikmu: sampul, ROM hack, putar mundur, kontroler.
+Full description:
+Coba gratis selama 90 menit sebelum membeli. DS Den adalah emulator DS dan NDS tanpa iklan berbasis melonDS, untuk game DS yang kamu miliki.
+
+Pilih folder dan pustakamu terisi sampul, judul, dan waktu bermain. Lalu tinggal main. Ada dua game orisinal bawaan agar kamu bisa langsung mencobanya setelah dipasang.
+
+Sekali beli, semua termasuk: tanpa iklan, tanpa langganan, tanpa pembelian dalam aplikasi.
+
+PUSTAKA SESUAI KEINGINANMU
+• Kisi sampul atau daftar ringkas, dengan pencarian dan urutan berdasarkan nama, terakhir dimainkan, paling sering dimainkan, atau terakhir ditambahkan.
+• Folder game diperbarui sendiri dan game dimainkan langsung dari tempat kamu menyimpannya, tanpa memakan ruang tambahan. Mendukung file .nds serta arsip .zip dan .7z.
+• Sampul dari gambarmu sendiri, gambar di samping file game, atau unduhan sampul opsional. Atur atau setel ulang sampul dengan tekan lama.
+
+DUA LAYAR, TATA LETAKMU
+• Bertumpuk saat ponsel tegak, berdampingan saat miring.
+• Enam tata letak: bertumpuk, berdampingan, berdampingan lebih besar, berdampingan penuh, satu besar dan satu kecil, atau satu layar sekaligus.
+• Tukar layar dengan sekali ketuk, atau tahan tombolnya untuk mengganti tata letak tanpa membuka menu. Jarimu adalah stylus di layar sentuh.
+• Penskalaan halus jika kamu lebih suka gambar lembut daripada piksel tajam.
+• Pas di ponsel, tablet, dan perangkat lipat dalam orientasi apa pun.
+
+PENGATURAN UNTUK SETIAP GAME
+• Beri setiap game orientasi layar, tata letak, tukar layar, penghalusan, kecepatan maju cepat, tema, dan opasitas tombol sendiri.
+• Yang tidak kamu ubah tetap mengikuti pengaturan biasa.
+
+ROM HACK DENGAN MUDAH
+• Terapkan patch .xdelta, .bps, .ups, atau .ips dengan sekali ketuk.
+• Setiap hack menjadi game tersendiri dengan simpanannya sendiri, dan file aslimu tidak pernah diubah.
+
+SIMPAN, PUTAR MUNDUR, PUTAR ULANG
+• 20 slot save state dengan tangkapan layar, batalkan muat terakhir, dan lanjutkan tepat di tempat kamu berhenti.
+• Putar mundur: ketuk untuk melompat mundur, atau tahan untuk memutar mundur dengan mulus. Simpanan dalam game tidak pernah dibatalkan.
+• Putar ulang instan: simpan 10-60 detik terakhir sebagai video, atau rekam seluruh sesi dengan suara lalu bagikan.
+• Impor dan ekspor simpanan .sav dan .dsv; simpananmu ikut pindah ke ponsel baru lewat cadangan Android.
+
+KONTROL
+• Kontroler dan keyboard langsung berfungsi, dengan tombol dipetakan sesuai posisi seperti DS asli. Cocok untuk handheld Android dengan kontrol bawaan.
+• Tombol di layar bisa tersembunyi saat kamu memakai kontroler, dan muncul lagi dengan sekali ketuk.
+• Sembilan tema tombol, opasitas yang bisa diatur, getaran, dan editor untuk memindahkan dan mengubah ukuran tombol.
+• Tombol mikrofon untuk game yang memintamu meniup atau berteriak.
+• Maju cepat hingga 8x dan cheat Action Replay DS.
+
+PRIVASI SEJAK AWAL
+• Tanpa iklan, tanpa pelacakan, tanpa akun.
+• Unduhan sampul bersifat opsional. Hanya nama game yang dikirim untuk mengambil gambar, dan kamu bisa mematikannya di Setelan.
+
+Perlu diketahui: DS Den memainkan game DS, termasuk game yang ditingkatkan untuk DSi dalam mode DS. Game khusus DSi, multipemain nirkabel lokal, dan aksesori slot GBA tidak didukung. Game 3D besar butuh ponsel baru agar berjalan dengan kecepatan penuh.
+
+Dari keluarga Den: DS Den adalah bagian dari keluarga emulator tanpa iklan untuk sistem retro lain, semuanya dengan desain nyaman yang sama.
+
+DS Den adalah perangkat lunak bebas di bawah GNU GPL v3, ditenagai inti sumber terbuka melonDS.
+Kode sumber: https://github.com/quillandcell-commits/ds-den
+DS Den tidak menyertakan game komersial, BIOS, firmware, atau sampul. Mainkan hanya game yang kamu miliki.
+DS Den tidak berafiliasi dengan atau didukung oleh Nintendo.
+
+=== Turkish – tr-TR ===
+App name: DS Den: DS ve NDS Emülatörü
+Short description: .nds oyunların için NDS emülatörü: kapaklar, ROM hack, geri sarma, kumanda.
+Full description:
+Satın almadan önce 90 dakika ücretsiz dene. DS Den, melonDS tabanlı, reklamsız bir DS ve NDS emülatörüdür; sahip olduğun DS oyunları için.
+
+Bir klasör seç, kitaplığın kapaklar, oyun adları ve oynama süresiyle dolsun. Sonra sadece oyna. İki özgün oyun dahil, böylece yükler yüklemez deneyebilirsin.
+
+Tek satın alma, her şey dahil: reklam yok, abonelik yok, uygulama içi satın alma yok.
+
+KİTAPLIĞIN, SENİN TARZINDA
+• Kapak ızgarası veya sade liste; arama ve ada, son oynanana, en çok oynanana ya da son eklenene göre sıralama.
+• Oyun klasörleri kendini günceller ve oyunlar sakladığın yerden açılır, fazladan yer kaplamaz. .nds dosyalarını ve .zip ile .7z arşivlerini ekler.
+• Kendi resimlerinden, oyun dosyalarının yanındaki görsellerden veya isteğe bağlı kapak indirmelerinden kapaklar. Uzun basarak kapak ayarla veya sıfırla.
+
+İKİ EKRAN, SENİN DÜZENİN
+• Telefon dikken alt alta, yatayken yan yana.
+• Altı düzen: alt alta, yan yana, yan yana daha büyük, yan yana tam ekran, biri büyük biri küçük, veya tek seferde bir ekran.
+• Ekranları tek dokunuşla değiştir ya da düğmeyi basılı tutarak menü açmadan düzeni değiştir. Dokunmatik ekranda parmağın kalemdir.
+• Keskin pikseller yerine daha yumuşak bir görüntü istersen yumuşak ölçekleme.
+• Telefona, tablete ve katlanabilir cihazlara her yönde uyum sağlar.
+
+HER OYUNA AYRI AYARLAR
+• Her oyuna kendi ekran yönünü, düzenlerini, ekran değiştirmeyi, yumuşatmayı, hızlı ileri sarma hızını, düğme temasını ve opaklığını ver.
+• Değiştirmediğin her şey normal ayarlarını izler.
+
+KOLAY ROM HACK
+• .xdelta, .bps, .ups veya .ips yamalarını tek dokunuşla uygula.
+• Her hack kendi kayıtlarıyla ayrı bir oyun olur ve orijinal dosyan asla değişmez.
+
+KAYDET, GERİ SAR, TEKRAR İZLE
+• Ekran görüntülü 20 durum kaydı yuvası, son yüklemeyi geri alma ve kaldığın yerden tam olarak devam etme.
+• Geri sarma: geri atlamak için dokun ya da akıcı geri sarmak için basılı tut. Oyun içi kayıtların asla geri alınmaz.
+• Anında tekrar: son 10-60 saniyeyi video olarak kaydet ya da tüm oturumu sesiyle kaydedip paylaş.
+• .sav ve .dsv kayıtlarını içe ve dışa aktar; kayıtların Android yedeklemesiyle yeni telefonuna taşınır.
+
+KONTROLLER
+• Kumandalar ve klavyeler hemen çalışır, düğmeler gerçek bir DS'deki gibi konuma göre eşleşir. Dahili kontrollü Android el konsollarında harika.
+• Kumanda kullanırken ekran düğmeleri gizlenebilir ve dokununca geri gelir.
+• Dokuz düğme teması, ayarlanabilir opaklık, titreşim ve düğmeleri sürükleyip boyutlandırma düzenleyicisi.
+• Üflemeni veya bağırmanı isteyen oyunlar için mikrofon düğmesi.
+• 8 kata kadar hızlı ileri sarma ve Action Replay DS hileleri.
+
+TASARIMDAN GİZLİLİK
+• Reklam yok, takip yok, hesap yok.
+• Kapak indirme isteğe bağlıdır. Görselleri bulmak için yalnızca oyun adları gönderilir ve bunu Ayarlar'dan kapatabilirsin.
+
+Bilmen iyi olur: DS Den DS oyunlarını oynatır; DSi için geliştirilmiş oyunlar DS modunda çalışır. Yalnızca DSi oyunları, yerel kablosuz çok oyunculu mod ve GBA yuvası aksesuarları desteklenmez. Büyük 3D oyunlar tam hızda çalışmak için yeni bir telefon ister.
+
+Den ailesinden: DS Den, başka retro sistemler için reklamsız emülatörlerden oluşan, hepsi aynı sıcak tasarıma sahip bir ailenin parçasıdır.
+
+DS Den, GNU GPL v3 lisanslı özgür bir yazılımdır ve açık kaynaklı melonDS çekirdeğiyle çalışır.
+Kaynak kodu: https://github.com/quillandcell-commits/ds-den
+DS Den hiçbir ticari oyun, BIOS, donanım yazılımı veya kapak içermez. Yalnızca sahip olduğun oyunları oyna.
+DS Den, Nintendo ile bağlantılı değildir ve Nintendo tarafından onaylanmamıştır.
+
+=== Polish – pl-PL ===
+App name: DS Den: emulator DS i NDS
+Short description: Emulator NDS do Twoich gier .nds: okładki, ROM hacki, przewijanie, kontrolery.
+Full description:
+Wypróbuj za darmo przez 90 minut przed zakupem. DS Den to emulator DS i NDS bez reklam, oparty na melonDS, do gier DS, które posiadasz.
+
+Wybierz folder, a biblioteka wypełni się okładkami, tytułami i czasem gry. Potem po prostu graj. W zestawie są dwie oryginalne gry, więc możesz go wypróbować zaraz po instalacji.
+
+Jeden zakup, wszystko w cenie: bez reklam, bez subskrypcji, bez zakupów w aplikacji.
+
+BIBLIOTEKA PO TWOJEMU
+• Siatka okładek lub zwarta lista, z wyszukiwaniem i sortowaniem według nazwy, ostatnio granych, najczęściej granych lub ostatnio dodanych.
+• Foldery z grami aktualizują się same, a gry uruchamiają się tam, gdzie je trzymasz, bez zajmowania dodatkowego miejsca. Obsługuje pliki .nds oraz archiwa .zip i .7z.
+• Okładki z Twoich obrazów, z obrazów obok plików gier lub z opcjonalnego pobierania. Ustaw lub przywróć okładkę długim naciśnięciem.
+
+DWA EKRANY, TWÓJ UKŁAD
+• Jeden nad drugim w pionie, obok siebie w poziomie.
+• Sześć układów: jeden nad drugim, obok siebie, obok siebie większe, obok siebie na całym ekranie, jeden duży i jeden mały, albo jeden ekran naraz.
+• Zamieniaj ekrany jednym dotknięciem lub przytrzymaj przycisk, aby zmienić układ bez otwierania menu. Twój palec jest rysikiem na ekranie dotykowym.
+• Wygładzanie, jeśli wolisz łagodniejszy obraz niż ostre piksele.
+• Pasuje do telefonów, tabletów i składanych urządzeń w każdej orientacji.
+
+USTAWIENIA DLA KAŻDEJ GRY
+• Nadaj każdej grze własną orientację ekranu, układy, zamianę ekranów, wygładzanie, prędkość przewijania, motyw i przezroczystość przycisków.
+• Wszystko, czego nie zmienisz, działa według zwykłych ustawień.
+
+ŁATWE ROM HACKI
+• Nakładaj łatki .xdelta, .bps, .ups lub .ips jednym dotknięciem.
+• Każdy hack staje się osobną grą z własnymi zapisami, a oryginalny plik nigdy się nie zmienia.
+
+ZAPISZ, PRZEWIŃ, POWTÓRZ
+• 20 slotów zapisu stanu ze zrzutami ekranu, cofnięcie ostatniego wczytania i powrót dokładnie tam, gdzie skończyłeś.
+• Przewijanie: dotknij, aby cofnąć się trochę, lub przytrzymaj, aby płynnie przewijać. Zapisy w grze nigdy nie są cofane.
+• Natychmiastowa powtórka: zapisz ostatnie 10-60 sekund jako wideo albo nagraj całą sesję z dźwiękiem i udostępnij ją.
+• Importuj i eksportuj zapisy .sav i .dsv; dzięki kopii zapasowej Androida przejdą z Tobą na nowy telefon.
+
+STEROWANIE
+• Kontrolery i klawiatury działają od razu, a przyciski są przypisane według położenia jak w prawdziwym DS. Świetne na konsolach przenośnych z Androidem z wbudowanym sterowaniem.
+• Przyciski na ekranie mogą się chować, gdy używasz kontrolera, i wracają po dotknięciu.
+• Dziewięć motywów przycisków, regulowana przezroczystość, wibracje i edytor do przesuwania i zmiany rozmiaru przycisków.
+• Przycisk mikrofonu do gier, w których trzeba dmuchać lub krzyczeć.
+• Przyspieszanie do 8x i kody Action Replay DS.
+
+PRYWATNOŚĆ W PROJEKCIE
+• Bez reklam, bez śledzenia, bez kont.
+• Pobieranie okładek jest opcjonalne. Wysyłane są tylko nazwy gier, aby znaleźć obrazy, i możesz to wyłączyć w Ustawieniach.
+
+Warto wiedzieć: DS Den uruchamia gry DS, w tym ulepszone dla DSi w trybie DS. Gry tylko na DSi, lokalna gra bezprzewodowa wielu graczy i akcesoria do slotu GBA nie są obsługiwane. Duże gry 3D wymagają nowszego telefonu, aby działać z pełną prędkością.
+
+Więcej z Den: DS Den należy do rodziny emulatorów bez reklam dla innych retro systemów, wszystkich z tym samym przytulnym wyglądem.
+
+DS Den to wolne oprogramowanie na licencji GNU GPL v3, oparte na rdzeniu open source melonDS.
+Kod źródłowy: https://github.com/quillandcell-commits/ds-den
+DS Den nie zawiera żadnych komercyjnych gier, BIOS-u, firmware'u ani okładek. Graj tylko w gry, które posiadasz.
+DS Den nie jest powiązany z firmą Nintendo ani przez nią zatwierdzony.
+
+=== Chinese (Traditional) – zh-TW ===
+App name: DS Den：DS 和 NDS 模擬器
+Short description: 遊玩你的 .nds 遊戲的 NDS 模擬器：封面、ROM 改版、倒帶與手把支援。
+Full description:
+購買前可免費試用 90 分鐘。DS Den 是以 melonDS 為基礎、沒有廣告的 DS 與 NDS 模擬器，為你擁有的 DS 遊戲打造。
+
+選擇一個資料夾，遊戲庫就會自動填滿封面、標題和遊玩時間。接著直接開玩。內建兩款原創遊戲，安裝後馬上就能試玩。
+
+一次購買，全部功能：沒有廣告、沒有訂閱、沒有應用程式內購買。
+
+遊戲庫隨你安排
+• 封面格狀或精簡清單，可搜尋，並依名稱、最近遊玩、最常遊玩或最近新增排序。
+• 遊戲資料夾會自動更新，遊戲直接從你存放的位置執行，不占額外空間。支援 .nds 檔案以及 .zip 和 .7z 壓縮檔。
+• 封面可來自你自己的圖片、遊戲檔案旁的圖片，或選擇下載的封面。長按即可設定或重設任何封面。
+
+雙螢幕，隨你配置
+• 直拿時上下排列，橫拿時左右並排。
+• 六種配置：上下排列、左右並排、左右並排加大、左右並排全螢幕、一大一小，或一次一個畫面。
+• 點一下即可交換螢幕，長按按鈕可直接更換配置而不用開選單。在觸控螢幕上，你的手指就是觸控筆。
+• 想要柔和畫面而非銳利像素時，可開啟平滑縮放。
+• 適用手機、平板和折疊機，任何方向都合適。
+
+每款遊戲的專屬設定
+• 為每款遊戲設定專屬的螢幕方向、畫面配置、交換螢幕、平滑效果、快轉速度、按鈕主題和透明度。
+• 沒有更改的項目都會沿用你的一般設定。
+
+輕鬆套用 ROM 改版
+• 一鍵套用 .xdelta、.bps、.ups 或 .ips 修補檔。
+• 每個改版都是獨立遊戲，擁有自己的存檔，原始檔案絕不會被修改。
+
+存檔、倒帶、重播
+• 20 個附截圖的即時存檔欄位、復原上次讀取，並從上次中斷處繼續。
+• 倒帶：點一下跳回，長按可流暢倒帶。遊戲內存檔絕不會被復原。
+• 即時重播：將最後 10 到 60 秒存成影片，或錄下整段含聲音的遊玩過程並分享。
+• 匯入與匯出 .sav 和 .dsv 存檔；透過 Android 備份，存檔會跟著你換到新手機。
+
+操控
+• 手把和鍵盤可立即使用，按鍵依照真正 DS 的位置對應。非常適合內建按鍵的 Android 掌機。
+• 使用手把時，螢幕按鈕可自動隱藏，點一下就會回來。
+• 九種按鈕主題、可調透明度、震動，以及可拖曳移動與調整大小的按鈕編輯器。
+• 麥克風按鈕，供需要吹氣或喊叫的遊戲使用。
+• 最高 8 倍快轉，以及 Action Replay DS 金手指。
+
+重視隱私
+• 沒有廣告、沒有追蹤、不需帳號。
+• 封面下載為選擇性功能。只會傳送遊戲名稱來取得圖片，並可在設定中關閉。
+
+注意事項：DS Den 可遊玩 DS 遊戲，DSi 強化遊戲則以 DS 模式執行。不支援 DSi 專用遊戲、本機無線多人遊戲及 GBA 插槽配件。大型 3D 遊戲需要較新的手機才能全速執行。
+
+Den 系列：DS Den 屬於一系列無廣告的懷舊主機模擬器，全都採用同樣溫馨的設計。
+
+DS Den 是以 GNU GPL v3 授權的自由軟體，由開放原始碼的 melonDS 核心驅動。
+原始碼：https://github.com/quillandcell-commits/ds-den
+DS Den 不含任何商業遊戲、BIOS、韌體或封面。請只遊玩你擁有的遊戲。
+DS Den 與任天堂沒有關聯，也未獲任天堂認可。
+
+=== Chinese (Hong Kong) – zh-HK ===
+App name: DS Den：DS 和 NDS 模擬器
+Short description: 玩你的 .nds 遊戲的 NDS 模擬器：封面、ROM 改版、倒帶同手掣支援。
+Full description:
+購買前可以免費試玩 90 分鐘。DS Den 是以 melonDS 為基礎、冇廣告的 DS 同 NDS 模擬器，專為你擁有的 DS 遊戲而設。
+
+揀選一個資料夾，遊戲庫就會自動填滿封面、標題同遊玩時間。之後直接開玩。內置兩款原創遊戲，安裝後即刻可以試玩。
+
+一次購買，全部功能：冇廣告、冇訂閱、冇應用程式內購買。
+
+遊戲庫隨你安排
+• 封面格狀或精簡清單，可搜尋，並按名稱、最近遊玩、最常遊玩或最近加入排序。
+• 遊戲資料夾會自動更新，遊戲直接由你存放的位置執行，唔會佔用額外空間。支援 .nds 檔案以及 .zip 同 .7z 壓縮檔。
+• 封面可以來自你自己的圖片、遊戲檔案旁邊的圖片，或選擇下載的封面。長按即可設定或重設任何封面。
+
+雙螢幕，隨你配置
+• 直拎時上下排列，打橫時左右並排。
+• 六種配置：上下排列、左右並排、左右並排加大、左右並排全螢幕、一大一細，或一次一個畫面。
+• 按一下就可以交換螢幕，長按按鈕可以直接轉配置而唔使開選單。喺觸控螢幕上，你的手指就是觸控筆。
+• 想要柔和畫面而唔係銳利像素，可以開啟平滑縮放。
+• 適用手機、平板同摺機，任何方向都啱用。
+
+每款遊戲的專屬設定
+• 為每款遊戲設定專屬的螢幕方向、畫面配置、交換螢幕、平滑效果、快進速度、按鈕主題同透明度。
+• 冇改動的項目都會跟返你的一般設定。
+
+輕鬆套用 ROM 改版
+• 一按套用 .xdelta、.bps、.ups 或 .ips 修補檔。
+• 每個改版都是獨立遊戲，有自己的存檔，原始檔案絕對唔會被修改。
+
+存檔、倒帶、重播
+• 20 個附截圖的即時存檔位、還原上次讀取，並由上次停低的地方繼續。
+• 倒帶：按一下跳返轉頭，長按可以流暢倒帶。遊戲內存檔絕對唔會被還原。
+• 即時重播：將最後 10 至 60 秒存成影片，或者錄低成段有聲音的遊玩過程再分享。
+• 匯入同匯出 .sav 和 .dsv 存檔；透過 Android 備份，存檔會跟你轉去新手機。
+
+操控
+• 手掣同鍵盤即刻用得，按鍵按真正 DS 的位置對應。好適合內置按鍵的 Android 掌機。
+• 用手掣時，螢幕按鈕可以自動隱藏，按一下就會返嚟。
+• 九種按鈕主題、可調透明度、震動，以及可以拖曳移動同調整大小的按鈕編輯器。
+• 咪高峰按鈕，俾需要吹氣或者叫喊的遊戲使用。
+• 最高 8 倍快進，以及 Action Replay DS 金手指。
+
+重視私隱
+• 冇廣告、冇追蹤、唔使帳戶。
+• 封面下載屬選擇性功能。只會傳送遊戲名稱嚟取得圖片，並可以喺設定中關閉。
+
+注意：DS Den 可以玩 DS 遊戲，DSi 強化遊戲會以 DS 模式執行。唔支援 DSi 專用遊戲、本地無線多人遊戲同 GBA 插槽配件。大型 3D 遊戲需要較新的手機先可以全速執行。
+
+Den 系列：DS Den 屬於一系列冇廣告的懷舊主機模擬器，全部都採用同樣溫馨的設計。
+
+DS Den 是以 GNU GPL v3 授權的自由軟件，由開放原始碼的 melonDS 核心驅動。
+原始碼：https://github.com/quillandcell-commits/ds-den
+DS Den 不包含任何商業遊戲、BIOS、韌體或封面。請只玩你擁有的遊戲。
+DS Den 與任天堂沒有關係，亦未獲任天堂認可。
+
+=== Vietnamese – vi ===
+App name: DS Den: Giả lập DS & NDS
+Short description: Giả lập NDS cho game .nds của bạn: ảnh bìa, ROM hack, tua lại, tay cầm.
+Full description:
+Dùng thử miễn phí 90 phút trước khi mua. DS Den là trình giả lập DS và NDS không quảng cáo, xây dựng trên melonDS, dành cho các game DS bạn sở hữu.
+
+Chọn một thư mục và thư viện của bạn sẽ đầy ảnh bìa, tên game và thời gian chơi. Rồi chỉ việc chơi. Có sẵn hai game gốc để bạn thử ngay khi cài đặt.
+
+Mua một lần, có tất cả: không quảng cáo, không gói đăng ký, không mua hàng trong ứng dụng.
+
+THƯ VIỆN THEO Ý BẠN
+• Lưới ảnh bìa hoặc danh sách gọn, có tìm kiếm và sắp xếp theo tên, chơi gần đây, chơi nhiều nhất hoặc thêm gần đây.
+• Thư mục game tự cập nhật và game chạy ngay tại nơi bạn lưu, không tốn thêm dung lượng. Hỗ trợ file .nds cùng file nén .zip và .7z.
+• Ảnh bìa từ ảnh của bạn, ảnh nằm cạnh file game hoặc tải ảnh bìa tùy chọn. Nhấn giữ để đặt hoặc đặt lại bất kỳ ảnh bìa nào.
+
+HAI MÀN HÌNH, BỐ CỤC CỦA BẠN
+• Xếp chồng khi cầm dọc, cạnh nhau khi cầm ngang.
+• Sáu bố cục: xếp chồng, cạnh nhau, cạnh nhau lớn hơn, cạnh nhau toàn màn hình, một lớn một nhỏ, hoặc từng màn hình một.
+• Đổi hai màn hình chỉ với một chạm, hoặc giữ nút để đổi bố cục mà không cần mở menu. Ngón tay của bạn là bút cảm ứng trên màn hình cảm ứng.
+• Làm mịn hình nếu bạn thích hình ảnh mềm hơn điểm ảnh sắc nét.
+• Vừa vặn điện thoại, máy tính bảng và máy gập ở mọi hướng.
+
+CÀI ĐẶT RIÊNG CHO TỪNG GAME
+• Đặt cho mỗi game hướng màn hình, bố cục, đổi màn hình, làm mịn, tốc độ tua nhanh, giao diện và độ trong suốt của nút riêng.
+• Những gì bạn không đổi sẽ theo cài đặt chung.
+
+ROM HACK THẬT DỄ
+• Áp dụng bản vá .xdelta, .bps, .ups hoặc .ips chỉ với một chạm.
+• Mỗi bản hack trở thành một game riêng với file lưu riêng, và file gốc của bạn không bao giờ bị thay đổi.
+
+LƯU, TUA LẠI, XEM LẠI
+• 20 ô lưu trạng thái kèm ảnh chụp, hoàn tác lần tải gần nhất và chơi tiếp đúng chỗ đã dừng.
+• Tua lại: chạm để lùi lại, hoặc giữ để tua lại mượt mà. Dữ liệu lưu trong game không bao giờ bị hoàn tác.
+• Phát lại tức thì: lưu 10-60 giây gần nhất thành video, hoặc quay cả phiên chơi có âm thanh và chia sẻ.
+• Nhập và xuất file lưu .sav và .dsv; dữ liệu lưu đi cùng bạn sang điện thoại mới nhờ sao lưu Android.
+
+ĐIỀU KHIỂN
+• Tay cầm và bàn phím dùng được ngay, nút được gán theo vị trí như máy DS thật. Rất hợp với máy chơi game cầm tay Android có nút tích hợp.
+• Nút trên màn hình có thể tự ẩn khi bạn dùng tay cầm và hiện lại khi chạm.
+• Chín giao diện nút, độ trong suốt tùy chỉnh, rung và trình chỉnh sửa để kéo, đổi kích thước nút.
+• Nút micro cho những game yêu cầu thổi hoặc hét.
+• Tua nhanh đến 8x và mã Action Replay DS.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+• Không quảng cáo, không theo dõi, không tài khoản.
+• Tải ảnh bìa là tùy chọn. Chỉ tên game được gửi đi để lấy ảnh, và bạn có thể tắt trong Cài đặt.
+
+Lưu ý: DS Den chạy game DS, kể cả game nâng cao cho DSi ở chế độ DS. Không hỗ trợ game chỉ dành cho DSi, chơi nhiều người qua kết nối không dây cục bộ và phụ kiện khe GBA. Game 3D lớn cần điện thoại đời mới để chạy tối đa tốc độ.
+
+Thêm từ nhà Den: DS Den thuộc gia đình trình giả lập không quảng cáo cho các hệ máy retro khác, tất cả cùng một thiết kế ấm cúng.
+
+DS Den là phần mềm tự do theo giấy phép GNU GPL v3, chạy bằng lõi mã nguồn mở melonDS.
+Mã nguồn: https://github.com/quillandcell-commits/ds-den
+DS Den không kèm theo game thương mại, BIOS, firmware hay ảnh bìa nào. Chỉ chơi game mà bạn sở hữu.
+DS Den không liên kết với Nintendo và không được Nintendo bảo trợ.
+
+=== Thai – th ===
+App name: DS Den: อีมูเลเตอร์ DS & NDS
+Short description: อีมูเลเตอร์ NDS สำหรับเกม .nds ของคุณ: ภาพปก, ROM แฮก, ย้อนเวลา, จอย
+Full description:
+ทดลองใช้ฟรี 90 นาทีก่อนซื้อ DS Den คืออีมูเลเตอร์ DS และ NDS ไร้โฆษณาที่พัฒนาบน melonDS สำหรับเกม DS ที่คุณเป็นเจ้าของ
+
+เลือกโฟลเดอร์แล้วคลังเกมของคุณจะเต็มไปด้วยภาพปก ชื่อเกม และเวลาเล่น จากนั้นก็แค่เล่น มีเกมต้นฉบับสองเกมให้ลองเล่นได้ทันทีที่ติดตั้ง
+
+ซื้อครั้งเดียว ได้ครบทุกอย่าง: ไม่มีโฆษณา ไม่มีการสมัครสมาชิก ไม่มีการซื้อในแอป
+
+คลังเกมในแบบของคุณ
+• ตารางภาพปกหรือรายการแบบกะทัดรัด ค้นหาและเรียงตามชื่อ เล่นล่าสุด เล่นบ่อยที่สุด หรือเพิ่มล่าสุด
+• โฟลเดอร์เกมอัปเดตเอง และเล่นเกมได้จากที่ที่คุณเก็บไว้ ไม่เปลืองพื้นที่เพิ่ม รองรับไฟล์ .nds และไฟล์บีบอัด .zip และ .7z
+• ภาพปกจากรูปของคุณเอง รูปที่อยู่ข้างไฟล์เกม หรือดาวน์โหลดภาพปกได้ตามต้องการ กดค้างเพื่อตั้งค่าหรือรีเซ็ตภาพปก
+
+สองหน้าจอ เลย์เอาต์ตามใจคุณ
+• ซ้อนกันเมื่อถือแนวตั้ง วางเคียงข้างเมื่อถือแนวนอน
+• หกเลย์เอาต์: ซ้อนกัน เคียงข้าง เคียงข้างแบบใหญ่ขึ้น เคียงข้างเต็มจอ จอใหญ่หนึ่งจอเล็กหนึ่ง หรือทีละจอ
+• สลับสองหน้าจอได้ในแตะเดียว หรือกดปุ่มค้างเพื่อเปลี่ยนเลย์เอาต์โดยไม่ต้องเปิดเมนู นิ้วของคุณคือสไตลัสบนหน้าจอสัมผัส
+• ปรับภาพให้นุ่มนวลหากคุณชอบภาพที่นุ่มกว่าพิกเซลคมชัด
+• เหมาะกับโทรศัพท์ แท็บเล็ต และมือถือจอพับในทุกแนว
+
+การตั้งค่าสำหรับแต่ละเกม
+• ตั้งค่าเฉพาะให้แต่ละเกมได้ทั้งการหมุนหน้าจอ เลย์เอาต์ การสลับจอ การปรับภาพนุ่ม ความเร็วกรอไปข้างหน้า ธีมปุ่ม และความโปร่งใส
+• สิ่งที่คุณไม่ได้เปลี่ยนจะใช้ตามการตั้งค่าปกติ
+
+ใช้ ROM แฮกได้ง่ายๆ
+• ใช้แพตช์ .xdelta, .bps, .ups หรือ .ips ได้ในแตะเดียว
+• แต่ละแฮกจะเป็นเกมแยกพร้อมเซฟของตัวเอง และไฟล์ต้นฉบับของคุณไม่ถูกเปลี่ยนแปลงเลย
+
+เซฟ ย้อนเวลา ดูซ้ำ
+• ช่องเซฟสเตต 20 ช่องพร้อมภาพหน้าจอ ยกเลิกการโหลดล่าสุด และเล่นต่อจากจุดที่ค้างไว้พอดี
+• ย้อนเวลา: แตะเพื่อย้อนกลับ หรือกดค้างเพื่อย้อนอย่างลื่นไหล เซฟในเกมของคุณจะไม่ถูกย้อนเลย
+• รีเพลย์ทันที: บันทึก 10-60 วินาทีล่าสุดเป็นวิดีโอ หรือบันทึกทั้งเซสชันพร้อมเสียงแล้วแชร์
+• นำเข้าและส่งออกเซฟ .sav และ .dsv เซฟของคุณย้ายไปโทรศัพท์เครื่องใหม่ได้ผ่านการสำรองข้อมูลของ Android
+
+การควบคุม
+• ใช้จอยและคีย์บอร์ดได้ทันที ปุ่มจับคู่ตามตำแหน่งเหมือนเครื่อง DS จริง เหมาะมากกับเครื่องเล่นเกมพกพา Android ที่มีปุ่มในตัว
+• ปุ่มบนจอซ่อนได้ขณะใช้จอย และกลับมาเมื่อแตะ
+• ธีมปุ่มเก้าแบบ ปรับความโปร่งใสได้ การสั่น และตัวแก้ไขสำหรับลากย้ายและปรับขนาดปุ่ม
+• ปุ่มไมโครโฟนสำหรับเกมที่ให้เป่าหรือตะโกน
+• กรอไปข้างหน้าได้ถึง 8 เท่า และสูตร Action Replay DS
+
+ออกแบบมาเพื่อความเป็นส่วนตัว
+• ไม่มีโฆษณา ไม่มีการติดตาม ไม่ต้องมีบัญชี
+• การดาวน์โหลดภาพปกเป็นตัวเลือก ส่งเพียงชื่อเกมเพื่อดึงภาพ และปิดได้ในการตั้งค่า
+
+ข้อควรทราบ: DS Den เล่นเกม DS ได้ รวมถึงเกมที่ปรับปรุงสำหรับ DSi ในโหมด DS ไม่รองรับเกมเฉพาะ DSi การเล่นหลายคนผ่านไร้สายภายใน และอุปกรณ์เสริมช่อง GBA เกม 3D ขนาดใหญ่ต้องใช้โทรศัพท์รุ่นใหม่จึงจะเล่นได้เต็มความเร็ว
+
+เพิ่มเติมจากตระกูล Den: DS Den เป็นส่วนหนึ่งของตระกูลอีมูเลเตอร์ไร้โฆษณาสำหรับเครื่องเกมย้อนยุคอื่นๆ ทั้งหมดมีดีไซน์อบอุ่นเหมือนกัน
+
+DS Den เป็นซอฟต์แวร์เสรีภายใต้ GNU GPL v3 ขับเคลื่อนด้วยคอร์โอเพนซอร์ส melonDS
+ซอร์สโค้ด: https://github.com/quillandcell-commits/ds-den
+DS Den ไม่มีเกมเชิงพาณิชย์ BIOS เฟิร์มแวร์ หรือภาพปกใดๆ รวมอยู่ด้วย โปรดเล่นเฉพาะเกมที่คุณเป็นเจ้าของ
+DS Den ไม่มีส่วนเกี่ยวข้องกับ Nintendo และไม่ได้รับการรับรองจาก Nintendo
+
+=== Dutch – nl-NL ===
+App name: DS Den: DS- en NDS-emulator
+Short description: NDS-emulator voor je .nds-games: covers, ROM-hacks, terugspoelen, controllers.
+Full description:
+Probeer hem 90 minuten gratis voordat je koopt. DS Den is een advertentievrije DS- en NDS-emulator, gebouwd op melonDS, voor de DS-games die je bezit.
+
+Kies een map en je bibliotheek vult zich met covers, titels en speeltijd. Daarna gewoon spelen. Er zitten twee originele games bij, zodat je het meteen na installatie kunt proberen.
+
+Eén aankoop, alles inbegrepen: geen advertenties, geen abonnementen, geen in-app aankopen.
+
+JE BIBLIOTHEEK, ZOALS JIJ WILT
+• Een raster van covers of een compacte lijst, met zoeken en sorteren op naam, laatst gespeeld, meest gespeeld of laatst toegevoegd.
+• Gamemappen werken zichzelf bij en games spelen waar je ze bewaart, dus ze nemen geen extra ruimte in. Voegt .nds-bestanden en .zip- en .7z-archieven toe.
+• Covers van je eigen afbeeldingen, van afbeeldingen naast je gamebestanden of uit optionele downloads. Stel een cover in of herstel hem door lang te drukken.
+
+TWEE SCHERMEN, JOUW INDELING
+• Boven elkaar als je je telefoon rechtop houdt, naast elkaar als je hem kantelt.
+• Zes indelingen: boven elkaar, naast elkaar, naast elkaar groter, naast elkaar volledig, één groot en één klein, of één scherm tegelijk.
+• Wissel de schermen met één tik, of houd de wisselknop ingedrukt om de indeling te veranderen zonder menu. Je vinger is de stylus op het touchscreen.
+• Vloeiend schalen als je een zachter beeld verkiest boven scherpe pixels.
+• Past op telefoons, tablets en vouwbare toestellen, in elke stand.
+
+INSTELLINGEN PER GAME
+• Geef elke game een eigen schermstand, indelingen, schermwissel, vloeiend schalen, snelheid van vooruitspoelen, knopthema en doorzichtigheid.
+• Alles wat je niet wijzigt, volgt je normale instellingen.
+
+ROM-HACKS MAKKELIJK GEMAAKT
+• Pas .xdelta-, .bps-, .ups- of .ips-patches toe met één tik.
+• Elke hack wordt een eigen game met eigen saves, en je originele bestand wordt nooit gewijzigd.
+
+OPSLAAN, TERUGSPOELEN, HERHALEN
+• 20 save-state-slots met screenshots, laatste laadactie ongedaan maken en precies verder spelen waar je was.
+• Terugspoelen: tik om terug te springen, of houd vast om vloeiend terug te spoelen. Je saves in de game worden nooit ongedaan gemaakt.
+• Directe herhaling: bewaar de laatste 10-60 seconden als video, of neem een hele sessie op met geluid en deel hem.
+• Importeer en exporteer .sav- en .dsv-saves; je saves verhuizen mee naar een nieuwe telefoon via de Android-back-up.
+
+BEDIENING
+• Controllers en toetsenborden werken meteen, met knoppen op positie zoals op een echte DS. Ideaal voor Android-handhelds met ingebouwde knoppen.
+• Knoppen op het scherm kunnen verdwijnen terwijl je een controller gebruikt, en komen terug met een tik.
+• Negen knopthema's, instelbare doorzichtigheid, trillen en een editor om knoppen te verslepen en te vergroten.
+• Microfoonknop voor games die vragen om te blazen of te roepen.
+• Vooruitspoelen tot 8x en Action Replay DS-cheats.
+
+PRIVÉ VANAF HET BEGIN
+• Geen advertenties, geen tracking, geen accounts.
+• Covers downloaden is optioneel. Alleen gamenamen worden verstuurd om afbeeldingen op te halen, en je kunt het uitzetten in Instellingen.
+
+Goed om te weten: DS Den speelt DS-games, ook DSi-verbeterde games in DS-modus. Games die alleen voor de DSi zijn, lokale draadloze multiplayer en GBA-slotaccessoires worden niet ondersteund. Grote 3D-games hebben een recente telefoon nodig om op volle snelheid te draaien.
+
+Meer uit de Den: DS Den hoort bij een familie advertentievrije emulators voor andere retrosystemen, allemaal met hetzelfde knusse ontwerp.
+
+DS Den is vrije software onder de GNU GPL v3, aangedreven door de opensource melonDS-core.
+Broncode: https://github.com/quillandcell-commits/ds-den
+DS Den bevat geen commerciële games, BIOS, firmware of covers. Speel alleen games die je bezit.
+DS Den is niet verbonden aan of goedgekeurd door Nintendo.
+
+=== Hindi – hi-IN ===
+App name: DS Den: DS और NDS एमुलेटर
+Short description: आपके .nds गेम्स के लिए NDS एमुलेटर: कवर आर्ट, ROM हैक, रिवाइंड, कंट्रोलर।
+Full description:
+खरीदने से पहले 90 मिनट तक मुफ़्त आज़माएं। DS Den, melonDS पर बना बिना विज्ञापन वाला DS और NDS एमुलेटर है, आपके अपने DS गेम्स के लिए।
+
+एक फ़ोल्डर चुनें और आपकी लाइब्रेरी कवर आर्ट, गेम के नाम और खेलने के समय से भर जाएगी। फिर बस खेलें। इसमें दो ओरिजिनल गेम्स पहले से हैं, ताकि आप इंस्टॉल करते ही इसे आज़मा सकें।
+
+एक बार खरीदें, सब कुछ पाएं: कोई विज्ञापन नहीं, कोई सब्सक्रिप्शन नहीं, कोई इन-ऐप खरीदारी नहीं।
+
+आपकी लाइब्रेरी, आपके तरीके से
+• कवर टाइल्स का ग्रिड या छोटी सूची, खोज के साथ, और नाम, हाल में खेले गए, सबसे ज़्यादा खेले गए या हाल में जोड़े गए के अनुसार क्रम।
+• गेम फ़ोल्डर अपने आप अपडेट होते हैं और गेम वहीं से चलते हैं जहां आपने उन्हें रखा है, इसलिए ज़्यादा जगह नहीं लेते। .nds फ़ाइलें और .zip व .7z आर्काइव जोड़ता है।
+• कवर आर्ट आपकी अपनी तस्वीरों से, गेम फ़ाइलों के पास रखी तस्वीरों से, या वैकल्पिक डाउनलोड से। लंबा दबाकर कोई भी कवर सेट या रीसेट करें।
+
+दो स्क्रीन, आपका लेआउट
+• फ़ोन सीधा पकड़ने पर ऊपर-नीचे, तिरछा करने पर अगल-बगल।
+• छह लेआउट: ऊपर-नीचे, अगल-बगल, अगल-बगल बड़ा, अगल-बगल फ़ुल, एक बड़ी और एक छोटी, या एक बार में एक स्क्रीन।
+• एक टैप में दोनों स्क्रीन बदलें, या बटन दबाए रखकर बिना मेन्यू खोले लेआउट बदलें। टच स्क्रीन पर आपकी उंगली ही स्टाइलस है।
+• अगर आपको तीखे पिक्सल की जगह नरम तस्वीर पसंद है तो स्मूद स्केलिंग।
+• फ़ोन, टैबलेट और फ़ोल्डेबल पर हर दिशा में फ़िट।
+
+हर गेम की अपनी सेटिंग
+• हर गेम को उसका अपना स्क्रीन ओरिएंटेशन, लेआउट, स्क्रीन स्वैप, स्मूदिंग, फ़ास्ट-फ़ॉरवर्ड स्पीड, बटन थीम और पारदर्शिता दें।
+• जो आप नहीं बदलते, वह आपकी सामान्य सेटिंग के अनुसार चलता है।
+
+आसान ROM हैक
+• एक टैप में .xdelta, .bps, .ups या .ips पैच लगाएं।
+• हर हैक अपनी अलग सेव फ़ाइलों के साथ एक अलग गेम बन जाता है, और आपकी मूल फ़ाइल कभी नहीं बदलती।
+
+सेव, रिवाइंड, रीप्ले
+• स्क्रीनशॉट के साथ 20 सेव स्टेट स्लॉट, पिछला लोड पूर्ववत करें, और ठीक वहीं से खेलें जहां छोड़ा था।
+• रिवाइंड: पीछे जाने के लिए टैप करें, या आसानी से रिवाइंड करने के लिए दबाए रखें। आपके गेम के सेव कभी पूर्ववत नहीं होते।
+• इंस्टेंट रीप्ले: आखिरी 10-60 सेकंड को वीडियो के रूप में सेव करें, या आवाज़ के साथ पूरा सेशन रिकॉर्ड करके शेयर करें।
+• .sav और .dsv सेव इंपोर्ट और एक्सपोर्ट करें; Android बैकअप से आपके सेव नए फ़ोन पर भी आ जाते हैं।
+
+कंट्रोल
+• कंट्रोलर और कीबोर्ड तुरंत काम करते हैं, बटन असली DS की तरह जगह के अनुसार मिलाए गए हैं। बिल्ट-इन कंट्रोल वाले Android हैंडहेल्ड पर बढ़िया।
+• कंट्रोलर इस्तेमाल करते समय स्क्रीन के बटन छिप सकते हैं, और टैप करने पर वापस आ जाते हैं।
+• नौ बटन थीम, बदलने लायक पारदर्शिता, वाइब्रेशन, और बटन खिसकाने और आकार बदलने वाला एडिटर।
+• फूंकने या चिल्लाने वाले गेम्स के लिए माइक्रोफ़ोन बटन।
+• 8x तक फ़ास्ट-फ़ॉरवर्ड और Action Replay DS चीट्स।
+
+प्राइवेसी पहले
+• कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, कोई अकाउंट नहीं।
+• कवर डाउनलोड वैकल्पिक है। तस्वीरें लाने के लिए सिर्फ़ गेम के नाम भेजे जाते हैं, और आप इसे सेटिंग्स में बंद कर सकते हैं।
+
+ध्यान दें: DS Den, DS गेम्स चलाता है, जिनमें DSi के लिए बेहतर बनाए गए गेम DS मोड में शामिल हैं। सिर्फ़ DSi वाले गेम्स, लोकल वायरलेस मल्टीप्लेयर और GBA स्लॉट एक्सेसरीज़ समर्थित नहीं हैं। बड़े 3D गेम्स को पूरी स्पीड पर चलाने के लिए नया फ़ोन चाहिए।
+
+Den परिवार से और भी: DS Den दूसरे रेट्रो सिस्टम के लिए बिना विज्ञापन वाले एमुलेटर्स के परिवार का हिस्सा है, सभी एक जैसे आरामदायक डिज़ाइन में।
+
+DS Den, GNU GPL v3 के तहत मुफ़्त सॉफ़्टवेयर है, जो ओपन-सोर्स melonDS कोर से चलता है।
+सोर्स कोड: https://github.com/quillandcell-commits/ds-den
+DS Den में कोई कमर्शियल गेम, BIOS, फ़र्मवेयर या कवर आर्ट शामिल नहीं है। सिर्फ़ वही गेम खेलें जो आपके अपने हैं।
+DS Den का Nintendo से कोई संबंध नहीं है और न ही Nintendo इसका समर्थन करता है।
+
+=== Arabic – ar ===
+App name: DS Den: محاكي DS و NDS
+Short description: محاكي NDS لألعاب ‎.nds الخاصة بك: أغلفة، تعديلات ROM، ترجيع، وأذرع تحكم.
+Full description:
+جرّبه مجانًا لمدة 90 دقيقة قبل الشراء. DS Den محاكي DS و NDS خالٍ من الإعلانات، مبني على melonDS، لألعاب DS التي تملكها.
+
+اختر مجلدًا وستمتلئ مكتبتك بالأغلفة والعناوين ووقت اللعب. بعدها العب فقط. يأتي مع لعبتين أصليتين لتجربته فور تثبيته.
+
+شراء واحد يشمل كل شيء: بلا إعلانات، بلا اشتراكات، بلا مشتريات داخل التطبيق.
+
+مكتبتك كما تريد
+• شبكة من الأغلفة أو قائمة مدمجة، مع البحث والترتيب حسب الاسم أو آخر ما لُعب أو الأكثر لعبًا أو آخر ما أُضيف.
+• تتحدّث مجلدات الألعاب تلقائيًا، وتعمل الألعاب من مكان حفظها، فلا تشغل مساحة إضافية. يدعم ملفات ‎.nds وأرشيفات ‎.zip و‎.7z.
+• أغلفة من صورك الخاصة، أو من الصور الموجودة بجانب ملفات الألعاب، أو من تنزيلات اختيارية. اضغط مطولًا لتعيين أي غلاف أو إعادة ضبطه.
+
+شاشتان بالتخطيط الذي تريده
+• فوق بعضهما عندما تمسك الهاتف عموديًا، وجنبًا إلى جنب عندما تديره أفقيًا.
+• ستة تخطيطات: فوق بعضهما، جنبًا إلى جنب، جنبًا إلى جنب بحجم أكبر، جنبًا إلى جنب بملء الشاشة، واحدة كبيرة وأخرى صغيرة، أو شاشة واحدة في كل مرة.
+• بدّل الشاشتين بلمسة، أو اضغط مطولًا على زر التبديل لتغيير التخطيط دون فتح أي قائمة. إصبعك هو القلم على شاشة اللمس.
+• تحجيم ناعم إن كنت تفضّل صورة أنعم من البكسلات الحادة.
+• يناسب الهواتف والأجهزة اللوحية والهواتف القابلة للطي في أي اتجاه.
+
+إعدادات لكل لعبة
+• امنح كل لعبة اتجاه الشاشة والتخطيطات وتبديل الشاشتين والتنعيم وسرعة التقديم السريع وسمة الأزرار وشفافيتها الخاصة بها.
+• كل ما لا تغيّره يتبع إعداداتك العادية.
+
+تعديلات ROM بسهولة
+• طبّق رقع ‎.xdelta أو ‎.bps أو ‎.ups أو ‎.ips بلمسة واحدة.
+• يصبح كل تعديل لعبة مستقلة بحفظها الخاص، ولا يتغير ملفك الأصلي أبدًا.
+
+احفظ، رجّع، أعد المشاهدة
+• 20 خانة لحفظ الحالة مع لقطات شاشة، والتراجع عن آخر تحميل، والمتابعة من حيث توقفت تمامًا.
+• الترجيع: المس للرجوع للخلف، أو اضغط مطولًا للترجيع بسلاسة. لا يُلغى الحفظ داخل اللعبة أبدًا.
+• الإعادة الفورية: احفظ آخر 10-60 ثانية كفيديو، أو سجّل جلسة كاملة مع الصوت وشاركها.
+• استورد وصدّر ملفات الحفظ ‎.sav و‎.dsv، وتنتقل ملفات حفظك إلى هاتفك الجديد عبر النسخ الاحتياطي في Android.
+
+التحكم
+• تعمل أذرع التحكم ولوحات المفاتيح فورًا، مع ربط الأزرار حسب موضعها كما في جهاز DS الحقيقي. رائع على أجهزة Android المحمولة ذات أزرار التحكم المدمجة.
+• يمكن أن تختفي الأزرار على الشاشة أثناء استخدام ذراع التحكم، وتعود بلمسة.
+• تسع سمات للأزرار، وشفافية قابلة للتعديل، واهتزاز، ومحرر لسحب الأزرار وتغيير حجمها.
+• زر ميكروفون للألعاب التي تطلب النفخ أو الصراخ.
+• تقديم سريع حتى 8 أضعاف، وأكواد Action Replay DS.
+
+الخصوصية أولًا
+• بلا إعلانات، بلا تتبع، بلا حسابات.
+• تنزيل الأغلفة اختياري. تُرسل أسماء الألعاب فقط لجلب الصور، ويمكنك إيقاف ذلك من الإعدادات.
+
+يُرجى العلم: يشغّل DS Den ألعاب DS، بما فيها الألعاب المحسّنة لـ DSi في وضع DS. الألعاب الخاصة بـ DSi فقط، واللعب الجماعي اللاسلكي المحلي، وملحقات منفذ GBA غير مدعومة. تحتاج ألعاب 3D الكبيرة إلى هاتف حديث لتعمل بالسرعة الكاملة.
+
+المزيد من عائلة Den: DS Den جزء من عائلة محاكيات خالية من الإعلانات لأنظمة ألعاب كلاسيكية أخرى، وكلها بالتصميم الدافئ نفسه.
+
+DS Den برنامج حر بموجب رخصة GNU GPL v3، ويعمل بنواة melonDS مفتوحة المصدر.
+الشيفرة المصدرية: https://github.com/quillandcell-commits/ds-den
+لا يتضمن DS Den أي ألعاب تجارية أو BIOS أو برامج ثابتة أو أغلفة. العب فقط الألعاب التي تملكها.
+DS Den غير تابع لـ Nintendo ولا تعتمده Nintendo.
+
+=== Russian – ru-RU ===
+App name: DS Den: эмулятор DS и NDS
+Short description: Эмулятор NDS для ваших игр .nds: обложки, ROM-хаки, перемотка, геймпады.
+Full description:
+Попробуйте бесплатно 90 минут перед покупкой. DS Den — эмулятор DS и NDS без рекламы на основе melonDS для DS-игр, которые у вас есть.
+
+Выберите папку, и библиотека заполнится обложками, названиями и временем игры. Дальше просто играйте. Внутри две оригинальные игры, чтобы попробовать сразу после установки.
+
+Одна покупка — всё включено: без рекламы, без подписок, без покупок в приложении.
+
+БИБЛИОТЕКА КАК ВАМ УДОБНО
+• Сетка обложек или компактный список, с поиском и сортировкой по названию, недавно сыгранным, самым популярным или недавно добавленным.
+• Папки с играми обновляются сами, а игры запускаются прямо оттуда, где хранятся, и не занимают лишнего места. Поддерживает файлы .nds и архивы .zip и .7z.
+• Обложки из ваших картинок, из изображений рядом с файлами игр или из загрузок по желанию. Установить или сбросить любую обложку можно долгим нажатием.
+
+ДВА ЭКРАНА, ВАША РАСКЛАДКА
+• Один над другим, когда телефон вертикально, рядом — когда горизонтально.
+• Шесть раскладок: один над другим, рядом, рядом крупнее, рядом на весь экран, большой и маленький или по одному экрану.
+• Меняйте экраны местами одним касанием или удерживайте кнопку, чтобы сменить раскладку без меню. Ваш палец — это стилус на сенсорном экране.
+• Сглаживание, если вам больше нравится мягкая картинка, чем чёткие пиксели.
+• Подходит для телефонов, планшетов и складных устройств в любой ориентации.
+
+НАСТРОЙКИ ДЛЯ КАЖДОЙ ИГРЫ
+• Задайте любой игре свою ориентацию экрана, раскладки, обмен экранами, сглаживание, скорость перемотки вперёд, тему и прозрачность кнопок.
+• Всё, что вы не меняете, следует обычным настройкам.
+
+ROM-ХАКИ — ЭТО ПРОСТО
+• Применяйте патчи .xdelta, .bps, .ups или .ips одним касанием.
+• Каждый хак становится отдельной игрой со своими сохранениями, а исходный файл никогда не меняется.
+
+СОХРАНЯЙТЕ, ПЕРЕМАТЫВАЙТЕ, ПЕРЕСМАТРИВАЙТЕ
+• 20 слотов сохранений со скриншотами, отмена последней загрузки и продолжение ровно с того места, где вы остановились.
+• Перемотка назад: коснитесь, чтобы вернуться, или удерживайте для плавной перемотки. Внутриигровые сохранения никогда не отменяются.
+• Мгновенный повтор: сохраните последние 10–60 секунд как видео или запишите всю сессию со звуком и поделитесь.
+• Импорт и экспорт сохранений .sav и .dsv; сохранения переезжают на новый телефон через резервное копирование Android.
+
+УПРАВЛЕНИЕ
+• Геймпады и клавиатуры работают сразу, кнопки назначены по расположению, как на настоящей DS. Отлично подходит для Android-консолей со встроенным управлением.
+• Экранные кнопки могут скрываться, пока вы используете геймпад, и возвращаются по касанию.
+• Девять тем кнопок, настраиваемая прозрачность, вибрация и редактор, чтобы перемещать кнопки и менять их размер.
+• Кнопка микрофона для игр, где нужно подуть или крикнуть.
+• Ускорение до 8x и чит-коды Action Replay DS.
+
+КОНФИДЕНЦИАЛЬНОСТЬ ПО УМОЛЧАНИЮ
+• Без рекламы, без отслеживания, без аккаунтов.
+• Загрузка обложек — по желанию. Для поиска картинок отправляются только названия игр, и это можно отключить в настройках.
+
+Важно: DS Den запускает игры DS, включая улучшенные для DSi — в режиме DS. Игры только для DSi, локальная беспроводная игра по сети и аксессуары для слота GBA не поддерживаются. Для больших 3D-игр на полной скорости нужен современный телефон.
+
+Ещё из семейства Den: DS Den входит в семейство эмуляторов без рекламы для других ретро-систем, все с одинаково уютным дизайном.
+
+DS Den — свободное ПО под лицензией GNU GPL v3 на основе открытого ядра melonDS.
+Исходный код: https://github.com/quillandcell-commits/ds-den
+DS Den не содержит коммерческих игр, BIOS, прошивок или обложек. Играйте только в те игры, которые у вас есть.
+DS Den не связан с Nintendo и не одобрен ею.

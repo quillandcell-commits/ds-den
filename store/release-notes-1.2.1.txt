@@ -1,0 +1,63 @@
+<en-US>
+Small update: after you've played for a while, DS Den will ask once whether you'd like to rate it on Google Play. It never asks during play, and never asks again. Also new since 1.2: per-game settings. Long-press a game and choose Game settings to give it its own orientation, layouts and more.
+</en-US>
+<es-419>
+Pequeña actualización: después de jugar un tiempo, DS Den te preguntará una sola vez si quieres calificarlo en Google Play. Nunca pregunta mientras juegas y no vuelve a preguntar. También desde la 1.2: ajustes por juego. Mantén presionado un juego y elige Ajustes del juego para darle su propia orientación, diseños y más.
+</es-419>
+<es-US>
+Pequeña actualización: después de jugar un tiempo, DS Den te preguntará una sola vez si quieres calificarlo en Google Play. Nunca pregunta mientras juegas y no vuelve a preguntar. También desde la 1.2: ajustes por juego. Mantén presionado un juego y elige Ajustes del juego para darle su propia orientación, diseños y más.
+</es-US>
+<es-ES>
+Pequeña actualización: después de jugar un rato, DS Den te preguntará una sola vez si quieres valorarlo en Google Play. Nunca pregunta mientras juegas y no vuelve a preguntar. También desde la 1.2: ajustes por juego. Mantén pulsado un juego y elige Ajustes del juego para darle su propia orientación, diseños y más.
+</es-ES>
+<pt-BR>
+Pequena atualização: depois que você jogar um pouco, o DS Den vai perguntar uma única vez se você quer avaliá-lo no Google Play. Ele nunca pergunta durante o jogo e não pergunta de novo. Também desde a 1.2: configurações por jogo. Toque e segure um jogo e escolha Configurações do jogo para dar a ele sua própria orientação, layouts e mais.
+</pt-BR>
+<fr-FR>
+Petite mise à jour : après un moment de jeu, DS Den vous demandera une seule fois si vous souhaitez le noter sur Google Play. Il ne demande jamais pendant le jeu, et plus jamais ensuite. Nouveau aussi depuis la 1.2 : des réglages par jeu. Appuyez longuement sur un jeu et choisissez Réglages du jeu pour lui donner sa propre orientation, ses dispositions et plus.
+</fr-FR>
+<de-DE>
+Kleines Update: Nachdem du eine Weile gespielt hast, fragt DS Den einmal, ob du es bei Google Play bewerten möchtest. Es fragt nie während des Spielens und danach nie wieder. Außerdem neu seit 1.2: Einstellungen pro Spiel. Tippe lange auf ein Spiel und wähle Spieleinstellungen, um ihm eigene Ausrichtung, Layouts und mehr zu geben.
+</de-DE>
+<it-IT>
+Piccolo aggiornamento: dopo che avrai giocato per un po', DS Den ti chiederà una sola volta se vuoi valutarlo su Google Play. Non lo chiede mai durante il gioco e non lo chiede più. Novità anche dalla 1.2: impostazioni per ogni gioco. Tieni premuto un gioco e scegli Impostazioni del gioco per dargli orientamento, layout e altro tutti suoi.
+</it-IT>
+<ja-JP>
+小さなアップデート：しばらく遊んだあと、Google Playでの評価をお願いするメッセージが1回だけ表示されます。プレイ中には表示されず、2回目もありません。また1.2からはゲームごとの設定に対応。ゲームを長押しして「ゲーム設定」を選ぶと、画面の向きやレイアウトなどを個別に設定できます。
+</ja-JP>
+<ko-KR>
+작은 업데이트: 한동안 플레이하면 DS Den이 Google Play에서 평가해 줄지 한 번만 묻습니다. 플레이 중에는 묻지 않으며 다시 묻지도 않습니다. 1.2부터는 게임별 설정도 지원합니다. 게임을 길게 누르고 게임 설정을 선택해 방향, 레이아웃 등을 따로 지정하세요.
+</ko-KR>
+<id>
+Pembaruan kecil: setelah kamu bermain beberapa waktu, DS Den akan bertanya satu kali apakah kamu mau memberi rating di Google Play. Tidak pernah bertanya saat bermain, dan tidak akan bertanya lagi. Juga baru sejak 1.2: pengaturan per game. Tekan lama sebuah game lalu pilih Pengaturan game untuk memberinya orientasi, tata letak, dan lainnya sendiri.
+</id>
+<tr-TR>
+Küçük güncelleme: Bir süre oynadıktan sonra DS Den, Google Play'de puan vermek isteyip istemediğini bir kez soracak. Oyun sırasında asla sormaz ve bir daha sormaz. Ayrıca 1.2'den beri yeni: oyuna özel ayarlar. Bir oyuna uzun basıp Oyun ayarları'nı seçerek ona kendi yönünü, düzenlerini ve daha fazlasını ver.
+</tr-TR>
+<pl-PL>
+Mała aktualizacja: po pewnym czasie gry DS Den zapyta jeden raz, czy chcesz go ocenić w Google Play. Nigdy nie pyta w trakcie gry i nie zapyta ponownie. Nowość od wersji 1.2: ustawienia dla każdej gry. Przytrzymaj grę i wybierz Ustawienia gry, aby nadać jej własną orientację, układy i więcej.
+</pl-PL>
+<zh-TW>
+小更新：遊玩一段時間後，DS Den 會詢問一次你是否願意在 Google Play 上評分。遊玩中絕不會詢問，之後也不會再問。另外從 1.2 版起支援每款遊戲的專屬設定：長按遊戲並選擇「遊戲設定」，即可設定專屬的螢幕方向、畫面配置等。
+</zh-TW>
+<zh-HK>
+小更新：玩咗一段時間之後，DS Den 會問一次你是否願意喺 Google Play 評分。玩緊遊戲時絕對唔會問，之後亦唔會再問。另外由 1.2 版起支援每款遊戲的專屬設定：長按遊戲並揀「遊戲設定」，就可以設定專屬的螢幕方向、畫面配置等。
+</zh-HK>
+<vi>
+Cập nhật nhỏ: sau khi bạn chơi một thời gian, DS Den sẽ hỏi một lần xem bạn có muốn đánh giá trên Google Play không. Không bao giờ hỏi khi đang chơi và không hỏi lại. Cũng mới từ bản 1.2: cài đặt riêng cho từng game. Nhấn giữ một game và chọn Cài đặt game để đặt hướng màn hình, bố cục và nhiều hơn nữa.
+</vi>
+<th>
+อัปเดตเล็กน้อย: หลังจากคุณเล่นไปสักพัก DS Den จะถามเพียงครั้งเดียวว่าคุณอยากให้คะแนนบน Google Play หรือไม่ จะไม่ถามระหว่างเล่นและไม่ถามซ้ำ นอกจากนี้ตั้งแต่เวอร์ชัน 1.2 ยังตั้งค่าแยกรายเกมได้ กดค้างที่เกมแล้วเลือกการตั้งค่าเกม เพื่อกำหนดการหมุนหน้าจอ เลย์เอาต์ และอื่นๆ ของเกมนั้น
+</th>
+<nl-NL>
+Kleine update: als je een tijdje hebt gespeeld, vraagt DS Den één keer of je de app wilt beoordelen op Google Play. Het vraagt nooit tijdens het spelen en daarna nooit meer. Ook nieuw sinds 1.2: instellingen per game. Druk lang op een game en kies Game-instellingen om hem een eigen schermstand, indeling en meer te geven.
+</nl-NL>
+<hi-IN>
+छोटा अपडेट: कुछ देर खेलने के बाद DS Den एक बार पूछेगा कि क्या आप Google Play पर इसे रेटिंग देना चाहेंगे। यह खेलते समय कभी नहीं पूछता और दोबारा नहीं पूछता। 1.2 से नया: हर गेम की अपनी सेटिंग। किसी गेम को लंबा दबाएं और गेम सेटिंग चुनें, ताकि उसे अपना ओरिएंटेशन, लेआउट और भी बहुत कुछ दे सकें।
+</hi-IN>
+<ar>
+تحديث صغير: بعد أن تلعب لبعض الوقت، سيسألك DS Den مرة واحدة فقط إن كنت ترغب في تقييمه على Google Play. لا يسأل أبدًا أثناء اللعب ولا يسأل مجددًا. وجديد أيضًا منذ الإصدار 1.2: إعدادات لكل لعبة. اضغط مطولًا على لعبة واختر إعدادات اللعبة لتمنحها اتجاهها وتخطيطاتها الخاصة والمزيد.
+</ar>
+<ru-RU>
+Небольшое обновление: после того как вы немного поиграете, DS Den один раз спросит, не хотите ли вы оценить его в Google Play. Он никогда не спрашивает во время игры и больше не спросит. Также с версии 1.2: настройки для каждой игры. Нажмите и удерживайте игру и выберите «Настройки игры», чтобы задать ей свою ориентацию, раскладки и другое.
+</ru-RU>

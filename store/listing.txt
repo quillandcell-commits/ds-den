@@ -3,53 +3,69 @@ GOOGLE PLAY LISTING: DS Den
 or screenshots/characters from commercial games in the icon, screenshots or video.)
 
 APP NAME (max 30 characters)
-DS Den: DS Emulator
+DS Den: DS & NDS Emulator
 
 SHORT DESCRIPTION (max 80 characters; no price/promo words like "no ads", "free", "sale")
-DS emulator for your .nds games: cover-art library, ROM hacks and rewind.
+NDS emulator for your own .nds games: cover art, ROM hacks, rewind, controllers.
 
-FULL DESCRIPTION
-DS Den is an ad-free emulator for the DS games you own. Point it at a folder and your
-library fills up with cover art, titles and play time. Then just play. Two original games
-come built in, so you can try it the moment you install it.
+FULL DESCRIPTION (the 90-minute Google Play free trial line stays in the first lines)
+Try it free for 90 minutes before you buy. DS Den is an ad-free DS and NDS emulator built on melonDS, for the DS games you own.
+
+Point DS Den at a folder and your library fills up with cover art, titles and play time. Then just play. Two original games come built in, so you can try it the moment you install it.
 
 One purchase, everything included: no ads, no subscriptions, no in-app purchases, ever.
 
-• Your library, your way: a grid of cover tiles or a compact list, search, and sorting by
-  name, recently played, most played or recently added. Game folders update themselves,
-  and games play right where you keep them, so they don't take up extra space.
-  Adds .nds files plus .zip and .7z archives.
-• Cover art: uses your own pictures, images next to your game files, or optional box art
-  downloads matched to each game. Set or reset any cover with a long press.
-• ROM hacks made easy: apply .xdelta, .bps, .ups or .ips patches in a tap. Each hack becomes
-  its own game with its own saves, and your original file is never changed.
-• Two screens, your layout: stacked when upright, side by side when sideways, one big and one
-  small, or one at a time, with one-tap screen swap. Your finger is the stylus.
-• Rewind: tap to jump back, or hold to rewind smoothly. Your in-game saves are never undone.
-• Instant replay and video recording: save the last 10-60 seconds of play, or record a
-  whole session with sound, and share it.
-• 20 save-state slots with screenshots, undo last load, and resume exactly where you left off.
-• Microphone button for games that ask you to blow or shout.
-• Fast-forward, Action Replay DS cheats, and import/export of .sav and .dsv saves.
-• Controllers and keyboards, button themes, and a drag-and-resize button editor.
-• Your saves come with you to a new phone through Android backup.
-• Optional cover art download; no ads, no tracking, no accounts. Only game names are sent,
-  to fetch images, and you can turn it off in Settings.
+YOUR LIBRARY, YOUR WAY
+• A grid of cover tiles or a compact list, with search and sorting by name, recently played, most played or recently added.
+• Game folders update themselves, and games play right where you keep them, so they don't take up extra space. Adds .nds files plus .zip and .7z archives.
+• Cover art from your own pictures, from images next to your game files, or from optional box art downloads matched to each game. Set or reset any cover with a long press.
 
-Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games,
-local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a
-recent phone to run at full speed.
+TWO SCREENS, YOUR LAYOUT
+• Stacked when you hold your phone upright, side by side when you turn it sideways.
+• Pick from six layouts: stacked, side by side, side by side bigger, side by side full, one big and one small, or one screen at a time.
+• Swap the two screens with one tap, or hold the swap button to change the layout without opening a menu. Your finger is the stylus on the touch screen.
+• Smooth scaling if you prefer a softer picture to sharp pixels.
+• Fits phones, tablets and foldables in any orientation.
+
+SETTINGS FOR EACH GAME
+• Give any game its own screen orientation, layouts, swap screens, smoothing, fast-forward speed, button theme and opacity.
+• Everything you don't change follows your normal settings.
+
+ROM HACKS MADE EASY
+• Apply .xdelta, .bps, .ups or .ips patches in a tap.
+• Each hack becomes its own game with its own saves, and your original file is never changed.
+
+SAVE, REWIND, REPLAY
+• 20 save-state slots with screenshots, undo last load, and resume exactly where you left off.
+• Rewind: tap to jump back, or hold to rewind smoothly. Your in-game saves are never undone.
+• Instant replay: save the last 10-60 seconds of play as a video. Or record a whole session with sound and share it.
+• Import and export .sav and .dsv saves, and your saves move with you to a new phone through Android backup.
+
+CONTROLS
+• Controllers and keyboards work out of the box, with face buttons matched by position like a real DS. Great on Android handhelds with built-in controls.
+• On-screen buttons can hide themselves while you use a controller, and come back with a tap.
+• Nine button themes, adjustable opacity, vibration, and a drag-and-resize button editor.
+• Microphone button for games that ask you to blow or shout.
+• Fast-forward up to 8x, and Action Replay DS cheats.
+
+PRIVATE BY DESIGN
+• No ads, no tracking, no accounts.
+• Cover art downloads are optional. Only game names are sent, to fetch images, and you can turn it off in Settings.
+
+Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games, local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a recent phone to run at full speed.
+
+More from the Den: DS Den is part of a family of ad-free emulators for other retro systems, all with the same cozy design.
 
 DS Den is free software under the GNU GPL v3, powered by the open-source melonDS core.
 Source code: https://github.com/quillandcell-commits/ds-den
 DS Den doesn't include any commercial games, BIOS, firmware or cover art. Only play games you own.
 DS Den is not affiliated with or endorsed by Nintendo.
 
-RELEASE NOTES (version 1.1.0): see store/release-notes-1.1.0.txt (all languages)
+RELEASE NOTES (version 1.2.1): see store/release-notes-1.2.1.txt (all languages)
 
 ---------------------------------------------------------------------------
 PRICING PLAN
-- One paid app. No free version, no trial, no in-app purchases (Google's billing code
+- One paid app with Google Play's 90-minute free trial. No free version, no in-app purchases (Google's billing code
   can't go in a GPL app, and a single listing keeps things simple).
 - Set it as PAID before the first release. Google never lets a free app become paid later.
 - Launch: $0.99 (US) for about 2-4 weeks. Then raise it to $3.99.

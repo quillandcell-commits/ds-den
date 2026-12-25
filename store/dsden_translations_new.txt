@@ -1,0 +1,209 @@
+DS Den store listing translations (new languages)
+
+=== Chinese (Traditional) – zh-TW ===
+App name: DS Den：DS 模擬器
+Short description: 遊玩你的 .nds 遊戲的 DS 模擬器：封面遊戲庫、ROM 改版與倒帶。
+Full description:
+DS Den 是為你擁有的 DS 遊戲打造的無廣告模擬器。選擇一個資料夾，遊戲庫就會自動填滿封面、標題和遊玩時間。內建兩款原創遊戲，安裝後馬上就能試玩。
+
+免費試用：購買前可在 Google Play 上免費遊玩完整版 90 分鐘。
+
+一次購買，全部功能：沒有廣告、沒有訂閱、沒有應用程式內購買。
+
+• 遊戲庫隨你安排：封面格狀或精簡清單，可搜尋，並依名稱、最近遊玩、最常遊玩或最近新增排序。直接遊玩你存放的檔案（.nds、.zip、.7z）
+• 封面：使用你自己的圖片、遊戲檔案旁的圖片，或選擇下載封面。長按即可設定或重設
+• 一鍵套用 ROM 改版（.xdelta、.bps、.ups、.ips）：每個改版都是獨立遊戲，擁有自己的存檔
+• 雙螢幕隨你配置：上下排列、左右並排、一大一小或單一畫面，一鍵切換螢幕。你的手指就是觸控筆
+• 倒帶、即時重播，以及含聲音的錄影
+• 20 個附截圖的即時存檔欄位、復原上次讀取，並從上次中斷處繼續
+• 麥克風按鈕、快轉、Action Replay DS 金手指，以及 .sav 和 .dsv 存檔匯入／匯出
+• 支援手把和鍵盤、按鈕主題與控制按鈕編輯器
+• 選擇性下載封面；無廣告、無追蹤、無帳號。只會傳送遊戲名稱以取得圖片，並可在設定中關閉。
+
+注意事項：不支援 DSi 專用遊戲、本機無線多人遊戲和 GBA 插槽配件。大型 3D 遊戲需要較新的手機。
+
+DS Den 是自由軟體（GNU GPL v3），以 melonDS 為基礎。原始碼：github.com/quillandcell-commits/ds-den
+
+DS Den 不含任何商業遊戲、BIOS、韌體或封面。請只遊玩你擁有的遊戲。DS Den 與任天堂沒有關聯，也未獲其認可。
+
+=== Chinese (Hong Kong) – zh-HK ===
+App name: DS Den：DS 模擬器
+Short description: 玩你的 .nds 遊戲的 DS 模擬器：封面遊戲庫、ROM 改版同倒帶。
+Full description:
+DS Den 是為你擁有的 DS 遊戲而設的無廣告模擬器。揀選一個資料夾，遊戲庫就會自動填滿封面、標題同遊玩時間。內置兩款原創遊戲，安裝後即刻可以試玩。
+
+免費試用：購買前可以在 Google Play 免費玩完整版 90 分鐘。
+
+一次購買，全部功能：冇廣告、冇訂閱、冇應用程式內購買。
+
+• 遊戲庫隨你安排：封面格狀或精簡清單，可搜尋，並按名稱、最近遊玩、最常遊玩或最近加入排序。直接玩你存放的檔案（.nds、.zip、.7z）
+• 封面：使用你自己的圖片、遊戲檔案旁邊的圖片，或選擇下載封面。長按即可設定或重設
+• 一按套用 ROM 改版（.xdelta、.bps、.ups、.ips）：每個改版都是獨立遊戲，有自己的存檔
+• 雙螢幕隨你配置：上下排列、左右並排、一大一細或單一畫面，一按切換螢幕。你的手指就是觸控筆
+• 倒帶、即時重播，以及有聲音的錄影
+• 20 個附截圖的即時存檔位、還原上次讀取，並由上次停低的地方繼續
+• 咪高峰按鈕、快進、Action Replay DS 金手指，以及 .sav 同 .dsv 存檔匯入／匯出
+• 支援手掣同鍵盤、按鈕主題同控制按鈕編輯器
+• 選擇性下載封面；冇廣告、冇追蹤、冇帳戶。只會傳送遊戲名稱以取得圖片，並可以在設定中關閉。
+
+注意：唔支援 DSi 專用遊戲、本地無線多人遊戲同 GBA 插槽配件。大型 3D 遊戲需要較新的手機。
+
+DS Den 是自由軟件（GNU GPL v3），以 melonDS 為基礎。原始碼：github.com/quillandcell-commits/ds-den
+
+DS Den 不包含任何商業遊戲、BIOS、韌體或封面。請只玩你擁有的遊戲。DS Den 與任天堂沒有關係，亦未獲其認可。
+
+=== Vietnamese – vi ===
+App name: DS Den: Trình giả lập DS
+Short description: Trình giả lập DS cho game .nds của bạn: thư viện ảnh bìa, ROM hack, tua lại.
+Full description:
+DS Den là trình giả lập không quảng cáo dành cho các game DS mà bạn sở hữu. Chọn một thư mục và thư viện của bạn sẽ tự đầy ảnh bìa, tên game và thời gian chơi. Có sẵn hai game gốc để bạn chơi thử ngay khi cài đặt.
+
+Dùng thử miễn phí: chơi bản đầy đủ trong 90 phút trước khi mua, ngay trên Google Play.
+
+Mua một lần, có tất cả: không quảng cáo, không gói đăng ký, không mua hàng trong ứng dụng.
+
+• Thư viện theo ý bạn: lưới ảnh bìa hoặc danh sách gọn, tìm kiếm và sắp xếp theo tên, chơi gần đây, chơi nhiều nhất hoặc thêm gần đây. Chơi ngay tại nơi bạn lưu file (.nds, .zip, .7z)
+• Ảnh bìa: dùng ảnh của bạn, ảnh nằm cạnh file game hoặc tải ảnh bìa tùy chọn. Nhấn giữ để đặt hoặc đặt lại
+• Áp dụng ROM hack chỉ với một chạm (.xdelta, .bps, .ups, .ips): mỗi bản hack là một game riêng với file lưu riêng
+• Hai màn hình theo ý bạn: xếp chồng, cạnh nhau, một lớn một nhỏ hoặc từng màn hình, đổi màn hình chỉ với một chạm. Ngón tay của bạn là bút cảm ứng
+• Tua lại, phát lại tức thì và quay video có âm thanh
+• 20 ô lưu trạng thái kèm ảnh chụp, hoàn tác lần tải gần nhất và chơi tiếp đúng chỗ đã dừng
+• Nút micro, tua nhanh, mã Action Replay DS và nhập/xuất file lưu .sav và .dsv
+• Hỗ trợ tay cầm và bàn phím, giao diện nút và trình chỉnh sửa nút điều khiển
+• Tải ảnh bìa là tùy chọn; không quảng cáo, không theo dõi, không tài khoản. Chỉ tên game được gửi đi để lấy ảnh, và bạn có thể tắt trong Cài đặt.
+
+Lưu ý: không hỗ trợ game chỉ dành cho DSi, chơi nhiều người qua kết nối không dây cục bộ và phụ kiện khe GBA. Game 3D lớn cần điện thoại đời mới.
+
+DS Den là phần mềm tự do (GNU GPL v3), dựa trên melonDS. Mã nguồn: github.com/quillandcell-commits/ds-den
+
+DS Den không kèm theo game thương mại, BIOS, firmware hay ảnh bìa nào. Chỉ chơi game mà bạn sở hữu. DS Den không liên kết với Nintendo và không được Nintendo bảo trợ.
+
+=== Thai – th ===
+App name: DS Den: อีมูเลเตอร์ DS
+Short description: อีมูเลเตอร์ DS สำหรับเกม .nds ของคุณ: คลังเกมพร้อมปก, ROM แฮก และย้อนเวลา
+Full description:
+DS Den คืออีมูเลเตอร์ไร้โฆษณาสำหรับเกม DS ที่คุณเป็นเจ้าของ เลือกโฟลเดอร์แล้วคลังเกมของคุณจะเต็มไปด้วยภาพปก ชื่อเกม และเวลาเล่น มีเกมต้นฉบับสองเกมให้ลองเล่นได้ทันทีที่ติดตั้ง
+
+ทดลองใช้ฟรี: เล่นแอปเวอร์ชันเต็มได้ 90 นาทีก่อนซื้อ ผ่าน Google Play
+
+ซื้อครั้งเดียว ได้ครบทุกอย่าง: ไม่มีโฆษณา ไม่มีการสมัครสมาชิก ไม่มีการซื้อในแอป
+
+• คลังเกมในแบบของคุณ: ตารางภาพปกหรือรายการแบบกะทัดรัด ค้นหาและเรียงตามชื่อ เล่นล่าสุด เล่นบ่อยที่สุด หรือเพิ่มล่าสุด เล่นไฟล์ได้จากที่ที่คุณเก็บไว้ (.nds, .zip, .7z)
+• ภาพปก: ใช้รูปของคุณเอง รูปที่อยู่ข้างไฟล์เกม หรือดาวน์โหลดภาพปกได้ตามต้องการ กดค้างเพื่อตั้งค่าหรือรีเซ็ต
+• ใช้ ROM แฮกได้ในแตะเดียว (.xdelta, .bps, .ups, .ips): แต่ละแฮกเป็นเกมแยกพร้อมเซฟของตัวเอง
+• สองหน้าจอตามใจคุณ: ซ้อนกัน วางเคียงข้าง จอใหญ่หนึ่งจอเล็กหนึ่ง หรือทีละจอ สลับจอได้ในแตะเดียว นิ้วของคุณคือสไตลัส
+• ย้อนเวลา รีเพลย์ทันที และบันทึกวิดีโอพร้อมเสียง
+• ช่องเซฟสเตต 20 ช่องพร้อมภาพหน้าจอ ยกเลิกการโหลดล่าสุด และเล่นต่อจากจุดที่ค้างไว้
+• ปุ่มไมโครโฟน กรอไปข้างหน้า สูตร Action Replay DS และนำเข้า/ส่งออกเซฟ .sav และ .dsv
+• รองรับจอยและคีย์บอร์ด ธีมปุ่ม และตัวแก้ไขปุ่มควบคุม
+• ดาวน์โหลดภาพปกได้ตามต้องการ ไม่มีโฆษณา ไม่มีการติดตาม ไม่ต้องมีบัญชี ส่งเพียงชื่อเกมเพื่อดึงภาพ และปิดได้ในการตั้งค่า
+
+ข้อควรทราบ: ไม่รองรับเกมเฉพาะ DSi การเล่นหลายคนผ่านไร้สายภายใน และอุปกรณ์เสริมช่อง GBA เกม 3D ขนาดใหญ่ต้องใช้โทรศัพท์รุ่นใหม่
+
+DS Den เป็นซอฟต์แวร์เสรี (GNU GPL v3) พัฒนาบน melonDS ซอร์สโค้ด: github.com/quillandcell-commits/ds-den
+
+DS Den ไม่มีเกมเชิงพาณิชย์ BIOS เฟิร์มแวร์ หรือภาพปกใดๆ รวมอยู่ด้วย โปรดเล่นเฉพาะเกมที่คุณเป็นเจ้าของ DS Den ไม่มีส่วนเกี่ยวข้องกับหรือได้รับการรับรองจาก Nintendo
+
+=== Dutch – nl-NL ===
+App name: DS Den: DS-emulator
+Short description: DS-emulator voor je .nds-games: covers, ROM-hacks en terugspoelen.
+Full description:
+DS Den is een advertentievrije emulator voor de DS-games die je bezit. Kies een map en je bibliotheek vult zich met covers, titels en speeltijd. Er zitten twee originele games bij, zodat je het meteen na installatie kunt proberen.
+
+Gratis proefperiode: speel de volledige app 90 minuten voordat je hem koopt, gewoon via Google Play.
+
+Eén aankoop, alles inbegrepen: geen advertenties, geen abonnementen, geen in-app aankopen.
+
+• Je bibliotheek zoals jij wilt: een raster van covers of een compacte lijst, zoeken en sorteren op naam, laatst gespeeld, meest gespeeld of laatst toegevoegd. Speel bestanden af waar je ze bewaart (.nds, .zip, .7z)
+• Covers: je eigen afbeeldingen, afbeeldingen naast je gamebestanden of optioneel covers downloaden. Instellen of herstellen met lang drukken
+• ROM-hacks met één tik (.xdelta, .bps, .ups, .ips): elke hack wordt een eigen game met eigen saves
+• Twee schermen naar keuze: boven elkaar, naast elkaar, één groot en één klein, of één tegelijk, wisselen met één tik. Je vinger is de stylus
+• Terugspoelen, directe herhaling en video-opname met geluid
+• 20 save-state-slots met screenshots, laatste laadactie ongedaan maken en verder spelen waar je gebleven was
+• Microfoonknop, vooruitspoelen, Action Replay DS-cheats en import/export van .sav- en .dsv-saves
+• Controllers en toetsenborden, knopthema's en een editor voor de bediening
+• Optioneel covers downloaden; geen advertenties, geen tracking, geen accounts. Alleen gamenamen worden verstuurd om afbeeldingen op te halen, en je kunt het uitzetten in Instellingen.
+
+Goed om te weten: games die alleen voor de DSi zijn, lokale draadloze multiplayer en GBA-slotaccessoires worden niet ondersteund. Grote 3D-games hebben een recente telefoon nodig.
+
+DS Den is vrije software (GNU GPL v3), gebaseerd op melonDS. Broncode: github.com/quillandcell-commits/ds-den
+
+DS Den bevat geen commerciële games, BIOS, firmware of covers. Speel alleen games die je bezit. DS Den is niet verbonden aan of goedgekeurd door Nintendo.
+
+=== Hindi – hi-IN ===
+App name: DS Den: DS एमुलेटर
+Short description: आपके .nds गेम्स के लिए DS एमुलेटर: कवर आर्ट लाइब्रेरी, ROM हैक और रिवाइंड।
+Full description:
+DS Den आपके अपने DS गेम्स के लिए बिना विज्ञापन वाला एमुलेटर है। एक फ़ोल्डर चुनें और आपकी लाइब्रेरी कवर आर्ट, गेम के नाम और खेलने के समय से भर जाएगी। इसमें दो ओरिजिनल गेम्स पहले से हैं, ताकि आप इंस्टॉल करते ही इसे आज़मा सकें।
+
+मुफ़्त ट्रायल: खरीदने से पहले Google Play पर पूरा ऐप 90 मिनट तक मुफ़्त खेलें।
+
+एक बार खरीदें, सब कुछ पाएं: कोई विज्ञापन नहीं, कोई सब्सक्रिप्शन नहीं, कोई इन-ऐप खरीदारी नहीं।
+
+• आपकी लाइब्रेरी, आपके तरीके से: कवर टाइल्स का ग्रिड या छोटी सूची, खोज, और नाम, हाल में खेले गए, सबसे ज़्यादा खेले गए या हाल में जोड़े गए के अनुसार क्रम। फ़ाइलें जहां रखी हैं वहीं से खेलें (.nds, .zip, .7z)
+• कवर आर्ट: अपनी तस्वीरें, गेम फ़ाइलों के पास रखी तस्वीरें, या वैकल्पिक कवर डाउनलोड। लंबा दबाकर कवर सेट या रीसेट करें
+• एक टैप में ROM हैक (.xdelta, .bps, .ups, .ips): हर हैक अपनी अलग सेव फ़ाइलों के साथ एक अलग गेम बन जाता है
+• दो स्क्रीन, आपका लेआउट: ऊपर-नीचे, अगल-बगल, एक बड़ी और एक छोटी, या एक बार में एक, एक टैप में स्क्रीन बदलें। आपकी उंगली ही स्टाइलस है
+• रिवाइंड, इंस्टेंट रीप्ले और आवाज़ के साथ वीडियो रिकॉर्डिंग
+• स्क्रीनशॉट के साथ 20 सेव स्टेट स्लॉट, पिछला लोड पूर्ववत करें, और जहां छोड़ा था वहीं से खेलें
+• माइक्रोफ़ोन बटन, फ़ास्ट-फ़ॉरवर्ड, Action Replay DS चीट्स, और .sav व .dsv सेव का इंपोर्ट/एक्सपोर्ट
+• कंट्रोलर और कीबोर्ड, बटन थीम और कंट्रोल एडिटर
+• कवर डाउनलोड वैकल्पिक है; कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, कोई अकाउंट नहीं। तस्वीरें लाने के लिए सिर्फ़ गेम के नाम भेजे जाते हैं, और आप इसे सेटिंग्स में बंद कर सकते हैं।
+
+ध्यान दें: सिर्फ़ DSi वाले गेम्स, लोकल वायरलेस मल्टीप्लेयर और GBA स्लॉट एक्सेसरीज़ समर्थित नहीं हैं। बड़े 3D गेम्स के लिए नया फ़ोन चाहिए।
+
+DS Den मुफ़्त सॉफ़्टवेयर है (GNU GPL v3), जो melonDS पर आधारित है। सोर्स कोड: github.com/quillandcell-commits/ds-den
+
+DS Den में कोई कमर्शियल गेम, BIOS, फ़र्मवेयर या कवर आर्ट शामिल नहीं है। सिर्फ़ वही गेम खेलें जो आपके अपने हैं। DS Den का Nintendo से कोई संबंध नहीं है और न ही Nintendo इसका समर्थन करता है।
+
+=== Arabic – ar ===
+App name: DS Den: محاكي DS
+Short description: محاكي DS لألعاب ‎.nds الخاصة بك: مكتبة بأغلفة الألعاب وتعديلات ROM والترجيع.
+Full description:
+DS Den محاكٍ خالٍ من الإعلانات لألعاب DS التي تملكها. اختر مجلدًا وستمتلئ مكتبتك بالأغلفة والعناوين ووقت اللعب. يأتي مع لعبتين أصليتين لتجربته فور تثبيته.
+
+تجربة مجانية: العب بالتطبيق الكامل لمدة 90 دقيقة قبل الشراء، مباشرةً من Google Play.
+
+شراء واحد يشمل كل شيء: بلا إعلانات، بلا اشتراكات، بلا مشتريات داخل التطبيق.
+
+• مكتبتك كما تريد: شبكة من الأغلفة أو قائمة مدمجة، مع البحث والترتيب حسب الاسم أو آخر ما لُعب أو الأكثر لعبًا أو آخر ما أُضيف. العب الملفات من مكان حفظها (‎.nds و‎.zip و‎.7z)
+• الأغلفة: صورك الخاصة، أو الصور الموجودة بجانب ملفات الألعاب، أو تنزيل الأغلفة اختياريًا. اضغط مطولًا لتعيين الغلاف أو إعادة ضبطه
+• تطبيق تعديلات ROM بلمسة واحدة (‎.xdelta و‎.bps و‎.ups و‎.ips): كل تعديل يصبح لعبة مستقلة بحفظ خاص بها
+• شاشتان بالتخطيط الذي تريده: فوق بعضهما، جنبًا إلى جنب، واحدة كبيرة وأخرى صغيرة، أو واحدة في كل مرة، مع تبديل الشاشتين بلمسة. إصبعك هو القلم
+• الترجيع، والإعادة الفورية، وتسجيل الفيديو مع الصوت
+• 20 خانة لحفظ الحالة مع لقطات شاشة، والتراجع عن آخر تحميل، والمتابعة من حيث توقفت
+• زر الميكروفون، والتقديم السريع، وأكواد Action Replay DS، واستيراد وتصدير ملفات الحفظ ‎.sav و‎.dsv
+• دعم أذرع التحكم ولوحات المفاتيح، وسمات الأزرار، ومحرر للتحكم
+• تنزيل الأغلفة اختياري؛ بلا إعلانات، بلا تتبع، بلا حسابات. تُرسل أسماء الألعاب فقط لجلب الصور، ويمكنك إيقاف ذلك من الإعدادات.
+
+يُرجى العلم: الألعاب الخاصة بـ DSi فقط، واللعب الجماعي اللاسلكي المحلي، وملحقات منفذ GBA غير مدعومة. تحتاج ألعاب 3D الكبيرة إلى هاتف حديث.
+
+DS Den برنامج حر (GNU GPL v3) مبني على melonDS. الشيفرة المصدرية: github.com/quillandcell-commits/ds-den
+
+لا يتضمن DS Den أي ألعاب تجارية أو BIOS أو برامج ثابتة أو أغلفة. العب فقط الألعاب التي تملكها. DS Den غير تابع لـ Nintendo ولا تعتمده Nintendo.
+
+=== Russian – ru-RU ===
+App name: DS Den: эмулятор DS
+Short description: Эмулятор DS для ваших игр .nds: библиотека с обложками, ROM-хаки и перемотка.
+Full description:
+DS Den — эмулятор без рекламы для DS-игр, которые у вас есть. Выберите папку, и библиотека заполнится обложками, названиями и временем игры. Внутри две оригинальные игры, чтобы попробовать сразу после установки.
+
+Бесплатная пробная версия: играйте в полную версию 90 минут перед покупкой прямо в Google Play.
+
+Одна покупка — всё включено: без рекламы, без подписок, без покупок в приложении.
+
+• Библиотека как вам удобно: сетка обложек или компактный список, поиск и сортировка по названию, недавно сыгранным, самым популярным или недавно добавленным. Играйте прямо там, где хранятся файлы (.nds, .zip, .7z)
+• Обложки: ваши собственные картинки, изображения рядом с файлами игр или загрузка обложек по желанию. Установить или сбросить — долгим нажатием
+• ROM-хаки в одно касание (.xdelta, .bps, .ups, .ips): каждый хак становится отдельной игрой со своими сохранениями
+• Два экрана как вам нравится: один над другим, рядом, большой и маленький или по одному, переключение в одно касание. Ваш палец — это стилус
+• Перемотка назад, мгновенный повтор и запись видео со звуком
+• 20 слотов сохранений со скриншотами, отмена последней загрузки и продолжение с того же места
+• Кнопка микрофона, ускорение, чит-коды Action Replay DS, импорт и экспорт сохранений .sav и .dsv
+• Геймпады и клавиатуры, темы кнопок и редактор управления
+• Загрузка обложек по желанию; без рекламы, без отслеживания, без аккаунтов. Для поиска картинок отправляются только названия игр, и это можно отключить в настройках.
+
+Важно: игры только для DSi, локальная беспроводная игра по сети и аксессуары для слота GBA не поддерживаются. Для больших 3D-игр нужен современный телефон.
+
+DS Den — свободное ПО (GNU GPL v3) на основе melonDS. Исходный код: github.com/quillandcell-commits/ds-den
+
+DS Den не содержит коммерческих игр, BIOS, прошивок или обложек. Играйте только в те игры, которые у вас есть. DS Den не связан с Nintendo и не одобрен ею.

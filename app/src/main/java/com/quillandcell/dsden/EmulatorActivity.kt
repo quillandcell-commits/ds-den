@@ -70,6 +70,8 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     /** True between onResume and onPause. */
     private var activityResumed = false
     private var resumedAt = 0L
+    /** Seconds played since this game was opened, for the one-time rating question. */
+    private var sessionSecs = 0L
     private var backCallback: Any? = null
     private lateinit var speedPanel: LinearLayout
     private lateinit var speedLabel: TextView
@@ -340,6 +342,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
 
     override fun onDestroy() {
         super.onDestroy()
+        if (isFinishing) com.quillandcell.dsden.data.ReviewPrompt.recordSession(this, sessionSecs)
         if (Build.VERSION.SDK_INT >= 33) {
             (backCallback as? OnBackInvokedCallback)?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
             backCallback = null
@@ -356,6 +359,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         if (resumedAt == 0L || !loaded) return
         val secs = (System.currentTimeMillis() - resumedAt) / 1000
         resumedAt = 0L
+        sessionSecs += secs
         val g = library.find(game.id) ?: return
         g.playSeconds += secs
         g.lastPlayed = System.currentTimeMillis()

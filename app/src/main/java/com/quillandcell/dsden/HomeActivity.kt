@@ -86,6 +86,7 @@ class HomeActivity : Activity() {
         super.onResume()
         library.load()
         build()
+        com.quillandcell.dsden.data.ReviewPrompt.maybeAsk(this)
     }
 
     private fun build() {

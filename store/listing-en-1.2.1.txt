@@ -1,0 +1,51 @@
+Try it free for 90 minutes before you buy. DS Den is an ad-free DS and NDS emulator built on melonDS, for the DS games you own.
+
+Point DS Den at a folder and your library fills up with cover art, titles and play time. Then just play. Two original games come built in, so you can try it the moment you install it.
+
+One purchase, everything included: no ads, no subscriptions, no in-app purchases, ever.
+
+YOUR LIBRARY, YOUR WAY
+• A grid of cover tiles or a compact list, with search and sorting by name, recently played, most played or recently added.
+• Game folders update themselves, and games play right where you keep them, so they don't take up extra space. Adds .nds files plus .zip and .7z archives.
+• Cover art from your own pictures, from images next to your game files, or from optional box art downloads matched to each game. Set or reset any cover with a long press.
+
+TWO SCREENS, YOUR LAYOUT
+• Stacked when you hold your phone upright, side by side when you turn it sideways.
+• Pick from six layouts: stacked, side by side, side by side bigger, side by side full, one big and one small, or one screen at a time.
+• Swap the two screens with one tap, or hold the swap button to change the layout without opening a menu. Your finger is the stylus on the touch screen.
+• Smooth scaling if you prefer a softer picture to sharp pixels.
+• Fits phones, tablets and foldables in any orientation.
+
+SETTINGS FOR EACH GAME
+• Give any game its own screen orientation, layouts, swap screens, smoothing, fast-forward speed, button theme and opacity.
+• Everything you don't change follows your normal settings.
+
+ROM HACKS MADE EASY
+• Apply .xdelta, .bps, .ups or .ips patches in a tap.
+• Each hack becomes its own game with its own saves, and your original file is never changed.
+
+SAVE, REWIND, REPLAY
+• 20 save-state slots with screenshots, undo last load, and resume exactly where you left off.
+• Rewind: tap to jump back, or hold to rewind smoothly. Your in-game saves are never undone.
+• Instant replay: save the last 10-60 seconds of play as a video. Or record a whole session with sound and share it.
+• Import and export .sav and .dsv saves, and your saves move with you to a new phone through Android backup.
+
+CONTROLS
+• Controllers and keyboards work out of the box, with face buttons matched by position like a real DS. Great on Android handhelds with built-in controls.
+• On-screen buttons can hide themselves while you use a controller, and come back with a tap.
+• Nine button themes, adjustable opacity, vibration, and a drag-and-resize button editor.
+• Microphone button for games that ask you to blow or shout.
+• Fast-forward up to 8x, and Action Replay DS cheats.
+
+PRIVATE BY DESIGN
+• No ads, no tracking, no accounts.
+• Cover art downloads are optional. Only game names are sent, to fetch images, and you can turn it off in Settings.
+
+Good to know: DS Den plays DS games, including DSi-enhanced ones in DS mode. DSi-only games, local wireless multiplayer, and GBA-slot accessories aren't supported. Big 3D games need a recent phone to run at full speed.
+
+More from the Den: DS Den is part of a family of ad-free emulators for other retro systems, all with the same cozy design.
+
+DS Den is free software under the GNU GPL v3, powered by the open-source melonDS core.
+Source code: https://github.com/quillandcell-commits/ds-den
+DS Den doesn't include any commercial games, BIOS, firmware or cover art. Only play games you own.
+DS Den is not affiliated with or endorsed by Nintendo.

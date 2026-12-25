@@ -107,6 +107,8 @@ class LibraryActivity : Activity() {
         CoverArt.addListener(coversChanged)
         maybeAskAboutCovers()
         if (!coversRequested) { coversRequested = true; requestCovers(force = false) }
+        // The one-time rating question waits until the cover question isn't showing.
+        if (coverQuestion?.isShowing != true) com.quillandcell.dsden.data.ReviewPrompt.maybeAsk(this)
     }
 
     override fun onPause() {
