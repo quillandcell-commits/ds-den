@@ -94,6 +94,7 @@ object LiteMigration {
     private const val SPACE_MARGIN = 256L * 1024 * 1024
     private const val MAX_SMALL = 1L * 1024 * 1024     // manifest and settings
     private const val MAX_INDEX = 32L * 1024 * 1024    // library.json
+    private const val MAX_PLAY_SECONDS = 100L * 365 * 24 * 3600 // sanity cap on imported play time
 
     /** Settings that mean the same on any device. Anything else stays where it is. */
     private val PORTABLE_PREFS = setOf(
@@ -305,7 +306,7 @@ object LiteMigration {
         append(if (parts.size == 1) parts[0] else parts.dropLast(1).joinToString(", ") + " and " + parts.last())
         append(".")
         if (r.sameGames > 0) append(" " + (if (r.sameGames == 1) "1 game was" else "${r.sameGames} games were") +
-            (if (r.sameGames == 1) " already in DS Den, so its saves were added to DS Den's copy." else " already in DS Den, so their saves were added to DS Den's copies."))
+            (if (r.sameGames == 1) " already in DS Den, so its saves and play time were added to DS Den's copy." else " already in DS Den, so their saves and play time were added to DS Den's copies."))
         if (r.kept > 0) append(" Where DS Den already had a save in the same slot, it kept its own (" + n(r.kept, "file", "files") + ").")
         if (r.skipped.isNotEmpty()) append("\n\nCouldn't copy: ${r.skipped.joinToString(", ")}. Add them again from where you keep them.")
         if (r.relink.isNotEmpty()) append("\n\nPick the game file again for: ${r.relink.joinToString(", ")}. Long-press the game in your library.")
@@ -482,10 +483,12 @@ object LiteMigration {
             val mine = if (libFile.exists()) JSONArray(libFile.readText()) else JSONArray()
             val myIds = mutableSetOf<String>()
             val myKeys = mutableMapOf<String, String>()
+            val myEntries = mutableMapOf<String, JSONObject>()
             for (i in 0 until mine.length()) {
                 val o = mine.getJSONObject(i)
                 myIds += o.optString("id")
                 myKeys[gameKey(o)] = o.optString("id")
+                myEntries[o.optString("id")] = o
             }
             val idMap = mutableMapOf<String, String>() // Lite id -> id in DS Den
             val added = JSONArray()
@@ -495,7 +498,15 @@ object LiteMigration {
                 val id = o.getString("id")
                 val existing = myKeys[gameKey(o)]
                 when {
-                    existing != null -> { idMap[id] = existing; sameGames++ }
+                    existing != null -> {
+                        idMap[id] = existing; sameGames++
+                        // Time played in Lite counts too: add it to DS Den's, and keep the latest "last played".
+                        myEntries[existing]?.let { e ->
+                            val liteSecs = o.optLong("playSeconds", 0).coerceIn(0, MAX_PLAY_SECONDS)
+                            e.put("playSeconds", (e.optLong("playSeconds", 0) + liteSecs).coerceAtMost(MAX_PLAY_SECONDS))
+                            e.put("lastPlayed", maxOf(e.optLong("lastPlayed", 0), o.optLong("lastPlayed", 0).coerceAtMost(System.currentTimeMillis())))
+                        }
+                    }
                     id in myIds -> continue // id clash with a different game: leave it out
                     else -> { idMap[id] = id; added.put(o) }
                 }

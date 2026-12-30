@@ -1,0 +1,63 @@
+<en-US>
+Moving up from DS Den Lite? DS Den now brings over your games, in-game saves, save states, play time and settings the first time you open it. Nothing already in DS Den is lost, and play time from both apps is added together.
+</en-US>
+<es-419>
+¿Vienes de DS Den Lite? Ahora DS Den trae tus juegos, partidas guardadas, estados guardados, tiempo de juego y ajustes la primera vez que lo abres. No se pierde nada de lo que ya tienes en DS Den, y el tiempo de juego de ambas apps se suma.
+</es-419>
+<es-US>
+¿Vienes de DS Den Lite? Ahora DS Den trae tus juegos, partidas guardadas, estados guardados, tiempo de juego y ajustes la primera vez que lo abres. No se pierde nada de lo que ya tienes en DS Den, y el tiempo de juego de ambas apps se suma.
+</es-US>
+<es-ES>
+¿Vienes de DS Den Lite? Ahora DS Den se trae tus juegos, partidas guardadas, estados guardados, tiempo de juego y ajustes la primera vez que lo abres. No se pierde nada de lo que ya tienes en DS Den, y el tiempo de juego de ambas apps se suma.
+</es-ES>
+<pt-BR>
+Vindo do DS Den Lite? Agora o DS Den traz seus jogos, saves, save states, tempo de jogo e configurações na primeira vez que você o abre. Nada do que já está no DS Den se perde, e o tempo de jogo dos dois apps é somado.
+</pt-BR>
+<fr-FR>
+Vous venez de DS Den Lite ? DS Den récupère désormais vos jeux, sauvegardes, états de sauvegarde, temps de jeu et réglages à la première ouverture. Rien de ce qui est déjà dans DS Den n'est perdu, et le temps de jeu des deux applis s'additionne.
+</fr-FR>
+<de-DE>
+Du kommst von DS Den Lite? DS Den übernimmt jetzt beim ersten Start deine Spiele, Spielstände, Save States, Spielzeit und Einstellungen. Nichts, was schon in DS Den ist, geht verloren, und die Spielzeit beider Apps wird addiert.
+</de-DE>
+<it-IT>
+Arrivi da DS Den Lite? Ora DS Den importa giochi, salvataggi, stati salvati, tempo di gioco e impostazioni alla prima apertura. Nulla di ciò che è già in DS Den va perso, e il tempo di gioco delle due app viene sommato.
+</it-IT>
+<ja-JP>
+DS Den Liteから乗り換えますか？DS Denを初めて開いたときに、ゲーム、セーブデータ、ステートセーブ、プレイ時間、設定を引き継げるようになりました。DS Denにあるデータは失われず、両アプリのプレイ時間は合算されます。
+</ja-JP>
+<ko-KR>
+DS Den Lite에서 넘어오셨나요? 이제 DS Den을 처음 열 때 게임, 게임 내 저장, 상태 저장, 플레이 시간, 설정을 가져옵니다. DS Den에 이미 있는 데이터는 그대로 유지되며, 두 앱의 플레이 시간은 합산됩니다.
+</ko-KR>
+<id>
+Pindah dari DS Den Lite? Kini DS Den membawa game, simpanan dalam game, save state, waktu bermain, dan setelanmu saat pertama kali dibuka. Tidak ada isi DS Den yang hilang, dan waktu bermain dari kedua aplikasi dijumlahkan.
+</id>
+<tr-TR>
+DS Den Lite'tan mı geçiyorsun? DS Den artık ilk açılışta oyunlarını, oyun içi kayıtlarını, durum kayıtlarını, oynama süreni ve ayarlarını getiriyor. DS Den'de zaten olan hiçbir şey kaybolmaz ve iki uygulamadaki oynama süresi toplanır.
+</tr-TR>
+<pl-PL>
+Przechodzisz z DS Den Lite? DS Den przy pierwszym uruchomieniu przenosi teraz Twoje gry, zapisy, stany gry, czas gry i ustawienia. Nic, co już jest w DS Den, nie przepada, a czas gry z obu aplikacji się sumuje.
+</pl-PL>
+<zh-TW>
+從 DS Den Lite 升級？DS Den 現在會在首次開啟時帶入你的遊戲、遊戲內存檔、即時存檔、遊玩時間和設定。DS Den 原有的內容不會遺失，兩個 App 的遊玩時間會合併計算。
+</zh-TW>
+<zh-HK>
+由 DS Den Lite 升級？DS Den 而家會喺首次開啟時帶入你嘅遊戲、遊戲內存檔、即時存檔、遊玩時間同設定。DS Den 原有嘅內容唔會遺失，兩個 App 嘅遊玩時間會加埋一齊計。
+</zh-HK>
+<vi>
+Chuyển lên từ DS Den Lite? Giờ đây DS Den sẽ mang theo game, dữ liệu lưu, trạng thái lưu, thời gian chơi và cài đặt của bạn ngay lần mở đầu tiên. Không có gì sẵn có trong DS Den bị mất, và thời gian chơi của cả hai ứng dụng được cộng dồn.
+</vi>
+<th>
+ย้ายมาจาก DS Den Lite? ตอนนี้ DS Den จะนำเกม เซฟในเกม เซฟสเตต เวลาเล่น และการตั้งค่าของคุณมาให้ตั้งแต่เปิดครั้งแรก โดยไม่มีสิ่งใดใน DS Den หายไป และเวลาเล่นจากทั้งสองแอปจะถูกรวมกัน
+</th>
+<nl-NL>
+Overstappen van DS Den Lite? DS Den neemt nu bij de eerste keer openen je games, opgeslagen spellen, save states, speeltijd en instellingen over. Er gaat niets verloren van wat al in DS Den staat, en de speeltijd van beide apps wordt opgeteld.
+</nl-NL>
+<hi-IN>
+DS Den Lite से आ रहे हैं? अब DS Den पहली बार खोलने पर आपके गेम, इन-गेम सेव, सेव स्टेट, खेलने का समय और सेटिंग्स ले आता है। DS Den में पहले से मौजूद कुछ भी नहीं खोता, और दोनों ऐप का खेलने का समय जोड़ दिया जाता है।
+</hi-IN>
+<ar>
+قادم من DS Den Lite؟ أصبح DS Den ينقل ألعابك وحفظات اللعب وحالات الحفظ ووقت اللعب وإعداداتك عند فتحه لأول مرة. لا يضيع أي شيء موجود مسبقًا في DS Den، ويُجمع وقت اللعب من التطبيقين معًا.
+</ar>
+<ru-RU>
+Переходите с DS Den Lite? Теперь DS Den при первом запуске переносит ваши игры, сохранения, сохранённые состояния, время игры и настройки. Ничего из того, что уже есть в DS Den, не теряется, а время игры из обоих приложений суммируется.
+</ru-RU>
