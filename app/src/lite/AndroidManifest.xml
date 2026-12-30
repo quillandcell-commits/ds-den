@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DS Den Lite only: hands Lite's games, saves and settings to DS Den (checked in MigrationProvider). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.quillandcell.dsden.MigrationProvider"
+            android:authorities="com.quillandcell.dsden.lite.migrate"
+            android:exported="true" />
+    </application>
+</manifest>

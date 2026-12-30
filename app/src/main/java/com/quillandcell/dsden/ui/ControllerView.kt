@@ -57,6 +57,12 @@ class ControllerView(context: Context) : View(context) {
     var rewindActive = false
         set(v) { field = v; invalidate() }
 
+    /** DS Den Lite: a small lock on the fast-forward and rewind buttons (they open the upgrade sheet). */
+    var lockFastForward = false
+        set(v) { field = v; invalidate() }
+    var lockRewind = false
+        set(v) { field = v; invalidate() }
+
     /** False when rewind is turned off in Settings. */
     var showRewind = true
         set(v) { field = v; invalidate() }
@@ -667,6 +673,10 @@ class ControllerView(context: Context) : View(context) {
         if (b.kind == Kind.FF && fastForwardActive) label.textSize = r.width() * 0.34f
         val ty = r.centerY() - (label.descent() + label.ascent()) / 2
         canvas.drawText(text, r.centerX(), ty, label)
+        if ((b.kind == Kind.FF && lockFastForward) || (b.kind == Kind.REWIND && lockRewind)) {
+            label.textSize = r.width() * 0.3f
+            canvas.drawText("🔒", r.right - r.width() * 0.1f, r.top + r.height() * 0.3f, label)
+        }
     }
 
     private fun drawDpad(canvas: Canvas, b: Button, alpha: Int) {

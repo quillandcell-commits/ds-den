@@ -85,6 +85,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (LiteMigration.blockIfBusy(this)) return
         library = GameLibrary(this)
         val found = intent.getStringExtra(EXTRA_GAME_ID)?.let { library.find(it) }
         if (found == null) {
@@ -120,10 +121,13 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
                 }
             }
             onMenu = { openMenu() }
-            onFastForward = { toggleFastForward() }
-            onFastForwardLongPress = { showSpeedPanel() }
-            onRewind = { held -> emu?.rewinding = held }
-            onRewindTap = { rewindJump() }
+            onFastForward = { if (Upgrade.locked(this@EmulatorActivity)) lockedFromPlay(Upgrade.Feature.FAST_FORWARD) else toggleFastForward() }
+            onFastForwardLongPress = { if (Upgrade.locked(this@EmulatorActivity)) lockedFromPlay(Upgrade.Feature.FAST_FORWARD) else showSpeedPanel() }
+            onRewind = { held ->
+                if (!Upgrade.locked(this@EmulatorActivity)) emu?.rewinding = held
+                else if (held) lockedFromPlay(Upgrade.Feature.REWIND)
+            }
+            onRewindTap = { if (Upgrade.locked(this@EmulatorActivity)) lockedFromPlay(Upgrade.Feature.REWIND) else rewindJump() }
             onMic = { held -> emu?.micBlowing = held }
             onEditSelection = { name -> editLabel.text = name ?: "Drag any button · tap one to resize it" }
             importLayout(true, prefs.layoutPortrait)
@@ -194,7 +198,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     override fun onLoaded() {
         val thread = emu ?: return
         // The cheat list was loaded before the game started, so reading it here is safe.
-        applyCheatsNow(thread, cheatSnapshot())
+        if (!Upgrade.locked(this)) applyCheatsNow(thread, cheatSnapshot())
         if (prefs.autoResume) {
             val auto = library.statePath(game, GameLibrary.AUTO_SLOT)
             if (auto.exists() && thread.loadStateNow(auto)) {
@@ -325,7 +329,11 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         emu?.let { if (it.speed != 1f) it.speed = prefs.fastForwardSpeed }
         updateSpeedUi()
         applySkin()
-        controls.showRewind = prefs.rewind && (emu?.rewindEnabled ?: false)
+        val locked = Upgrade.locked(this)
+        // DS Den Lite shows the fast-forward and rewind buttons with a lock (they open the upgrade sheet).
+        controls.showRewind = locked || (prefs.rewind && (emu?.rewindEnabled ?: false))
+        controls.lockFastForward = locked
+        controls.lockRewind = locked
         controls.showMic = prefs.showMicButton
         relayout()
     }
@@ -422,10 +430,16 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             MenuItem("📂", "Load") { showSlots(save = false) },
         )
         val play = mutableListOf<MenuItem>()
-        if (undo.exists()) play.add(MenuItem("↶", "Undo last load", "Loaded ${ago(undo.lastModified())}", Ui.ACCENT_2) { undoLoad() })
-        play.add(MenuItem("⏩", if (ff) "Speed: ${speedText(emu?.speed ?: 1f)}" else "Speed: normal",
+        // DS Den Lite: one small way to see what the full DS Den adds. Only appears while paused.
+        if (Upgrade.locked(this)) play.add(MenuItem("⭐", "Unlock everything", "See what the full DS Den adds", Ui.ACCENT) {
+            Upgrade.show(this, null) { closeMenu() }
+        })
+        if (undo.exists()) play.add(MenuItem("↶", Upgrade.tag(this, "Undo last load"), "Loaded ${ago(undo.lastModified())}", Ui.ACCENT_2) {
+            gate(Upgrade.Feature.SAVE_SLOTS) { undoLoad() }
+        })
+        play.add(MenuItem("⏩", Upgrade.tag(this, if (ff) "Speed: ${speedText(emu?.speed ?: 1f)}" else "Speed: normal"),
             if (ff) "Tap for normal speed" else "Tap for ${speedText(prefs.fastForwardSpeed)}") {
-            toggleFastForward(); closeMenu()
+            gate(Upgrade.Feature.FAST_FORWARD) { toggleFastForward(); closeMenu() }
         })
         play.add(MenuItem(if (prefs.sound) "🔊" else "🔇", if (prefs.sound) "Sound on" else "Sound off", "Tap to turn ${if (prefs.sound) "off" else "on"}") {
             prefs.sound = !prefs.sound
@@ -433,26 +447,35 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             flash(if (prefs.sound) "Sound on" else "Sound off")
             closeMenu()
         })
-        play.add(MenuItem("✨", "Cheats",
-            if (cheats.enabledCheats.isNotEmpty()) "${cheats.enabledCheats.size} turned on" else "Action Replay codes", Color.parseColor("#C98BDB")) { showCheats() })
-        play.add(MenuItem(if (recording != null) "■" else "●", if (recording != null) "Stop recording" else "Record video",
+        play.add(MenuItem("✨", Upgrade.tag(this, "Cheats"),
+            if (cheats.enabledCheats.isNotEmpty() && !Upgrade.locked(this)) "${cheats.enabledCheats.size} turned on" else "Action Replay codes",
+            Color.parseColor("#C98BDB")) { gate(Upgrade.Feature.CHEATS) { showCheats() } })
+        play.add(MenuItem(if (recording != null) "■" else "●", if (recording != null) "Stop recording" else Upgrade.tag(this, "Record video"),
             if (recording != null) "Saves to Movies/${Ui.APP_NAME}" else "Video with sound", Ui.DANGER) {
-            if (recording != null) stopRecording() else startRecording()
-            closeMenu()
+            if (recording != null) { stopRecording(); closeMenu() }
+            else gate(Upgrade.Feature.RECORDING) { startRecording(); closeMenu() }
         })
         if (emu?.rewindEnabled == true) {
             play.add(MenuItem("🎞", "Instant replay", "Save the last ${prefs.replaySeconds}s as a video", Color.parseColor("#C98BDB")) { saveInstantReplay() })
+        } else if (Upgrade.locked(this)) {
+            play.add(MenuItem("🎞", Upgrade.tag(this, "Instant replay"), "Save the last moments as a video", Color.parseColor("#C98BDB")) {
+                gate(Upgrade.Feature.REWIND) {}
+            })
         }
         val view = listOf(
             MenuItem("", "Screen layout", prefs.screensFor(portrait).title,
                 iconView = { ctx -> LayoutPreview(ctx, prefs.screensFor(portrait), portrait) }) { pickScreenLayout() },
             MenuItem("⇅", "Swap screens", if (prefs.swapScreens) "Swapped" else "Top screen first", Ui.PATCH) { swapScreens(); closeMenu() },
-            MenuItem("🎮", "Customize controls", "Move and resize buttons", Ui.PATCH) { startEditingControls() },
-            MenuItem("⚙", "Game settings", prefs.ownCount().let { n ->
+            MenuItem("🎮", Upgrade.tag(this, "Customize controls"), "Move and resize buttons", Ui.PATCH) {
+                gate(Upgrade.Feature.CONTROLS) { startEditingControls() }
+            },
+            MenuItem("⚙", Upgrade.tag(this, "Game settings"), prefs.ownCount().let { n ->
                 if (n > 0) "$n setting${if (n == 1) "" else "s"} just for this game" else "Orientation, layout and more, just for this game"
             }, Ui.PATCH) {
                 // The game stays paused while the settings are open, and resumes when they close.
-                GameSettings.show(this, game, onChanged = { applySettings() }, onClose = { closeMenu() })
+                gate(Upgrade.Feature.GAME_SETTINGS) {
+                    GameSettings.show(this, game, onChanged = { applySettings() }, onClose = { closeMenu() })
+                }
             },
             MenuItem("⚙", "Settings", null, Ui.TEXT_DIM) {
                 menuOpen = false
@@ -469,6 +492,18 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             quick = quick,
             onCancel = { closeMenu() }
         )
+    }
+
+    /** A locked DS Den Lite feature picked from the paused menu: the sheet, then back to the game. */
+    private fun gate(f: Upgrade.Feature, action: () -> Unit) = Upgrade.run(this, f, onClosed = { closeMenu() }, action = action)
+
+    /** A locked button tapped during play (fast-forward, rewind): pause, show the sheet, resume. */
+    private fun lockedFromPlay(f: Upgrade.Feature) {
+        if (menuOpen || isFinishing) return
+        menuOpen = true
+        releaseAllInput()
+        emu?.setPaused(true)
+        Upgrade.show(this, f) { closeMenu() }
     }
 
     private fun closeMenu() {
@@ -1044,7 +1079,9 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
                 }
                 if (!exists) image.setImageDrawable(null)
                 cell.addView(image, LinearLayout.LayoutParams(-1, -2))
-                cell.addView(Ui.text(this@EmulatorActivity, "Slot $slot" + if (slot == newest) "  •  latest" else "", 14f,
+                val slotLocked = slot != "1" && Upgrade.locked(this@EmulatorActivity)
+                if (slotLocked) cell.alpha = 0.55f
+                cell.addView(Ui.text(this@EmulatorActivity, "Slot $slot" + (if (slotLocked) "  ${Upgrade.LOCK}" else "") + if (slot == newest) "  •  latest" else "", 14f,
                     if (slot == newest) Ui.ACCENT else Ui.TEXT, bold = true).apply { setPadding(0, dp(6), 0, 0); setSingleLine(true) })
                 cell.addView(Ui.text(this@EmulatorActivity,
                     if (exists) df.format(Date(state.lastModified())) else "Empty", 12f, Ui.TEXT_DIM).apply { setSingleLine(true) })
@@ -1055,6 +1092,12 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             val slot = slots[position]
             val state = library.statePath(game, slot)
             val thumb = library.thumbPath(game, slot)
+            if (slot != "1" && Upgrade.locked(this)) {
+                // DS Den Lite: one save-state slot; the others open the upgrade sheet.
+                dialog?.dismiss()
+                Upgrade.show(this, Upgrade.Feature.SAVE_SLOTS) { closeMenu() }
+                return@setOnItemClickListener
+            }
             if (!save && !state.exists()) return@setOnItemClickListener
             val thread = emu ?: return@setOnItemClickListener
             dialog?.dismiss()
@@ -1108,6 +1151,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     private fun chooseScope(key: String, value: Any, label: String, setForAll: () -> Unit) {
         fun done() { relayout(); flash(label); closeMenu() }
         if (prefs.hasOwn(key)) { prefs.setOwn(key, value); done(); return }
+        if (Upgrade.locked(this)) { setForAll(); done(); return } // no per-game settings in Lite
         Menus.list(this, label, "Use this for…", listOf(
             MenuItem("🎮", "This game only", game.name, Ui.ACCENT) { prefs.setOwn(key, value); done() },
             MenuItem("🌐", "All games", "Changes it in Settings too", Ui.PATCH) { setForAll(); done() }
@@ -1165,7 +1209,9 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             return true
         }
         if (code == KeyEvent.KEYCODE_BUTTON_THUMBR || code == KeyEvent.KEYCODE_TAB) {
-            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) toggleFastForward()
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                if (Upgrade.locked(this)) lockedFromPlay(Upgrade.Feature.FAST_FORWARD) else toggleFastForward()
+            }
             return true
         }
         val bit = keyFor(code)

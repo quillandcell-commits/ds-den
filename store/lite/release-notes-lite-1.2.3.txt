@@ -1,0 +1,63 @@
+<en-US>
+First release of DS Den Lite: play your own .nds games with no ads and no time limit. Want more? Get DS Den any time and your saves come with you.
+</en-US>
+<es-419>
+Primera versión de DS Den Lite: juega tus propios juegos .nds sin anuncios y sin límite de tiempo. ¿Quieres más? Consigue DS Den cuando quieras y tus partidas guardadas vienen contigo.
+</es-419>
+<es-US>
+Primera versión de DS Den Lite: juega tus propios juegos .nds sin anuncios y sin límite de tiempo. ¿Quieres más? Consigue DS Den cuando quieras y tus partidas guardadas vienen contigo.
+</es-US>
+<es-ES>
+Primera versión de DS Den Lite: juega a tus propios juegos .nds sin anuncios y sin límite de tiempo. ¿Quieres más? Hazte con DS Den cuando quieras y tus partidas guardadas se vienen contigo.
+</es-ES>
+<pt-BR>
+Primeira versão do DS Den Lite: jogue seus próprios jogos .nds sem anúncios e sem limite de tempo. Quer mais? Adquira o DS Den quando quiser e seus saves vão junto.
+</pt-BR>
+<fr-FR>
+Première version de DS Den Lite : jouez à vos propres jeux .nds sans publicité et sans limite de temps. Envie de plus ? Passez à DS Den quand vous voulez, vos sauvegardes vous suivent.
+</fr-FR>
+<de-DE>
+Erste Version von DS Den Lite: Spiele deine eigenen .nds-Spiele ohne Werbung und ohne Zeitlimit. Mehr gewünscht? Hol dir jederzeit DS Den – deine Spielstände kommen mit.
+</de-DE>
+<it-IT>
+Prima versione di DS Den Lite: gioca ai tuoi giochi .nds senza pubblicità e senza limiti di tempo. Vuoi di più? Passa a DS Den quando vuoi e i tuoi salvataggi vengono con te.
+</it-IT>
+<ja-JP>
+DS Den Liteの初リリースです。お手持ちの.ndsゲームを広告なし・時間制限なしで遊べます。もっと機能が欲しくなったら、いつでもDS Denへ。セーブデータもそのまま引き継げます。
+</ja-JP>
+<ko-KR>
+DS Den Lite 첫 출시: 직접 가진 .nds 게임을 광고와 시간 제한 없이 즐기세요. 더 많은 기능이 필요하면 언제든 DS Den으로 바꾸세요. 저장 데이터도 그대로 옮겨집니다.
+</ko-KR>
+<id>
+Rilis pertama DS Den Lite: mainkan game .nds milikmu tanpa iklan dan tanpa batas waktu. Mau lebih? Dapatkan DS Den kapan saja dan simpanan permainanmu ikut pindah.
+</id>
+<tr-TR>
+DS Den Lite'ın ilk sürümü: Kendi .nds oyunlarını reklamsız ve süre sınırı olmadan oyna. Daha fazlasını mı istiyorsun? İstediğin zaman DS Den'e geç, kayıtların da seninle gelir.
+</tr-TR>
+<pl-PL>
+Pierwsze wydanie DS Den Lite: graj we własne gry .nds bez reklam i bez limitu czasu. Chcesz więcej? W każdej chwili przejdź na DS Den, a Twoje zapisy pójdą z Tobą.
+</pl-PL>
+<zh-TW>
+DS Den Lite 首次推出：無廣告、無時間限制暢玩你自己的 .nds 遊戲。想要更多功能？隨時改用 DS Den，存檔也會一併帶過去。
+</zh-TW>
+<zh-HK>
+DS Den Lite 首次推出：無廣告、無時間限制玩你自己嘅 .nds 遊戲。想要更多功能？隨時轉用 DS Den，存檔亦會一併帶過去。
+</zh-HK>
+<vi>
+Phiên bản đầu tiên của DS Den Lite: chơi các game .nds của riêng bạn, không quảng cáo, không giới hạn thời gian. Muốn nhiều hơn? Chuyển sang DS Den bất cứ lúc nào, dữ liệu lưu sẽ đi cùng bạn.
+</vi>
+<th>
+DS Den Lite เวอร์ชันแรก: เล่นเกม .nds ของคุณเองได้โดยไม่มีโฆษณาและไม่จำกัดเวลา อยากได้มากกว่านี้? เปลี่ยนไปใช้ DS Den ได้ทุกเมื่อ และเซฟของคุณจะย้ายตามไปด้วย
+</th>
+<nl-NL>
+Eerste versie van DS Den Lite: speel je eigen .nds-games zonder advertenties en zonder tijdslimiet. Wil je meer? Stap op elk moment over op DS Den; je opgeslagen spellen gaan mee.
+</nl-NL>
+<hi-IN>
+DS Den Lite की पहली रिलीज़: अपने .nds गेम बिना विज्ञापन और बिना समय सीमा के खेलें। और चाहिए? कभी भी DS Den लें, आपके सेव साथ आ जाएंगे।
+</hi-IN>
+<ar>
+الإصدار الأول من DS Den Lite: العب ألعاب ‎.nds الخاصة بك بلا إعلانات وبلا حد زمني. تريد المزيد؟ احصل على DS Den في أي وقت وستنتقل حفظاتك معك.
+</ar>
+<ru-RU>
+Первый выпуск DS Den Lite: играйте в свои игры .nds без рекламы и без ограничений по времени. Хотите больше? Переходите на DS Den в любой момент — сохранения перейдут вместе с вами.
+</ru-RU>

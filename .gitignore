@@ -42,3 +42,10 @@ store-assets/shoot/start2.*
 store-assets/shoot/run2.*
 store-assets/shoot/steps_phase1.txt
 _to_delete/
+
+# DS Den Lite release output
+store/lite/*.aab
+store/lite/build-aab-log.txt
+store/build-full-aab-log.txt
+store/*.aab
+store-assets/screenshots/store/_shots_contact.png

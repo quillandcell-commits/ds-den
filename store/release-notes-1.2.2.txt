@@ -1,0 +1,63 @@
+<en-US>
+Fixed a crash when choosing a game or folder on devices where Android's Files app is turned off. DS Den now tells you what's wrong and how to turn it back on.
+</en-US>
+<es-419>
+Se corrigió un cierre inesperado al elegir un juego o una carpeta en dispositivos donde la app Archivos de Android está desactivada. Ahora DS Den te explica qué ocurre y cómo volver a activarla.
+</es-419>
+<es-US>
+Se corrigió un cierre inesperado al elegir un juego o una carpeta en dispositivos donde la app Archivos de Android está desactivada. Ahora DS Den te explica qué ocurre y cómo volver a activarla.
+</es-US>
+<es-ES>
+Se ha corregido un cierre inesperado al elegir un juego o una carpeta en dispositivos con la aplicación Archivos de Android desactivada. Ahora DS Den te explica qué ocurre y cómo volver a activarla.
+</es-ES>
+<pt-BR>
+Corrigimos uma falha ao escolher um jogo ou uma pasta em dispositivos com o app Arquivos do Android desativado. Agora o DS Den explica o que aconteceu e como reativá-lo.
+</pt-BR>
+<fr-FR>
+Correction d'un plantage lors du choix d'un jeu ou d'un dossier sur les appareils où l'application Fichiers d'Android est désactivée. DS Den vous indique maintenant le problème et comment la réactiver.
+</fr-FR>
+<de-DE>
+Absturz beim Auswählen eines Spiels oder Ordners behoben, der auf Geräten mit deaktivierter Android-App „Dateien“ auftrat. DS Den zeigt dir jetzt, woran es liegt und wie du sie wieder aktivierst.
+</de-DE>
+<it-IT>
+Corretto un arresto anomalo che si verificava scegliendo un gioco o una cartella sui dispositivi con l'app File di Android disattivata. Ora DS Den ti spiega qual è il problema e come riattivarla.
+</it-IT>
+<ja-JP>
+Androidの「ファイル」アプリが無効になっている端末で、ゲームやフォルダを選ぶとアプリが強制終了する問題を修正しました。原因と、再び有効にする方法が表示されるようになりました。
+</ja-JP>
+<ko-KR>
+Android의 파일 앱이 꺼져 있는 기기에서 게임이나 폴더를 선택할 때 앱이 강제 종료되던 문제를 수정했습니다. 이제 DS Den에서 문제의 원인과 파일 앱을 다시 켜는 방법을 알려 줍니다.
+</ko-KR>
+<id>
+Memperbaiki crash saat memilih game atau folder di perangkat yang aplikasi File Android-nya dinonaktifkan. Kini DS Den memberi tahu apa masalahnya dan cara mengaktifkannya kembali.
+</id>
+<tr-TR>
+Android'in Dosyalar uygulamasının kapalı olduğu cihazlarda oyun veya klasör seçerken yaşanan çökme düzeltildi. DS Den artık sorunun ne olduğunu ve uygulamayı nasıl yeniden açacağını söylüyor.
+</tr-TR>
+<pl-PL>
+Naprawiono awarię przy wybieraniu gry lub folderu na urządzeniach z wyłączoną aplikacją Pliki systemu Android. DS Den informuje teraz, na czym polega problem i jak ją ponownie włączyć.
+</pl-PL>
+<zh-TW>
+修正在已停用 Android「檔案」應用程式的裝置上，選擇遊戲或資料夾時當機的問題。DS Den 現在會說明問題所在，以及如何重新啟用該應用程式。
+</zh-TW>
+<zh-HK>
+修正在已停用 Android「檔案」應用程式的裝置上，選擇遊戲或資料夾時程式意外關閉的問題。DS Den 現在會說明問題所在，以及如何重新啟用該應用程式。
+</zh-HK>
+<vi>
+Đã sửa lỗi ứng dụng bị văng khi chọn trò chơi hoặc thư mục trên các thiết bị đã tắt ứng dụng Tệp của Android. Giờ đây DS Den cho bạn biết vấn đề là gì và cách bật lại ứng dụng đó.
+</vi>
+<th>
+แก้ไขปัญหาแอปหยุดทำงานเมื่อเลือกเกมหรือโฟลเดอร์บนอุปกรณ์ที่ปิดใช้แอปไฟล์ของ Android ตอนนี้ DS Den จะบอกว่าเกิดปัญหาอะไรและวิธีเปิดใช้แอปไฟล์อีกครั้ง
+</th>
+<nl-NL>
+Crash opgelost bij het kiezen van een game of map op apparaten waarop de Android-app Bestanden is uitgeschakeld. DS Den vertelt je nu wat er mis is en hoe je de app weer inschakelt.
+</nl-NL>
+<hi-IN>
+जिन डिवाइस पर Android का Files ऐप बंद है, उन पर गेम या फ़ोल्डर चुनते समय होने वाला क्रैश ठीक किया गया। अब DS Den बताता है कि समस्या क्या है और Files ऐप को दोबारा कैसे चालू करें।
+</hi-IN>
+<ar>
+تم إصلاح تعطّل كان يحدث عند اختيار لعبة أو مجلد على الأجهزة التي تم فيها إيقاف تطبيق "الملفات" في Android. يوضّح لك DS Den الآن المشكلة وكيفية إعادة تفعيل التطبيق.
+</ar>
+<ru-RU>
+Исправлен сбой при выборе игры или папки на устройствах, где отключено приложение Android «Файлы». Теперь DS Den сообщает, в чём проблема и как снова включить это приложение.
+</ru-RU>

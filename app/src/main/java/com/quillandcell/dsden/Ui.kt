@@ -13,7 +13,7 @@ import android.widget.TextView
 
 /** Shared colors and tiny view helpers. The whole UI is built in code (no XML layouts). */
 object Ui {
-    const val APP_NAME = "DS Den"
+    val APP_NAME get() = Edition.appName
 
     val BG = Color.parseColor("#1C1714")
     val SURFACE = Color.parseColor("#2A221D")

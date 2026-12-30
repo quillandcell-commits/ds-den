@@ -50,6 +50,7 @@ object DenFamily {
     val APPS = listOf(
         DenApp("cartden", "com.quillandcell.cartridgeden", "Cartridge Den", "Plays your .gba, .gbc and .gb games", listed = true),
         DenApp("dsden", "com.quillandcell.dsden", "DS Den", "Plays your .nds dual-screen games", listed = true),
+        DenApp("dsdenlite", "com.quillandcell.dsden.lite", "DS Den Lite", "Plays every .nds game at no cost", listed = false),
         DenApp("eightbitden", "com.quillandcell.eightbitden", "8-Bit Den", "Plays your .nes, .fds and .unf games", listed = true),
         DenApp("bitden", "com.quillandcell.bitden", "16-Bit Den", "Plays your .sfc and .smc games", listed = true),
         DenApp("megaden", "com.quillandcell.megaden", "Mega Den", "Plays your .md, .gen and .smd games", listed = true),
@@ -70,7 +71,12 @@ object DenFamily {
     /** The other Den apps to show: listed ones, plus unlisted previews in debug builds. */
     fun visible(context: Context): List<DenApp> {
         val debug = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        return APPS.filter { it.packageName != context.packageName && (it.listed || debug) }
+        // An app never lists itself or its own Lite edition.
+        val apps = APPS.filter { it.packageName != context.packageName && it.packageName != context.packageName + ".lite" && (it.listed || debug) }
+        // In a Lite edition, its own full app comes first.
+        val full = context.packageName.removeSuffix(".lite")
+        if (full == context.packageName) return apps
+        return apps.sortedBy { if (it.packageName == full) 0 else 1 }
     }
 
     fun isInstalled(context: Context, app: DenApp): Boolean = try {

@@ -2,6 +2,7 @@ package com.quillandcell.dsden
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -74,6 +75,7 @@ class LibraryActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (LiteMigration.blockIfBusy(this)) return
         library = GameLibrary(this)
         prefs = Prefs(this)
         pendingGameId = savedInstanceState?.getString("pendingGameId")
@@ -88,12 +90,15 @@ class LibraryActivity : Activity() {
                 ACTION_PICK -> pickGames()
             }
             intent.removeExtra(EXTRA_ACTION)
+        } else if (savedInstanceState.getBoolean("pickerProblem")) {
+            showPickerProblem() // it was on screen when the device was rotated
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("pendingGameId", pendingGameId)
+        outState.putBoolean("pickerProblem", pickerProblem != null)
     }
 
     override fun onResume() {
@@ -107,8 +112,8 @@ class LibraryActivity : Activity() {
         CoverArt.addListener(coversChanged)
         maybeAskAboutCovers()
         if (!coversRequested) { coversRequested = true; requestCovers(force = false) }
-        // The one-time rating question waits until the cover question isn't showing.
-        if (coverQuestion?.isShowing != true) com.quillandcell.dsden.data.ReviewPrompt.maybeAsk(this)
+        // The one-time rating question waits until no other message is showing.
+        if (coverQuestion?.isShowing != true && pickerProblem == null) com.quillandcell.dsden.data.ReviewPrompt.maybeAsk(this)
     }
 
     override fun onPause() {
@@ -127,10 +132,13 @@ class LibraryActivity : Activity() {
     /** One time only: covers are on by default; the player can say no here or later in Settings. */
     private var coverQuestion: AlertDialog? = null
 
+    /** The "can't open the file picker" message, while it's showing. Other questions wait for it. */
+    private var pickerProblem: AlertDialog? = null
+
     /** Nothing goes online until this is answered: the answer is saved only when the player
      *  taps a button (or dismisses the dialog, which counts as the default, Yes). */
     private fun maybeAskAboutCovers() {
-        if (prefs.coverPromptShown || allGames().isEmpty() || coverQuestion?.isShowing == true) return
+        if (prefs.coverPromptShown || allGames().isEmpty() || coverQuestion?.isShowing == true || pickerProblem != null) return
         fun answer(yes: Boolean) {
             prefs.coverDownloads = yes
             prefs.coverPromptShown = true
@@ -164,6 +172,9 @@ class LibraryActivity : Activity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        pickerProblem?.setOnDismissListener(null)
+        pickerProblem?.dismiss()
+        coverQuestion?.dismiss() // unanswered: it's asked again when the screen comes back
         io.shutdown()
     }
 
@@ -470,7 +481,9 @@ class LibraryActivity : Activity() {
         val hasSave = library.hasSave(g)
         val items = listOf(
             MenuItem("▶", "Play") { EmulatorActivity.start(this, g) },
-            MenuItem("🧩", "Apply ROM-hack patch", ".xdelta, .bps, .ups or .ips", Ui.PATCH) { pendingGameId = g.id; pickFile(REQ_PATCH) },
+            MenuItem("🧩", Upgrade.tag(this, "Apply ROM-hack patch"), ".xdelta, .bps, .ups or .ips", Ui.PATCH) {
+                Upgrade.run(this, Upgrade.Feature.ROM_HACKS) { pendingGameId = g.id; pickFile(REQ_PATCH) }
+            },
             MenuItem("✎", "Rename", null, Ui.ACCENT_2) { rename(g) },
             MenuItem("🖼", "Set cover…", "Use a picture from your phone", Ui.ACCENT_2) { pendingGameId = g.id; pickCover() },
             MenuItem("↺", "Reset cover", if (CoverArt.hasUserCover(this, g)) "Go back to the automatic cover" else "Look for its cover again", Ui.ACCENT_2) {
@@ -478,14 +491,18 @@ class LibraryActivity : Activity() {
                 coverCache.evictAll()
                 refresh()
             },
-            MenuItem("⚙", "Game settings…", Prefs(this, g.id).ownCount().let { n ->
+            MenuItem("⚙", Upgrade.tag(this, "Game settings…"), Prefs(this, g.id).ownCount().let { n ->
                 if (n > 0) "$n setting${if (n == 1) "" else "s"} just for this game" else "Orientation, layout, speed and more, just for this game"
-            }, Ui.PATCH) { GameSettings.show(this, g) },
+            }, Ui.PATCH) { Upgrade.run(this, Upgrade.Feature.GAME_SETTINGS) { GameSettings.show(this, g) } },
             MenuItem("🎬", "Recordings", "Videos and instant replays", Color.parseColor("#C98BDB")) {
                 startActivity(Intent(this, RecordingsActivity::class.java).putExtra(RecordingsActivity.EXTRA_GAME_ID, g.id))
             },
-            MenuItem("⬇", "Import save file", ".sav or .dsv from another emulator", Ui.ACCENT_2) { confirmImportSave(g) },
-            MenuItem("⬆", "Export save file", if (hasSave) "Back up your in-game save" else "No in-game save yet", Ui.ACCENT_2) { exportSave(g) },
+            MenuItem("⬇", Upgrade.tag(this, "Import save file"), ".sav or .dsv from another emulator", Ui.ACCENT_2) {
+                Upgrade.run(this, Upgrade.Feature.SAVE_FILES) { confirmImportSave(g) }
+            },
+            MenuItem("⬆", Upgrade.tag(this, "Export save file"), if (hasSave) "Back up your in-game save" else "No in-game save yet", Ui.ACCENT_2) {
+                Upgrade.run(this, Upgrade.Feature.SAVE_FILES) { exportSave(g) }
+            },
             MenuItem("🗂", "Delete save states", "Keeps your in-game save", danger = true) { confirmDeleteStates(g) },
             MenuItem("✕", "Remove from library", if (g.romUri != null) "Your game file stays where it is" else null, danger = true) { confirmRemove(g) },
         )
@@ -541,7 +558,7 @@ class LibraryActivity : Activity() {
             type = "application/octet-stream"
             putExtra(Intent.EXTRA_TITLE, "${g.name.replace(Regex("""[\\/:*?"<>|]"""), "")}.sav")
         }
-        startActivityForResult(intent, REQ_SAVE_EXPORT)
+        openPicker(intent, REQ_SAVE_EXPORT)
     }
 
     private fun confirmDeleteStates(g: Game) {
@@ -577,7 +594,32 @@ class LibraryActivity : Activity() {
     // ---------------- ROM folders ----------------
 
     private fun pickFolder() {
-        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQ_FOLDER)
+        openPicker(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQ_FOLDER)
+    }
+
+    /**
+     * Opens one of Android's own file screens. A few devices have none (the Files app is
+     * turned off or missing), which used to crash the app.
+     */
+    private fun openPicker(intent: Intent, request: Int) {
+        try {
+            startActivityForResult(intent, request)
+        } catch (_: ActivityNotFoundException) {
+            showPickerProblem()
+        }
+    }
+
+    private fun showPickerProblem() {
+        if (pickerProblem?.isShowing == true) return // double tap
+        pickerProblem = AlertDialog.Builder(this)
+            .setTitle("Can't open the file picker")
+            .setMessage("${Ui.APP_NAME} uses Android's Files app to choose games and folders, and it's turned off or missing on this device.\n\nIf it was turned off, open your device's Settings, go to Apps, find Files and enable it. Then try again.")
+            .setPositiveButton("OK", null)
+            .setOnDismissListener {
+                pickerProblem = null
+                if (!isFinishing && !isDestroyed) maybeAskAboutCovers()
+            }
+            .show()
     }
 
     private fun folderLabel(raw: String): String = try {
@@ -694,7 +736,7 @@ class LibraryActivity : Activity() {
             type = "*/*"
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
-        startActivityForResult(intent, REQ_IMPORT)
+        openPicker(intent, REQ_IMPORT)
     }
 
     private fun pickCover() {
@@ -702,7 +744,7 @@ class LibraryActivity : Activity() {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "image/*"
         }
-        startActivityForResult(intent, REQ_COVER)
+        openPicker(intent, REQ_COVER)
     }
 
     private fun pickFile(request: Int) {
@@ -710,7 +752,7 @@ class LibraryActivity : Activity() {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
         }
-        startActivityForResult(intent, request)
+        openPicker(intent, request)
     }
 
     @Deprecated("Deprecated in Java")

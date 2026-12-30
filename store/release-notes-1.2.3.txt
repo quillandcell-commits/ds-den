@@ -1,0 +1,63 @@
+<en-US>
+Moving up from DS Den Lite? DS Den now brings over your games, in-game saves, save states and settings the first time you open it. Nothing already in DS Den is changed.
+</en-US>
+<es-419>
+¿Vienes de DS Den Lite? Ahora DS Den trae tus juegos, partidas guardadas, estados guardados y ajustes la primera vez que lo abres. No se cambia nada de lo que ya tienes en DS Den.
+</es-419>
+<es-US>
+¿Vienes de DS Den Lite? Ahora DS Den trae tus juegos, partidas guardadas, estados guardados y ajustes la primera vez que lo abres. No se cambia nada de lo que ya tienes en DS Den.
+</es-US>
+<es-ES>
+¿Vienes de DS Den Lite? Ahora DS Den se trae tus juegos, partidas guardadas, estados guardados y ajustes la primera vez que lo abres. No se modifica nada de lo que ya tienes en DS Den.
+</es-ES>
+<pt-BR>
+Vindo do DS Den Lite? Agora o DS Den traz seus jogos, saves, save states e configurações na primeira vez que você o abre. Nada do que já está no DS Den é alterado.
+</pt-BR>
+<fr-FR>
+Vous venez de DS Den Lite ? DS Den récupère désormais vos jeux, sauvegardes, états de sauvegarde et réglages à la première ouverture. Rien de ce qui est déjà dans DS Den n'est modifié.
+</fr-FR>
+<de-DE>
+Du kommst von DS Den Lite? DS Den übernimmt jetzt beim ersten Start deine Spiele, Spielstände, Save States und Einstellungen. Was schon in DS Den ist, bleibt unverändert.
+</de-DE>
+<it-IT>
+Arrivi da DS Den Lite? Ora DS Den importa giochi, salvataggi, stati salvati e impostazioni alla prima apertura. Nulla di ciò che è già in DS Den viene modificato.
+</it-IT>
+<ja-JP>
+DS Den Liteから乗り換えますか？DS Denを初めて開いたときに、ゲーム、セーブデータ、ステートセーブ、設定を引き継げるようになりました。DS Denにあるデータは変更されません。
+</ja-JP>
+<ko-KR>
+DS Den Lite에서 넘어오셨나요? 이제 DS Den을 처음 열 때 게임, 게임 내 저장, 상태 저장, 설정을 가져옵니다. DS Den에 이미 있는 데이터는 바뀌지 않습니다.
+</ko-KR>
+<id>
+Pindah dari DS Den Lite? Kini DS Den membawa game, simpanan dalam game, save state, dan setelanmu saat pertama kali dibuka. Tidak ada yang diubah dari isi DS Den yang sudah ada.
+</id>
+<tr-TR>
+DS Den Lite'tan mı geçiyorsun? DS Den artık ilk açılışta oyunlarını, oyun içi kayıtlarını, durum kayıtlarını ve ayarlarını getiriyor. DS Den'de zaten olan hiçbir şey değişmez.
+</tr-TR>
+<pl-PL>
+Przechodzisz z DS Den Lite? DS Den przy pierwszym uruchomieniu przenosi teraz Twoje gry, zapisy, stany gry i ustawienia. Nic, co już jest w DS Den, nie zostaje zmienione.
+</pl-PL>
+<zh-TW>
+從 DS Den Lite 升級？DS Den 現在會在首次開啟時帶入你的遊戲、遊戲內存檔、即時存檔和設定。DS Den 原有的內容不會被更改。
+</zh-TW>
+<zh-HK>
+由 DS Den Lite 升級？DS Den 而家會喺首次開啟時帶入你嘅遊戲、遊戲內存檔、即時存檔同設定。DS Den 原有嘅內容唔會被更改。
+</zh-HK>
+<vi>
+Chuyển lên từ DS Den Lite? Giờ đây DS Den sẽ mang theo game, dữ liệu lưu, trạng thái lưu và cài đặt của bạn ngay lần mở đầu tiên. Không có gì sẵn có trong DS Den bị thay đổi.
+</vi>
+<th>
+ย้ายมาจาก DS Den Lite? ตอนนี้ DS Den จะนำเกม เซฟในเกม เซฟสเตต และการตั้งค่าของคุณมาให้ตั้งแต่เปิดครั้งแรก โดยไม่เปลี่ยนสิ่งที่มีอยู่แล้วใน DS Den
+</th>
+<nl-NL>
+Overstappen van DS Den Lite? DS Den neemt nu bij de eerste keer openen je games, opgeslagen spellen, save states en instellingen over. Wat al in DS Den staat, blijft ongewijzigd.
+</nl-NL>
+<hi-IN>
+DS Den Lite से आ रहे हैं? अब DS Den पहली बार खोलने पर आपके गेम, इन-गेम सेव, सेव स्टेट और सेटिंग्स ले आता है। DS Den में पहले से मौजूद कुछ भी नहीं बदलता।
+</hi-IN>
+<ar>
+قادم من DS Den Lite؟ أصبح DS Den ينقل ألعابك وحفظات اللعب وحالات الحفظ وإعداداتك عند فتحه لأول مرة. لا يتغير أي شيء موجود مسبقًا في DS Den.
+</ar>
+<ru-RU>
+Переходите с DS Den Lite? Теперь DS Den при первом запуске переносит ваши игры, сохранения, сохранённые состояния и настройки. Ничего, что уже есть в DS Den, не меняется.
+</ru-RU>

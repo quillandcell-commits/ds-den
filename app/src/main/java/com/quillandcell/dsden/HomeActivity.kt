@@ -86,6 +86,8 @@ class HomeActivity : Activity() {
         super.onResume()
         library.load()
         build()
+        // DS Den, first launch with DS Den Lite installed: offer to bring Lite's games and saves over.
+        if (!Edition.isLite) LiteMigration.maybeOffer(this)
         com.quillandcell.dsden.data.ReviewPrompt.maybeAsk(this)
     }
 
@@ -222,11 +224,14 @@ class HomeActivity : Activity() {
             Tile("🎬", "Recordings", "Videos & replays", Color.parseColor("#C98BDB")) {
                 startActivity(Intent(this, RecordingsActivity::class.java))
             },
-            Tile("🧩", "ROM hacks", library.games.count { it.isPatched }.let { if (it == 0) "Apply a patch" else "$it patched" }, Color.parseColor("#F08A5D")) {
-                openLibrary(null)
-                if (library.games.none { it.isPatched }) Toast.makeText(
-                    this, "Long-press any game in your library and choose “Apply ROM-hack patch”.", Toast.LENGTH_LONG
-                ).show()
+            Tile("🧩", "ROM hacks", if (Upgrade.locked(this)) "${Upgrade.LOCK} Full DS Den" else library.games.count { it.isPatched }.let { if (it == 0) "Apply a patch" else "$it patched" }, Color.parseColor("#F08A5D")) {
+                if (Upgrade.locked(this)) Upgrade.show(this, Upgrade.Feature.ROM_HACKS)
+                else {
+                    openLibrary(null)
+                    if (library.games.none { it.isPatched }) Toast.makeText(
+                        this, "Long-press any game in your library and choose “Apply ROM-hack patch”.", Toast.LENGTH_LONG
+                    ).show()
+                }
             },
         )
         for (r in 0 until 2) {

@@ -15,6 +15,9 @@ class Prefs(context: Context, val gameId: String? = null) {
     private val sp: SharedPreferences =
         context.getSharedPreferences("dsden_settings", Context.MODE_PRIVATE)
 
+    /** DS Den Lite without the unlock: locked features keep their default values. */
+    private val locked = Edition.isLocked(context)
+
     companion object {
         const val K_ORIENTATION = "orientation"
         const val K_SCREENS_P = "screensPortrait"
@@ -32,13 +35,13 @@ class Prefs(context: Context, val gameId: String? = null) {
     private fun gameKey(id: String, key: String) = "g:$id:$key"
     /** The key to read and write: the game's own if it has one, else the global one. */
     private fun rk(key: String): String =
-        if (gameId != null && key in PER_GAME && sp.contains(gameKey(gameId, key))) gameKey(gameId, key) else key
+        if (gameId != null && !locked && key in PER_GAME && sp.contains(gameKey(gameId, key))) gameKey(gameId, key) else key
 
     /** True if this game has its own value for [key]. */
-    fun hasOwn(key: String) = gameId != null && sp.contains(gameKey(gameId, key))
+    fun hasOwn(key: String) = gameId != null && !locked && sp.contains(gameKey(gameId, key))
 
     /** Number of settings this game has its own value for. */
-    fun ownCount() = if (gameId == null) 0 else PER_GAME.count { sp.contains(gameKey(gameId, it)) }
+    fun ownCount() = if (gameId == null || locked) 0 else PER_GAME.count { sp.contains(gameKey(gameId, it)) }
 
     /** Gives this game its own value for [key] (Boolean, Int, Float or String), or removes it with null. */
     fun setOwn(key: String, value: Any?) {
@@ -88,7 +91,7 @@ class Prefs(context: Context, val gameId: String? = null) {
         set(v) = sp.edit().putBoolean("haptics", v).apply()
 
     var smoothScaling: Boolean
-        get() = sp.getBoolean(rk(K_SMOOTH), false)
+        get() = !locked && sp.getBoolean(rk(K_SMOOTH), false)
         set(v) = sp.edit().putBoolean(rk(K_SMOOTH), v).apply()
 
     /** 20..100 */
@@ -142,7 +145,7 @@ class Prefs(context: Context, val gameId: String? = null) {
 
     /** Hold-to-rewind button and history recording. */
     var rewind: Boolean
-        get() = sp.getBoolean("rewind", true)
+        get() = !locked && sp.getBoolean("rewind", true)
         set(v) = sp.edit().putBoolean("rewind", v).apply()
 
     /** How far a quick tap on the rewind button jumps back, in seconds (10-60). */
@@ -157,16 +160,16 @@ class Prefs(context: Context, val gameId: String? = null) {
 
     /** Index into ControlSkins.ALL. */
     var controlSkin: Int
-        get() = sp.getInt(rk(K_SKIN), 0)
+        get() = if (locked) 0 else sp.getInt(rk(K_SKIN), 0)
         set(v) = sp.edit().putInt(rk(K_SKIN), v).apply()
 
     /** Custom button positions/sizes (JSON), one per orientation. */
     var layoutPortrait: String?
-        get() = sp.getString("layoutP", null)
+        get() = if (locked) null else sp.getString("layoutP", null)
         set(v) = sp.edit().putString("layoutP", v).apply()
 
     var layoutLandscape: String?
-        get() = sp.getString("layoutL", null)
+        get() = if (locked) null else sp.getString("layoutL", null)
         set(v) = sp.edit().putString("layoutL", v).apply()
 
     /** 0 = recently played, 1 = A–Z, 2 = most played, 3 = recently added */

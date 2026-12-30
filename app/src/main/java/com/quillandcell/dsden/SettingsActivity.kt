@@ -20,6 +20,7 @@ class SettingsActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (LiteMigration.blockIfBusy(this)) return
         prefs = Prefs(this)
         window.statusBarColor = Ui.BG
         window.navigationBarColor = Ui.BG
@@ -58,8 +59,24 @@ class SettingsActivity : Activity() {
         header.addView(Ui.text(this, "Settings", 24f, Ui.TEXT, bold = true).apply { setPadding(dp(8), 0, 0, 0) })
         list.addView(header)
 
+        val locked = Upgrade.locked(this)
+        if (Edition.isLite) {
+            section(if (locked) "DS Den Lite" else "DS Den Lite: everything unlocked")
+            if (locked) row("Get the full DS Den", "Fast-forward, rewind, 20 save slots, cheats and more. Your saves come with you.") {
+                Upgrade.show(this, null)
+            } else row("Unlocked by DS Den", "Thanks for buying DS Den! Every feature works here too.") {}
+        }
+        if (LiteMigration.canOffer(this)) {
+            section("DS Den Lite")
+            row("Bring over from DS Den Lite", "Your library, in-game saves, save states, covers and settings") { LiteMigration.offer(this) }
+        }
+
         section("Gameplay")
         toggle("Sound", "Play game audio", prefs.sound) { prefs.sound = it }
+        if (locked) {
+            lockedRow("Rewind button", Upgrade.Feature.REWIND)
+            lockedRow("Instant replay length", Upgrade.Feature.REWIND)
+        } else {
         toggle("Rewind button", "Tap ⟲ to jump back, or hold it to rewind smoothly (up to about a minute). Applies the next time a game starts.", prefs.rewind) {
             prefs.rewind = it
         }
@@ -71,12 +88,13 @@ class SettingsActivity : Activity() {
         choice("Instant replay length", replayValues.map { "Last $it seconds" },
             replayValues.indexOf(prefs.replaySeconds).let { if (it < 0) 2 else it }
         ) { prefs.replaySeconds = replayValues[it] }
+        }
         toggle("Resume where you left off", "Save your exact spot when you leave a game", prefs.autoResume) {
             prefs.autoResume = it
         }
         val ffValues = listOf(0.5f, 1.5f, 2f, 3f, 4f, 6f, 8f, 0f)
         val ffLabels = listOf("0.5× (slow motion)", "1.5×", "2×", "3×", "4×", "6×", "8×", "Max")
-        choice(
+        if (locked) lockedRow("Fast-forward speed", Upgrade.Feature.FAST_FORWARD) else choice(
             "Fast-forward speed", ffLabels,
             ffValues.indexOf(prefs.fastForwardSpeed).let { if (it < 0) 3 else it }
         ) { prefs.fastForwardSpeed = ffValues[it] }
@@ -90,12 +108,13 @@ class SettingsActivity : Activity() {
         toggle("Swap screens", "Show the bottom screen where the top one goes. In game, tap ⇅ to swap and hold it to change the layout.", prefs.swapScreens) {
             prefs.swapScreens = it
         }
-        toggle("Smooth scaling", "Soften pixels instead of keeping them sharp", prefs.smoothScaling) {
+        if (locked) lockedRow("Smooth scaling", Upgrade.Feature.SMOOTH_SCALING)
+        else toggle("Smooth scaling", "Soften pixels instead of keeping them sharp", prefs.smoothScaling) {
             prefs.smoothScaling = it
         }
 
         section("Controls")
-        choice(
+        if (locked) lockedRow("Controller theme", Upgrade.Feature.CONTROLS) else choice(
             "Controller theme",
             com.quillandcell.dsden.ui.ControlSkins.ALL.map { skinSwatch(it) },
             prefs.controlSkin
@@ -188,9 +207,9 @@ class SettingsActivity : Activity() {
         }
         row("Source code", "${Ui.APP_NAME} is free software under the GNU GPL v3. Tap to get the source code.") {
             try {
-                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.SOURCE_URL)))
+                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(AppInfo.SOURCE_URL_THIS_VERSION)))
             } catch (_: Exception) {
-                showText("Source code", AppInfo.SOURCE_URL)
+                showText("Source code", AppInfo.SOURCE_URL_THIS_VERSION)
             }
         }
         row("Open-source licenses", "melonDS (GPL v3) and its components") { showLicenses() }
@@ -299,6 +318,10 @@ class SettingsActivity : Activity() {
         list.addView(c)
     }
 
+    /** A DS Den Lite setting that's part of the full DS Den: tapping it opens the upgrade sheet. */
+    private fun lockedRow(title: String, f: Upgrade.Feature) =
+        row("$title  ${Upgrade.LOCK}", "Part of the full DS Den") { Upgrade.show(this, f) }
+
     private fun row(title: String, subtitle: String?, onClick: () -> Unit) {
         val c = card()
         c.addView(labels(title, subtitle), LinearLayout.LayoutParams(0, -2, 1f))
@@ -370,7 +393,7 @@ class SettingsActivity : Activity() {
             Copyright © Jean-loup Gailly and Mark Adler. zlib License.
 
             Apache Commons Compress, Commons IO, Commons Lang (7z support)
-            Copyright © The Apache Software Foundation. Licensed under the Apache License 2.0. See https://www.apache.org/licenses/LICENSE-2.0
+            Copyright © The Apache Software Foundation. Licensed under the Apache License 2.0. The license text and NOTICE files are included in the app package (META-INF/LICENSE.txt and META-INF/NOTICE.txt) and at https://www.apache.org/licenses/LICENSE-2.0
 
             libretro-database (game names for cover matching)
             Nintendo DS name list from the libretro-database project (https://github.com/libretro/libretro-database), based on No-Intro data. Licensed under Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Included as assets/covers/nds-names.tsv, reformatted to serial code, CRC32 and name; that file is under the same license.

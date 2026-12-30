@@ -13,6 +13,8 @@
     <!-- Lets "More from the Den" tell whether a sister app is installed ("Open").
          Every Den app except this one; keep in step with den/DenFamily.kt. -->
     <queries>
+        <package android:name="com.quillandcell.dsden" />
+        <package android:name="com.quillandcell.dsden.lite" />
         <package android:name="com.quillandcell.cartridgeden" />
         <package android:name="com.quillandcell.eightbitden" />
         <package android:name="com.quillandcell.bitden" />
@@ -23,6 +25,7 @@
     </queries>
 
     <application
+        android:name=".DsDenApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

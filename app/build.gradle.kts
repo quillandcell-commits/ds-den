@@ -13,8 +13,8 @@ android {
         applicationId = "com.quillandcell.dsden"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 for new apps (since Aug 31, 2026)
-        versionCode = 6
-        versionName = "1.2.1"
+        versionCode = 9
+        versionName = "1.2.3"
 
         ndk {
             // arm64 = real phones; x86_64 = the Android Studio emulator
@@ -26,6 +26,22 @@ android {
                 arguments += "-DANDROID_STL=c++_shared"
             }
         }
+    }
+
+    // Two editions from the same code: "full" is DS Den (paid), "lite" is DS Den Lite (free,
+    // with power features locked until DS Den is installed). Every fix ships to both.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+        }
+        create("lite") {
+            dimension = "edition"
+            applicationIdSuffix = ".lite"
+        }
+    }
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -52,6 +68,13 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = false
+        }
+        resources {
+            // Keep the Apache License 2.0 text and NOTICE files of Apache Commons (7z support) in the app,
+            // as that license asks. The LICENSE text is identical in each jar; NOTICE files are combined.
+            excludes -= setOf("/META-INF/LICENSE.txt", "/META-INF/NOTICE.txt")
+            pickFirsts += "/META-INF/LICENSE.txt"
+            merges += "/META-INF/NOTICE.txt"
         }
     }
 }

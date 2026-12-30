@@ -1,0 +1,842 @@
+DS Den Lite store listing (ASO, 1.2.3), all 21 languages
+
+=== en-US ===
+App name: DS Den Lite: DS & NDS Emulator
+Short description: Play your own .nds games with no ads, no time limit and no account needed.
+Full description:
+DS Den Lite is a DS and NDS emulator for the games you own, with no ads, no time limit and no account. Every .nds game plays, powered by the trusted melonDS core.
+
+Point it at a folder and your game library fills up with cover art, titles and play time. Two original games come built in, so you can play the moment you install it.
+
+INCLUDED IN DS DEN LITE
+• Plays every .nds game, plus .zip and .7z archives, at the DS's original resolution
+• Game library as a cover grid or a list, with search, sorting and optional cover art downloads
+• In-game saves, resume where you left off, and one save-state slot
+• On-screen touch controls, plus a Bluetooth or USB controller or a keyboard
+• Six dual-screen layouts, swap screens, portrait and landscape, and your finger as the stylus
+• Microphone button, sound, vibration and button opacity settings
+• Works offline on phones, tablets, foldables and Android handhelds
+
+WANT MORE? UPGRADE TO DS DEN
+DS Den is the full version: a one-time purchase, no subscription. Install it and every feature unlocks in Lite too:
+• Fast-forward up to 8x and slow motion
+• Rewind and instant replay
+• 20 save-state slots and undo last load
+• Action Replay DS cheats
+• ROM-hack patches (.xdelta, .bps, .ups, .ips)
+• Settings for each game
+• Video recording with sound
+• Smooth scaling, nine button themes and a button editor
+• Import and export .sav and .dsv save files
+Your saves come with you: the first time you open DS Den, it brings over your games, saves and settings from Lite.
+
+PRIVATE BY DESIGN
+No ads, no tracking, no accounts. Cover art downloads are optional and send only game names, to fetch images.
+
+Good to know: DSi-only games, local wireless multiplayer and GBA-slot accessories aren't supported. Big 3D games need a recent phone to run at full speed.
+
+More from the Den: a family of ad-free emulators for other retro consoles, all with the same cozy design.
+
+DS Den Lite is free software under the GNU GPL v3, powered by the open-source melonDS core. Source code: https://github.com/quillandcell-commits/ds-den
+It doesn't include any commercial games, BIOS, firmware or cover art. Only play games you own. Not affiliated with or endorsed by Nintendo.
+
+=== es-419 ===
+App name: DS Den Lite: emulador DS y NDS
+Short description: Juega tus propios juegos .nds sin anuncios, sin límite de tiempo y sin cuenta.
+Full description:
+DS Den Lite es un emulador de DS y NDS para los juegos que tienes, sin anuncios, sin límite de tiempo y sin cuenta. Funciona con todos los juegos .nds gracias al probado núcleo melonDS.
+
+Elige una carpeta y tu biblioteca se llena de portadas, títulos y tiempo de juego. Incluye dos juegos originales para que juegues en cuanto lo instales.
+
+INCLUIDO EN DS DEN LITE
+• Todos los juegos .nds, además de archivos .zip y .7z, a la resolución original de la DS
+• Biblioteca en cuadrícula de portadas o en lista, con búsqueda, orden y descarga opcional de portadas
+• Partidas guardadas, continuar donde lo dejaste y una ranura de estado guardado
+• Controles táctiles en pantalla, además de un control Bluetooth o USB o teclado
+• Seis diseños de doble pantalla, intercambio de pantallas, vertical y horizontal, y tu dedo como lápiz
+• Botón de micrófono y ajustes de sonido, vibración y opacidad de los botones
+• Funciona sin conexión en teléfonos, tablets, plegables y consolas portátiles Android
+
+¿QUIERES MÁS? PASA A DS DEN
+DS Den es la versión completa: un pago único, sin suscripción. Instálala y todas las funciones se desbloquean también en Lite:
+• Avance rápido hasta 8x y cámara lenta
+• Rebobinado y repetición instantánea
+• 20 ranuras de estado guardado y deshacer la última carga
+• Trucos Action Replay DS
+• Parches de ROM hacks (.xdelta, .bps, .ups, .ips)
+• Ajustes para cada juego
+• Grabación de video con sonido
+• Escalado suave, nueve temas de botones y un editor de botones
+• Importar y exportar partidas .sav y .dsv
+Tus partidas vienen contigo: la primera vez que abras DS Den, traerá tus juegos, partidas guardadas y ajustes desde Lite.
+
+PRIVACIDAD DESDE EL DISEÑO
+Sin anuncios, sin rastreo, sin cuentas. La descarga de portadas es opcional y solo envía los nombres de los juegos para buscar las imágenes.
+
+Bueno saberlo: los juegos exclusivos de DSi, el multijugador inalámbrico local y los accesorios de la ranura GBA no son compatibles. Los juegos 3D grandes necesitan un teléfono reciente para ir a velocidad completa.
+
+Más de la familia Den: emuladores sin anuncios para otras consolas retro, todos con el mismo diseño acogedor.
+
+DS Den Lite es software libre bajo la GNU GPL v3, basado en el núcleo de código abierto melonDS. Código fuente: https://github.com/quillandcell-commits/ds-den
+No incluye juegos comerciales, BIOS, firmware ni portadas. Juega solo los juegos que tengas. Sin afiliación ni respaldo de Nintendo.
+
+=== es-US ===
+App name: DS Den Lite: emulador DS y NDS
+Short description: Juega tus propios juegos .nds sin anuncios, sin límite de tiempo y sin cuenta.
+Full description:
+DS Den Lite es un emulador de DS y NDS para los juegos que tienes, sin anuncios, sin límite de tiempo y sin cuenta. Funciona con todos los juegos .nds gracias al probado núcleo melonDS.
+
+Elige una carpeta y tu biblioteca se llena de portadas, títulos y tiempo de juego. Incluye dos juegos originales para que juegues en cuanto lo instales.
+
+INCLUIDO EN DS DEN LITE
+• Todos los juegos .nds, además de archivos .zip y .7z, a la resolución original de la DS
+• Biblioteca en cuadrícula de portadas o en lista, con búsqueda, orden y descarga opcional de portadas
+• Partidas guardadas, continuar donde lo dejaste y una ranura de estado guardado
+• Controles táctiles en pantalla, además de un control Bluetooth o USB o teclado
+• Seis diseños de doble pantalla, intercambio de pantallas, vertical y horizontal, y tu dedo como lápiz
+• Botón de micrófono y ajustes de sonido, vibración y opacidad de los botones
+• Funciona sin conexión en teléfonos, tablets, plegables y consolas portátiles Android
+
+¿QUIERES MÁS? PASA A DS DEN
+DS Den es la versión completa: un pago único, sin suscripción. Instálala y todas las funciones se desbloquean también en Lite:
+• Avance rápido hasta 8x y cámara lenta
+• Rebobinado y repetición instantánea
+• 20 ranuras de estado guardado y deshacer la última carga
+• Trucos Action Replay DS
+• Parches de ROM hacks (.xdelta, .bps, .ups, .ips)
+• Ajustes para cada juego
+• Grabación de video con sonido
+• Escalado suave, nueve temas de botones y un editor de botones
+• Importar y exportar partidas .sav y .dsv
+Tus partidas vienen contigo: la primera vez que abras DS Den, traerá tus juegos, partidas guardadas y ajustes desde Lite.
+
+PRIVACIDAD DESDE EL DISEÑO
+Sin anuncios, sin rastreo, sin cuentas. La descarga de portadas es opcional y solo envía los nombres de los juegos para buscar las imágenes.
+
+Bueno saberlo: los juegos exclusivos de DSi, el multijugador inalámbrico local y los accesorios de la ranura GBA no son compatibles. Los juegos 3D grandes necesitan un teléfono reciente para ir a velocidad completa.
+
+Más de la familia Den: emuladores sin anuncios para otras consolas retro, todos con el mismo diseño acogedor.
+
+DS Den Lite es software libre bajo la GNU GPL v3, basado en el núcleo de código abierto melonDS. Código fuente: https://github.com/quillandcell-commits/ds-den
+No incluye juegos comerciales, BIOS, firmware ni portadas. Juega solo los juegos que tengas. Sin afiliación ni respaldo de Nintendo.
+
+=== es-ES ===
+App name: DS Den Lite: emulador DS y NDS
+Short description: Juega tus propios juegos .nds sin anuncios, sin límite de tiempo y sin cuenta.
+Full description:
+DS Den Lite es un emulador de DS y NDS para los juegos que tienes, sin anuncios, sin límite de tiempo y sin cuenta. Funciona con todos los juegos .nds gracias al probado núcleo melonDS.
+
+Elige una carpeta y tu biblioteca se llena de carátulas, títulos y tiempo de juego. Incluye dos juegos originales para que juegues en cuanto lo instales.
+
+INCLUIDO EN DS DEN LITE
+• Todos los juegos .nds, además de archivos .zip y .7z, a la resolución original de la DS
+• Biblioteca en cuadrícula de carátulas o en lista, con búsqueda, orden y descarga opcional de carátulas
+• Partidas guardadas, continuar donde lo dejaste y una ranura de estado guardado
+• Controles táctiles en pantalla, además de un mando Bluetooth o USB o teclado
+• Seis diseños de doble pantalla, intercambio de pantallas, vertical y horizontal, y tu dedo como lápiz
+• Botón de micrófono y ajustes de sonido, vibración y opacidad de los botones
+• Funciona sin conexión en teléfonos, tabletas, plegables y consolas portátiles Android
+
+¿QUIERES MÁS? PASA A DS DEN
+DS Den es la versión completa: un pago único, sin suscripción. Instálala y todas las funciones se desbloquean también en Lite:
+• Avance rápido hasta 8x y cámara lenta
+• Rebobinado y repetición instantánea
+• 20 ranuras de estado guardado y deshacer la última carga
+• Trucos Action Replay DS
+• Parches de ROM hacks (.xdelta, .bps, .ups, .ips)
+• Ajustes para cada juego
+• Grabación de vídeo con sonido
+• Escalado suave, nueve temas de botones y un editor de botones
+• Importar y exportar partidas .sav y .dsv
+Tus partidas vienen contigo: la primera vez que abras DS Den, traerá tus juegos, partidas guardadas y ajustes desde Lite.
+
+PRIVACIDAD DESDE EL DISEÑO
+Sin anuncios, sin rastreo, sin cuentas. La descarga de carátulas es opcional y solo envía los nombres de los juegos para buscar las imágenes.
+
+Bueno saberlo: los juegos exclusivos de DSi, el multijugador inalámbrico local y los accesorios de la ranura GBA no son compatibles. Los juegos 3D grandes necesitan un teléfono reciente para ir a velocidad completa.
+
+Más de la familia Den: emuladores sin anuncios para otras consolas retro, todos con el mismo diseño acogedor.
+
+DS Den Lite es software libre bajo la GNU GPL v3, basado en el núcleo de código abierto melonDS. Código fuente: https://github.com/quillandcell-commits/ds-den
+No incluye juegos comerciales, BIOS, firmware ni carátulas. Juega solo los juegos que tengas. Sin afiliación ni respaldo de Nintendo.
+
+=== pt-BR ===
+App name: DS Den Lite: emulador DS e NDS
+Short description: Jogue seus próprios jogos .nds sem anúncios, sem limite de tempo e sem conta.
+Full description:
+O DS Den Lite é um emulador de DS e NDS para os jogos que você tem, sem anúncios, sem limite de tempo e sem conta. Roda todos os jogos .nds com o confiável núcleo melonDS.
+
+Escolha uma pasta e sua biblioteca se enche de capas, títulos e tempo de jogo. Dois jogos originais já vêm incluídos, para você jogar assim que instalar.
+
+INCLUÍDO NO DS DEN LITE
+• Todos os jogos .nds, além de arquivos .zip e .7z, na resolução original do DS
+• Biblioteca em grade de capas ou em lista, com busca, ordenação e download opcional de capas
+• Saves do jogo, continuar de onde parou e um slot de save state
+• Controles de toque na tela, além de controle Bluetooth ou USB ou teclado
+• Seis layouts de tela dupla, trocar telas, retrato e paisagem, e seu dedo como caneta
+• Botão de microfone e ajustes de som, vibração e opacidade dos botões
+• Funciona offline em celulares, tablets, dobráveis e portáteis Android
+
+QUER MAIS? MUDE PARA O DS DEN
+O DS Den é a versão completa: compra única, sem assinatura. Instale e todos os recursos são liberados no Lite também:
+• Avanço rápido até 8x e câmera lenta
+• Retroceder e replay instantâneo
+• 20 slots de save state e desfazer o último carregamento
+• Trapaças Action Replay DS
+• Patches de ROM hacks (.xdelta, .bps, .ups, .ips)
+• Ajustes para cada jogo
+• Gravação de vídeo com som
+• Suavização, nove temas de botões e um editor de botões
+• Importar e exportar saves .sav e .dsv
+Seus saves vão junto: na primeira vez que você abrir o DS Den, ele traz seus jogos, saves e ajustes do Lite.
+
+PRIVACIDADE EM PRIMEIRO LUGAR
+Sem anúncios, sem rastreamento, sem contas. O download de capas é opcional e envia só os nomes dos jogos, para buscar as imagens.
+
+Bom saber: jogos exclusivos de DSi, multijogador sem fio local e acessórios do slot GBA não são compatíveis. Jogos 3D pesados precisam de um celular recente para rodar em velocidade total.
+
+Mais da família Den: emuladores sem anúncios para outros consoles retrô, todos com o mesmo visual aconchegante.
+
+O DS Den Lite é software livre sob a GNU GPL v3, com o núcleo de código aberto melonDS. Código-fonte: https://github.com/quillandcell-commits/ds-den
+Não inclui jogos comerciais, BIOS, firmware nem capas. Jogue apenas jogos que você tem. Sem afiliação ou endosso da Nintendo.
+
+=== fr-FR ===
+App name: DS Den Lite : émulateur DS NDS
+Short description: Jouez à vos propres jeux .nds sans pub, sans limite de temps et sans compte.
+Full description:
+DS Den Lite est un émulateur DS et NDS pour les jeux que vous possédez, sans publicité, sans limite de temps et sans compte. Tous les jeux .nds tournent grâce au cœur éprouvé melonDS.
+
+Choisissez un dossier et votre bibliothèque se remplit de jaquettes, de titres et de temps de jeu. Deux jeux originaux sont inclus pour jouer dès l'installation.
+
+INCLUS DANS DS DEN LITE
+• Tous les jeux .nds, ainsi que les archives .zip et .7z, à la résolution d'origine de la DS
+• Bibliothèque en grille de jaquettes ou en liste, avec recherche, tri et téléchargement facultatif des jaquettes
+• Sauvegardes en jeu, reprise là où vous en étiez et un emplacement de sauvegarde d'état
+• Commandes tactiles à l'écran, plus une manette Bluetooth ou USB ou un clavier
+• Six dispositions double écran, inversion des écrans, portrait et paysage, et votre doigt comme stylet
+• Bouton micro et réglages du son, des vibrations et de l'opacité des boutons
+• Fonctionne hors ligne sur téléphones, tablettes, pliables et consoles portables Android
+
+ENVIE DE PLUS ? PASSEZ À DS DEN
+DS Den est la version complète : un achat unique, sans abonnement. Installez-la et toutes les fonctions se débloquent aussi dans Lite :
+• Avance rapide jusqu'à 8x et ralenti
+• Retour en arrière et replay instantané
+• 20 emplacements de sauvegarde d'état et annulation du dernier chargement
+• Codes Action Replay DS
+• Patchs de ROM hacks (.xdelta, .bps, .ups, .ips)
+• Réglages pour chaque jeu
+• Enregistrement vidéo avec le son
+• Lissage, neuf thèmes de boutons et un éditeur de boutons
+• Import et export des sauvegardes .sav et .dsv
+Vos sauvegardes vous suivent : à la première ouverture, DS Den récupère vos jeux, sauvegardes et réglages depuis Lite.
+
+CONFIDENTIEL PAR NATURE
+Pas de publicité, pas de pistage, pas de compte. Le téléchargement des jaquettes est facultatif et n'envoie que les noms des jeux, pour trouver les images.
+
+Bon à savoir : les jeux exclusifs DSi, le multijoueur sans fil local et les accessoires du port GBA ne sont pas pris en charge. Les gros jeux 3D demandent un téléphone récent pour tourner à pleine vitesse.
+
+Plus de la famille Den : des émulateurs sans pub pour d'autres consoles rétro, tous avec le même design chaleureux.
+
+DS Den Lite est un logiciel libre sous licence GNU GPL v3, basé sur le cœur open source melonDS. Code source : https://github.com/quillandcell-commits/ds-den
+Aucun jeu commercial, BIOS, firmware ni jaquette n'est inclus. Ne jouez qu'à des jeux que vous possédez. Non affilié à Nintendo ni approuvé par Nintendo.
+
+=== de-DE ===
+App name: DS Den Lite: DS & NDS Emulator
+Short description: Spiele deine eigenen .nds-Spiele ohne Werbung, ohne Zeitlimit und ohne Konto.
+Full description:
+DS Den Lite ist ein DS- und NDS-Emulator für die Spiele, die du besitzt, ohne Werbung, ohne Zeitlimit und ohne Konto. Jedes .nds-Spiel läuft, dank des bewährten melonDS-Kerns.
+
+Wähle einen Ordner, und deine Bibliothek füllt sich mit Covern, Titeln und Spielzeit. Zwei eigene Spiele sind dabei, damit du sofort nach der Installation spielen kannst.
+
+IN DS DEN LITE ENTHALTEN
+• Jedes .nds-Spiel, dazu .zip- und .7z-Archive, in der Originalauflösung des DS
+• Bibliothek als Cover-Raster oder Liste, mit Suche, Sortierung und optionalen Cover-Downloads
+• Spielstände im Spiel, Weiterspielen, wo du aufgehört hast, und ein Save-State-Platz
+• Touch-Steuerung auf dem Bildschirm, dazu ein Bluetooth- oder USB-Controller oder eine Tastatur
+• Sechs Doppelbildschirm-Layouts, Bildschirme tauschen, Hoch- und Querformat, dein Finger als Stylus
+• Mikrofon-Taste sowie Einstellungen für Ton, Vibration und Tasten-Deckkraft
+• Funktioniert offline auf Handys, Tablets, Foldables und Android-Handhelds
+
+MEHR GEWÜNSCHT? WECHSLE ZU DS DEN
+DS Den ist die Vollversion: ein einmaliger Kauf, kein Abo. Installiere sie, und alle Funktionen werden auch in Lite freigeschaltet:
+• Vorspulen bis 8x und Zeitlupe
+• Zurückspulen und Sofortwiederholung
+• 20 Save-State-Plätze und letztes Laden rückgängig machen
+• Action-Replay-DS-Cheats
+• ROM-Hack-Patches (.xdelta, .bps, .ups, .ips)
+• Einstellungen für jedes Spiel
+• Videoaufnahme mit Ton
+• Weichzeichnen, neun Tasten-Designs und ein Tasten-Editor
+• Import und Export von .sav- und .dsv-Spielständen
+Deine Spielstände kommen mit: Beim ersten Öffnen übernimmt DS Den deine Spiele, Spielstände und Einstellungen aus Lite.
+
+PRIVATSPHÄRE AB WERK
+Keine Werbung, kein Tracking, keine Konten. Cover-Downloads sind optional und senden nur Spielnamen, um Bilder zu finden.
+
+Gut zu wissen: Reine DSi-Spiele, lokaler Drahtlos-Mehrspielermodus und GBA-Slot-Zubehör werden nicht unterstützt. Große 3D-Spiele brauchen ein aktuelles Handy für volle Geschwindigkeit.
+
+Mehr aus dem Den: werbefreie Emulatoren für weitere Retro-Konsolen, alle im selben gemütlichen Design.
+
+DS Den Lite ist freie Software unter der GNU GPL v3, mit dem Open-Source-Kern melonDS. Quellcode: https://github.com/quillandcell-commits/ds-den
+Enthält keine kommerziellen Spiele, kein BIOS, keine Firmware und keine Cover. Spiele nur Spiele, die du besitzt. Nicht mit Nintendo verbunden oder von Nintendo unterstützt.
+
+=== it-IT ===
+App name: DS Den Lite: emulatore DS NDS
+Short description: Gioca ai tuoi giochi .nds. Niente pubblicità, limiti di tempo o account.
+Full description:
+DS Den Lite è un emulatore DS e NDS per i giochi che possiedi, senza pubblicità, senza limiti di tempo e senza account. Ogni gioco .nds funziona grazie al collaudato core melonDS.
+
+Scegli una cartella e la tua libreria si riempie di copertine, titoli e tempo di gioco. Due giochi originali sono inclusi, così giochi appena installato.
+
+INCLUSO IN DS DEN LITE
+• Ogni gioco .nds, più archivi .zip e .7z, alla risoluzione originale del DS
+• Libreria a griglia di copertine o a elenco, con ricerca, ordinamento e download facoltativo delle copertine
+• Salvataggi di gioco, riprendi da dove avevi lasciato e uno slot di salvataggio di stato
+• Comandi touch sullo schermo, più un controller Bluetooth o USB o una tastiera
+• Sei layout a doppio schermo, scambio schermi, verticale e orizzontale, e il dito come pennino
+• Pulsante microfono e impostazioni di audio, vibrazione e opacità dei pulsanti
+• Funziona offline su telefoni, tablet, pieghevoli e console portatili Android
+
+VUOI DI PIÙ? PASSA A DS DEN
+DS Den è la versione completa: un acquisto unico, senza abbonamento. Installala e tutte le funzioni si sbloccano anche in Lite:
+• Avanti veloce fino a 8x e rallentatore
+• Riavvolgimento e replay istantaneo
+• 20 slot di salvataggio di stato e annulla ultimo caricamento
+• Trucchi Action Replay DS
+• Patch di ROM hack (.xdelta, .bps, .ups, .ips)
+• Impostazioni per ogni gioco
+• Registrazione video con audio
+• Ridimensionamento morbido, nove temi dei pulsanti e un editor dei pulsanti
+• Importa ed esporta salvataggi .sav e .dsv
+I tuoi salvataggi vengono con te: alla prima apertura, DS Den importa giochi, salvataggi e impostazioni da Lite.
+
+PRIVACY PRIMA DI TUTTO
+Niente pubblicità, niente tracciamento, niente account. Il download delle copertine è facoltativo e invia solo i nomi dei giochi, per trovare le immagini.
+
+Buono a sapersi: i giochi solo DSi, il multigiocatore wireless locale e gli accessori dello slot GBA non sono supportati. I grandi giochi 3D richiedono un telefono recente per andare a piena velocità.
+
+Altro dalla famiglia Den: emulatori senza pubblicità per altre console retrò, tutti con lo stesso design accogliente.
+
+DS Den Lite è software libero con licenza GNU GPL v3, basato sul core open source melonDS. Codice sorgente: https://github.com/quillandcell-commits/ds-den
+Non include giochi commerciali, BIOS, firmware o copertine. Gioca solo a giochi che possiedi. Non affiliato né approvato da Nintendo.
+
+=== ja-JP ===
+App name: DS Den Lite：DS・NDSエミュレーター
+Short description: お手持ちの.ndsゲームをプレイ。広告なし、時間制限なし、アカウント不要。
+Full description:
+DS Den Liteは、お手持ちのゲームのためのDS・NDSエミュレーターです。広告なし、時間制限なし、アカウント不要。実績あるmelonDSコアで、すべての.ndsゲームが動きます。
+
+フォルダを選ぶだけで、パッケージ画像、タイトル、プレイ時間つきのライブラリができあがります。オリジナルゲーム2本を収録しているので、インストールしてすぐに遊べます。
+
+DS DEN LITEでできること
+• すべての.ndsゲームに加え、.zip・.7zアーカイブにも対応。DS本来の解像度で表示
+• パッケージ画像のグリッドまたはリスト表示のライブラリ。検索、並べ替え、パッケージ画像のダウンロード（任意）
+• ゲーム内セーブ、前回の続きから再開、ステートセーブ1枠
+• 画面上のタッチ操作に加え、BluetoothまたはUSBコントローラー、キーボードに対応
+• 6種類の2画面レイアウト、画面の入れ替え、縦向き・横向き、指がタッチペン代わり
+• マイクボタン、サウンド・振動・ボタンの透明度の設定
+• スマホ、タブレット、折りたたみ端末、Android携帯ゲーム機でオフライン動作
+
+もっと遊びたい？ DS DENにアップグレード
+DS Denは完全版です。買い切りで、サブスクリプションはありません。インストールすると、Liteでもすべての機能が使えるようになります：
+• 最大8倍の早送りとスロー再生
+• 巻き戻しとインスタントリプレイ
+• 20枠のステートセーブと直前のロードの取り消し
+• アクションリプレイDSのチート
+• ROMハックパッチ（.xdelta、.bps、.ups、.ips）
+• ゲームごとの設定
+• 音声つきの動画録画
+• スムーズ拡大、9種類のボタンテーマ、ボタンエディター
+• .sav・.dsvセーブファイルのインポートとエクスポート
+セーブデータも引き継げます。DS Denを初めて開くと、Liteのゲーム、セーブデータ、設定をそのまま移せます。
+
+プライバシー重視の設計
+広告なし、トラッキングなし、アカウントなし。パッケージ画像のダウンロードは任意で、画像を探すためにゲーム名だけを送信します。
+
+ご注意：DSi専用ゲーム、ローカル通信の対戦・協力プレイ、GBAスロット用周辺機器には対応していません。重い3Dゲームをフルスピードで動かすには、最近のスマホが必要です。
+
+Denファミリーのほかのアプリ：ほかのレトロゲーム機向けの広告なしエミュレーター。どれも同じ居心地のよいデザインです。
+
+DS Den LiteはGNU GPL v3のフリーソフトウェアで、オープンソースのmelonDSコアを使っています。ソースコード：https://github.com/quillandcell-commits/ds-den
+市販ゲーム、BIOS、ファームウェア、パッケージ画像は含まれていません。お手持ちのゲームだけを遊んでください。任天堂とは関係がなく、任天堂の承認も受けていません。
+
+=== ko-KR ===
+App name: DS Den Lite: DS·NDS 에뮬레이터
+Short description: 내 .nds 게임을 플레이하세요. 광고 없음, 시간 제한 없음, 계정 필요 없음.
+Full description:
+DS Den Lite는 내가 가진 게임을 위한 DS·NDS 에뮬레이터입니다. 광고, 시간 제한, 계정이 없습니다. 검증된 melonDS 코어로 모든 .nds 게임이 실행됩니다.
+
+폴더를 선택하면 표지, 제목, 플레이 시간이 담긴 게임 라이브러리가 채워집니다. 오리지널 게임 2개가 들어 있어 설치하자마자 플레이할 수 있습니다.
+
+DS DEN LITE 포함 기능
+• 모든 .nds 게임과 .zip, .7z 압축 파일을 DS 원래 해상도로 실행
+• 표지 그리드 또는 목록형 라이브러리, 검색, 정렬, 표지 다운로드(선택)
+• 게임 내 저장, 이어서 하기, 상태 저장 슬롯 1개
+• 화면 터치 컨트롤과 블루투스·USB 컨트롤러 또는 키보드 지원
+• 6가지 듀얼 스크린 레이아웃, 화면 바꾸기, 세로·가로 모드, 손가락으로 터치펜 조작
+• 마이크 버튼과 소리, 진동, 버튼 투명도 설정
+• 휴대폰, 태블릿, 폴더블, 안드로이드 휴대용 게임기에서 오프라인으로 작동
+
+더 많은 기능이 필요하다면? DS DEN으로 업그레이드
+DS Den은 정식 버전입니다. 한 번 구매로 끝, 구독이 없습니다. 설치하면 Lite에서도 모든 기능이 열립니다:
+• 최대 8배 빨리 감기와 슬로 모션
+• 되감기와 인스턴트 리플레이
+• 상태 저장 슬롯 20개와 마지막 불러오기 취소
+• 액션 리플레이 DS 치트
+• ROM 핵 패치(.xdelta, .bps, .ups, .ips)
+• 게임별 설정
+• 소리까지 담는 동영상 녹화
+• 부드러운 확대, 버튼 테마 9종, 버튼 편집기
+• .sav, .dsv 세이브 파일 가져오기 및 내보내기
+저장 데이터도 그대로: DS Den을 처음 열면 Lite의 게임, 저장 데이터, 설정을 가져옵니다.
+
+개인정보 보호 설계
+광고, 추적, 계정이 없습니다. 표지 다운로드는 선택 사항이며, 이미지를 찾기 위해 게임 이름만 보냅니다.
+
+참고: DSi 전용 게임, 로컬 무선 멀티플레이, GBA 슬롯 액세서리는 지원하지 않습니다. 대형 3D 게임을 최고 속도로 즐기려면 최신 휴대폰이 필요합니다.
+
+Den 패밀리의 다른 앱: 다른 레트로 게임기를 위한 광고 없는 에뮬레이터, 모두 같은 아늑한 디자인입니다.
+
+DS Den Lite는 GNU GPL v3 자유 소프트웨어이며 오픈 소스 melonDS 코어를 사용합니다. 소스 코드: https://github.com/quillandcell-commits/ds-den
+상용 게임, BIOS, 펌웨어, 표지 이미지는 포함되어 있지 않습니다. 직접 소유한 게임만 플레이하세요. 닌텐도와 제휴하거나 닌텐도의 승인을 받지 않았습니다.
+
+=== id ===
+App name: DS Den Lite: Emulator DS & NDS
+Short description: Mainkan game .nds milikmu tanpa iklan, tanpa batas waktu, dan tanpa akun.
+Full description:
+DS Den Lite adalah emulator DS dan NDS untuk game milikmu, tanpa iklan, tanpa batas waktu, dan tanpa akun. Semua game .nds bisa dimainkan berkat inti melonDS yang tepercaya.
+
+Pilih folder dan perpustakaan gamemu langsung terisi sampul, judul, dan waktu bermain. Ada dua game orisinal bawaan, jadi kamu bisa langsung main setelah memasang.
+
+TERSEDIA DI DS DEN LITE
+• Semua game .nds, plus arsip .zip dan .7z, pada resolusi asli DS
+• Perpustakaan berupa kisi sampul atau daftar, dengan pencarian, pengurutan, dan unduhan sampul opsional
+• Simpanan dalam game, lanjutkan dari terakhir kali, dan satu slot save state
+• Kontrol sentuh di layar, plus kontroler Bluetooth atau USB atau keyboard
+• Enam tata letak layar ganda, tukar layar, potret dan lanskap, dan jarimu sebagai stylus
+• Tombol mikrofon serta pengaturan suara, getaran, dan transparansi tombol
+• Berjalan offline di ponsel, tablet, ponsel lipat, dan handheld Android
+
+MAU LEBIH? UPGRADE KE DS DEN
+DS Den adalah versi lengkap: sekali beli, tanpa langganan. Pasang dan semua fitur juga terbuka di Lite:
+• Percepat hingga 8x dan gerak lambat
+• Putar mundur dan tayangan ulang instan
+• 20 slot save state dan batalkan muat terakhir
+• Cheat Action Replay DS
+• Patch ROM hack (.xdelta, .bps, .ups, .ips)
+• Pengaturan untuk setiap game
+• Rekam video dengan suara
+• Penskalaan halus, sembilan tema tombol, dan editor tombol
+• Impor dan ekspor simpanan .sav dan .dsv
+Simpananmu ikut pindah: saat pertama kali dibuka, DS Den membawa game, simpanan, dan pengaturanmu dari Lite.
+
+PRIVASI SEJAK AWAL
+Tanpa iklan, tanpa pelacakan, tanpa akun. Unduhan sampul bersifat opsional dan hanya mengirim nama game untuk mencari gambar.
+
+Perlu diketahui: game khusus DSi, multipemain nirkabel lokal, dan aksesori slot GBA tidak didukung. Game 3D besar butuh ponsel baru agar berjalan dengan kecepatan penuh.
+
+Lainnya dari keluarga Den: emulator tanpa iklan untuk konsol retro lain, semuanya dengan desain nyaman yang sama.
+
+DS Den Lite adalah perangkat lunak bebas berlisensi GNU GPL v3, dengan inti open source melonDS. Kode sumber: https://github.com/quillandcell-commits/ds-den
+Tidak menyertakan game komersial, BIOS, firmware, atau sampul. Mainkan hanya game milikmu. Tidak berafiliasi dengan atau didukung oleh Nintendo.
+
+=== tr-TR ===
+App name: DS Den Lite: DS, NDS Emülatörü
+Short description: Kendi .nds oyunlarını oyna. Reklam yok, süre sınırı yok, hesap yok.
+Full description:
+DS Den Lite, sahip olduğun oyunlar için bir DS ve NDS emülatörüdür; reklam, süre sınırı ve hesap yok. Güvenilir melonDS çekirdeği sayesinde her .nds oyunu çalışır.
+
+Bir klasör seç, oyun kitaplığın kapaklar, oyun adları ve oynama süresiyle dolsun. İki özgün oyun dahil, böylece yükler yüklemez oynayabilirsin.
+
+DS DEN LITE'TA NELER VAR
+• Her .nds oyunu ile .zip ve .7z arşivleri, DS'in orijinal çözünürlüğünde
+• Kapak ızgarası veya liste görünümünde kitaplık; arama, sıralama ve isteğe bağlı kapak indirme
+• Oyun içi kayıtlar, kaldığın yerden devam ve bir durum kaydı yuvası
+• Ekrandaki dokunmatik kontroller, ayrıca Bluetooth veya USB kumanda ya da klavye
+• Altı çift ekran düzeni, ekranları değiştirme, dikey ve yatay, kalem yerine parmağın
+• Mikrofon düğmesi ile ses, titreşim ve düğme saydamlığı ayarları
+• Telefon, tablet, katlanabilir cihaz ve Android el konsollarında çevrimdışı çalışır
+
+DAHA FAZLASI MI? DS DEN'E GEÇ
+DS Den tam sürümdür: tek seferlik satın alma, abonelik yok. Yükle, tüm özellikler Lite'ta da açılsın:
+• 8 kata kadar hızlı ileri sarma ve ağır çekim
+• Geri sarma ve anında tekrar
+• 20 durum kaydı yuvası ve son yüklemeyi geri alma
+• Action Replay DS hileleri
+• ROM hack yamaları (.xdelta, .bps, .ups, .ips)
+• Her oyun için ayrı ayarlar
+• Sesli video kaydı
+• Yumuşak ölçekleme, dokuz düğme teması ve düğme düzenleyici
+• .sav ve .dsv kayıtlarını içe ve dışa aktarma
+Kayıtların seninle gelir: DS Den'i ilk açtığında oyunlarını, kayıtlarını ve ayarlarını Lite'tan getirir.
+
+GİZLİLİK ODAKLI TASARIM
+Reklam yok, takip yok, hesap yok. Kapak indirme isteğe bağlıdır ve görselleri bulmak için yalnızca oyun adlarını gönderir.
+
+Bilmekte fayda var: Yalnızca DSi'ye özel oyunlar, yerel kablosuz çok oyunculu mod ve GBA yuvası aksesuarları desteklenmez. Büyük 3D oyunların tam hızda çalışması için yeni bir telefon gerekir.
+
+Den ailesinden daha fazlası: diğer retro konsollar için reklamsız emülatörler, hepsi aynı sıcak tasarımla.
+
+DS Den Lite, GNU GPL v3 lisanslı özgür bir yazılımdır ve açık kaynaklı melonDS çekirdeğini kullanır. Kaynak kodu: https://github.com/quillandcell-commits/ds-den
+Ticari oyun, BIOS, donanım yazılımı veya kapak görseli içermez. Yalnızca sahip olduğun oyunları oyna. Nintendo ile bağlantılı değildir ve Nintendo tarafından onaylanmamıştır.
+
+=== pl-PL ===
+App name: DS Den Lite: emulator DS i NDS
+Short description: Graj we własne gry .nds bez reklam, bez limitu czasu i bez konta.
+Full description:
+DS Den Lite to emulator DS i NDS do gier, które posiadasz, bez reklam, bez limitu czasu i bez konta. Każda gra .nds działa dzięki sprawdzonemu rdzeniowi melonDS.
+
+Wskaż folder, a biblioteka wypełni się okładkami, tytułami i czasem gry. W zestawie są dwie oryginalne gry, więc zagrasz od razu po instalacji.
+
+W ZESTAWIE DS DEN LITE
+• Każda gra .nds oraz archiwa .zip i .7z w oryginalnej rozdzielczości DS
+• Biblioteka jako siatka okładek lub lista, z wyszukiwaniem, sortowaniem i opcjonalnym pobieraniem okładek
+• Zapisy w grze, wznawianie od miejsca, w którym skończyłeś, i jeden slot stanu gry
+• Dotykowe sterowanie na ekranie, a także kontroler Bluetooth lub USB albo klawiatura
+• Sześć układów dwóch ekranów, zamiana ekranów, pion i poziom, a palec zamiast rysika
+• Przycisk mikrofonu oraz ustawienia dźwięku, wibracji i przezroczystości przycisków
+• Działa offline na telefonach, tabletach, składanych urządzeniach i konsolach przenośnych z Androidem
+
+CHCESZ WIĘCEJ? PRZEJDŹ NA DS DEN
+DS Den to pełna wersja: jednorazowy zakup, bez subskrypcji. Zainstaluj ją, a wszystkie funkcje odblokują się także w Lite:
+• Przewijanie do 8x i zwolnione tempo
+• Cofanie i natychmiastowa powtórka
+• 20 slotów stanu gry i cofnięcie ostatniego wczytania
+• Kody Action Replay DS
+• Łatki ROM hacków (.xdelta, .bps, .ups, .ips)
+• Ustawienia dla każdej gry
+• Nagrywanie wideo z dźwiękiem
+• Wygładzanie obrazu, dziewięć motywów przycisków i edytor przycisków
+• Import i eksport zapisów .sav i .dsv
+Twoje zapisy idą z Tobą: przy pierwszym uruchomieniu DS Den przeniesie gry, zapisy i ustawienia z Lite.
+
+PRYWATNOŚĆ W STANDARDZIE
+Bez reklam, bez śledzenia, bez kont. Pobieranie okładek jest opcjonalne i wysyła tylko nazwy gier, aby znaleźć obrazy.
+
+Warto wiedzieć: gry tylko na DSi, lokalna gra wieloosobowa bezprzewodowa i akcesoria do slotu GBA nie są obsługiwane. Duże gry 3D wymagają nowego telefonu, by działać z pełną prędkością.
+
+Więcej z rodziny Den: emulatory bez reklam dla innych konsol retro, wszystkie w tym samym przytulnym stylu.
+
+DS Den Lite to wolne oprogramowanie na licencji GNU GPL v3, oparte na otwartym rdzeniu melonDS. Kod źródłowy: https://github.com/quillandcell-commits/ds-den
+Nie zawiera gier komercyjnych, BIOS-u, firmware'u ani okładek. Graj tylko w gry, które posiadasz. Brak powiązań z Nintendo i jego poparcia.
+
+=== zh-TW ===
+App name: DS Den Lite：DS 與 NDS 模擬器
+Short description: 玩你自己的 .nds 遊戲。無廣告、無時間限制、免帳號。
+Full description:
+DS Den Lite 是一款 DS 與 NDS 模擬器，專為你擁有的遊戲打造。無廣告、無時間限制，也不需要帳號。採用可靠的 melonDS 核心，所有 .nds 遊戲都能執行。
+
+選一個資料夾，遊戲庫就會自動填滿封面、名稱和遊玩時間。內建兩款原創遊戲，安裝後馬上就能玩。
+
+DS DEN LITE 內含功能
+• 所有 .nds 遊戲，以及 .zip 與 .7z 壓縮檔，以 DS 原始解析度執行
+• 封面格狀或清單遊戲庫，支援搜尋、排序與選用的封面下載
+• 遊戲內存檔、從上次離開的地方繼續，以及一個即時存檔欄位
+• 螢幕觸控操作，另支援藍牙或 USB 手把或鍵盤
+• 六種雙螢幕版面、交換畫面、直向與橫向，手指就是觸控筆
+• 麥克風按鈕，以及音效、震動與按鈕透明度設定
+• 可在手機、平板、摺疊機與 Android 掌機上離線使用
+
+想要更多？升級到 DS DEN
+DS Den 是完整版：一次買斷，無訂閱。安裝後，Lite 也會解鎖所有功能：
+• 最高 8 倍快轉與慢動作
+• 倒帶與即時重播
+• 20 個即時存檔欄位與復原上次讀取
+• Action Replay DS 金手指
+• ROM hack 修補檔（.xdelta、.bps、.ups、.ips）
+• 每款遊戲的個別設定
+• 含聲音的錄影
+• 平滑縮放、九種按鈕主題與按鈕編輯器
+• 匯入與匯出 .sav 和 .dsv 存檔
+存檔跟著你走：第一次開啟 DS Den 時，會從 Lite 帶入你的遊戲、存檔和設定。
+
+注重隱私的設計
+無廣告、無追蹤、免帳號。下載封面為選用功能，只會傳送遊戲名稱來尋找圖片。
+
+注意事項：不支援 DSi 專用遊戲、本機無線多人連線及 GBA 插槽配件。大型 3D 遊戲需要較新的手機才能全速執行。
+
+Den 系列的其他 App：適用其他復古主機的無廣告模擬器，都採用同樣溫馨的設計。
+
+DS Den Lite 是採用 GNU GPL v3 授權的自由軟體，使用開源的 melonDS 核心。原始碼：https://github.com/quillandcell-commits/ds-den
+不含任何商業遊戲、BIOS、韌體或封面圖片。請只玩你擁有的遊戲。與任天堂無關，亦未獲任天堂認可。
+
+=== zh-HK ===
+App name: DS Den Lite：DS 與 NDS 模擬器
+Short description: 玩你自己嘅 .nds 遊戲。無廣告、無時間限制、免帳號。
+Full description:
+DS Den Lite 係一款 DS 同 NDS 模擬器，專為你擁有嘅遊戲而設。無廣告、無時間限制，亦唔使帳號。採用可靠嘅 melonDS 核心，所有 .nds 遊戲都玩得。
+
+揀一個資料夾，遊戲庫就會自動填滿封面、名稱同遊玩時間。內置兩款原創遊戲，裝好即刻玩得。
+
+DS DEN LITE 內含功能
+• 所有 .nds 遊戲，以及 .zip 與 .7z 壓縮檔，以 DS 原始解析度執行
+• 封面格狀或清單遊戲庫，支援搜尋、排序與選用的封面下載
+• 遊戲內存檔、從上次離開的地方繼續，以及一個即時存檔欄位
+• 螢幕觸控操作，另支援藍牙或 USB 手掣或鍵盤
+• 六種雙螢幕版面、交換畫面、直向與橫向，手指就是觸控筆
+• 麥克風按鈕，以及音效、震動與按鈕透明度設定
+• 可在手機、平板電腦、摺疊機與 Android 掌機上離線使用
+
+想要更多？升級到 DS DEN
+DS Den 是完整版：一次買斷，無訂閱。安裝後，Lite 也會解鎖所有功能：
+• 最高 8 倍快轉與慢動作
+• 倒帶與即時重播
+• 20 個即時存檔欄位與復原上次讀取
+• Action Replay DS 金手指
+• ROM hack 修補檔（.xdelta、.bps、.ups、.ips）
+• 每款遊戲的個別設定
+• 含聲音的錄影
+• 平滑縮放、九種按鈕主題與按鈕編輯器
+• 匯入與匯出 .sav 和 .dsv 存檔
+存檔跟住你走：第一次開 DS Den 時，會由 Lite 帶入你嘅遊戲、存檔同設定。
+
+注重隱私的設計
+無廣告、無追蹤、免帳號。下載封面為選用功能，只會傳送遊戲名稱來尋找圖片。
+
+注意事項：不支援 DSi 專用遊戲、本機無線多人連線及 GBA 插槽配件。大型 3D 遊戲需要較新的手機才能全速執行。
+
+Den 系列的其他 App：適用其他復古主機的無廣告模擬器，都採用同樣溫馨的設計。
+
+DS Den Lite 是採用 GNU GPL v3 授權的自由軟體，使用開源的 melonDS 核心。原始碼：https://github.com/quillandcell-commits/ds-den
+不含任何商業遊戲、BIOS、韌體或封面圖片。請只玩你擁有的遊戲。與任天堂無關，亦未獲任天堂認可。
+
+=== vi ===
+App name: DS Den Lite: Giả lập DS & NDS
+Short description: Chơi game .nds của riêng bạn. Không quảng cáo, không giới hạn thời gian.
+Full description:
+DS Den Lite là trình giả lập DS và NDS cho các game bạn sở hữu, không quảng cáo, không giới hạn thời gian, không cần tài khoản. Mọi game .nds đều chạy nhờ lõi melonDS đáng tin cậy.
+
+Chọn một thư mục và thư viện game sẽ tự đầy ảnh bìa, tên game và thời gian chơi. Có sẵn hai game gốc để bạn chơi ngay sau khi cài đặt.
+
+CÓ SẴN TRONG DS DEN LITE
+• Mọi game .nds cùng tệp nén .zip và .7z, ở độ phân giải gốc của DS
+• Thư viện dạng lưới ảnh bìa hoặc danh sách, có tìm kiếm, sắp xếp và tải ảnh bìa tùy chọn
+• Lưu trong game, chơi tiếp từ chỗ đã dừng và một ô save state
+• Điều khiển cảm ứng trên màn hình, cùng tay cầm Bluetooth hoặc USB hay bàn phím
+• Sáu bố cục hai màn hình, đổi màn hình, dọc và ngang, dùng ngón tay thay bút cảm ứng
+• Nút micro và cài đặt âm thanh, rung, độ trong suốt của nút
+• Chạy ngoại tuyến trên điện thoại, máy tính bảng, máy gập và máy chơi game cầm tay Android
+
+MUỐN NHIỀU HƠN? NÂNG CẤP LÊN DS DEN
+DS Den là bản đầy đủ: mua một lần, không thuê bao. Cài đặt là mọi tính năng cũng được mở khóa trong Lite:
+• Tua nhanh tới 8x và quay chậm
+• Tua lại và phát lại tức thì
+• 20 ô save state và hoàn tác lần tải gần nhất
+• Mã gian lận Action Replay DS
+• Bản vá ROM hack (.xdelta, .bps, .ups, .ips)
+• Cài đặt riêng cho từng game
+• Quay video có âm thanh
+• Làm mịn hình ảnh, chín giao diện nút và trình chỉnh sửa nút
+• Nhập và xuất tệp lưu .sav và .dsv
+Dữ liệu lưu đi cùng bạn: lần đầu mở DS Den, ứng dụng sẽ mang game, dữ liệu lưu và cài đặt của bạn từ Lite sang.
+
+THIẾT KẾ VÌ QUYỀN RIÊNG TƯ
+Không quảng cáo, không theo dõi, không tài khoản. Tải ảnh bìa là tùy chọn và chỉ gửi tên game để tìm hình ảnh.
+
+Lưu ý: không hỗ trợ game chỉ dành cho DSi, chơi mạng không dây cục bộ và phụ kiện khe GBA. Game 3D lớn cần điện thoại đời mới để chạy đủ tốc độ.
+
+Thêm từ gia đình Den: các trình giả lập không quảng cáo cho máy chơi game retro khác, đều có cùng thiết kế ấm cúng.
+
+DS Den Lite là phần mềm tự do theo giấy phép GNU GPL v3, dùng lõi mã nguồn mở melonDS. Mã nguồn: https://github.com/quillandcell-commits/ds-den
+Không kèm game thương mại, BIOS, firmware hay ảnh bìa. Chỉ chơi game bạn sở hữu. Không liên kết và không được Nintendo bảo trợ.
+
+=== th ===
+App name: DS Den Lite: อีมูเลเตอร์ DS
+Short description: เล่นเกม .nds ของคุณเอง ไม่มีโฆษณา ไม่จำกัดเวลา ไม่ต้องมีบัญชี
+Full description:
+DS Den Lite คืออีมูเลเตอร์ DS และ NDS สำหรับเกมที่คุณเป็นเจ้าของ ไม่มีโฆษณา ไม่จำกัดเวลา และไม่ต้องมีบัญชี เล่นได้ทุกเกม .nds ด้วยคอร์ melonDS ที่เชื่อถือได้
+
+เลือกโฟลเดอร์ แล้วคลังเกมจะเต็มไปด้วยภาพปก ชื่อเกม และเวลาเล่น มีเกมต้นฉบับ 2 เกมติดมาให้ เล่นได้ทันทีหลังติดตั้ง
+
+มีให้ใน DS DEN LITE
+• ทุกเกม .nds รวมถึงไฟล์ .zip และ .7z ที่ความละเอียดเดิมของ DS
+• คลังเกมแบบตารางภาพปกหรือรายการ พร้อมค้นหา เรียงลำดับ และดาวน์โหลดภาพปก (เลือกได้)
+• เซฟในเกม เล่นต่อจากจุดเดิม และช่องเซฟสเตต 1 ช่อง
+• ปุ่มสัมผัสบนหน้าจอ พร้อมรองรับจอย Bluetooth หรือ USB หรือคีย์บอร์ด
+• เลย์เอาต์จอคู่ 6 แบบ สลับจอ แนวตั้งและแนวนอน ใช้นิ้วแทนปากกา
+• ปุ่มไมโครโฟน และตั้งค่าเสียง การสั่น ความโปร่งใสของปุ่ม
+• ใช้งานออฟไลน์บนมือถือ แท็บเล็ต จอพับ และเครื่องเกมพกพา Android
+
+อยากได้มากกว่านี้? อัปเกรดเป็น DS DEN
+DS Den คือเวอร์ชันเต็ม ซื้อครั้งเดียว ไม่มีการสมัครสมาชิก ติดตั้งแล้วทุกฟีเจอร์จะปลดล็อกใน Lite ด้วย:
+• เร่งความเร็วได้ถึง 8 เท่าและภาพช้า
+• ย้อนเวลาและรีเพลย์ทันที
+• ช่องเซฟสเตต 20 ช่องและยกเลิกการโหลดล่าสุด
+• สูตรโกง Action Replay DS
+• แพตช์ ROM hack (.xdelta, .bps, .ups, .ips)
+• ตั้งค่าแยกสำหรับแต่ละเกม
+• อัดวิดีโอพร้อมเสียง
+• ปรับภาพให้นุ่มนวล ธีมปุ่ม 9 แบบ และตัวแก้ไขปุ่ม
+• นำเข้าและส่งออกไฟล์เซฟ .sav และ .dsv
+เซฟของคุณย้ายตามไปด้วย: เมื่อเปิด DS Den ครั้งแรก ระบบจะนำเกม เซฟ และการตั้งค่าจาก Lite มาให้
+
+ออกแบบเพื่อความเป็นส่วนตัว
+ไม่มีโฆษณา ไม่มีการติดตาม ไม่มีบัญชี การดาวน์โหลดภาพปกเป็นตัวเลือก และส่งเฉพาะชื่อเกมเพื่อค้นหาภาพ
+
+ควรรู้: ไม่รองรับเกมเฉพาะ DSi การเล่นหลายคนแบบไร้สายในพื้นที่ และอุปกรณ์เสริมช่อง GBA เกม 3D ขนาดใหญ่ต้องใช้มือถือรุ่นใหม่เพื่อเล่นได้เต็มความเร็ว
+
+แอปอื่นจากครอบครัว Den: อีมูเลเตอร์ไร้โฆษณาสำหรับคอนโซลย้อนยุคอื่น ๆ ทุกตัวมีดีไซน์อบอุ่นแบบเดียวกัน
+
+DS Den Lite เป็นซอฟต์แวร์เสรีภายใต้ GNU GPL v3 ใช้คอร์โอเพนซอร์ส melonDS ซอร์สโค้ด: https://github.com/quillandcell-commits/ds-den
+ไม่มีเกมเชิงพาณิชย์ BIOS เฟิร์มแวร์ หรือภาพปกรวมอยู่ด้วย โปรดเล่นเฉพาะเกมที่คุณเป็นเจ้าของ ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจาก Nintendo
+
+=== nl-NL ===
+App name: DS Den Lite: DS & NDS-emulator
+Short description: Speel je eigen .nds-games. Geen advertenties, geen tijdslimiet, geen account.
+Full description:
+DS Den Lite is een DS- en NDS-emulator voor de games die je bezit, zonder advertenties, zonder tijdslimiet en zonder account. Elke .nds-game draait dankzij de beproefde melonDS-kern.
+
+Kies een map en je gamebibliotheek vult zich met covers, titels en speeltijd. Er zitten twee eigen games bij, zodat je direct na installatie kunt spelen.
+
+INBEGREPEN IN DS DEN LITE
+• Elke .nds-game, plus .zip- en .7z-archieven, op de originele resolutie van de DS
+• Bibliotheek als coverraster of lijst, met zoeken, sorteren en optioneel covers downloaden
+• Opslaan in de game, verdergaan waar je was en een save-state-slot
+• Aanraakbediening op het scherm, plus een Bluetooth- of USB-controller of een toetsenbord
+• Zes indelingen voor twee schermen, schermen wisselen, staand en liggend, je vinger als stylus
+• Microfoonknop en instellingen voor geluid, trillen en doorzichtigheid van knoppen
+• Werkt offline op telefoons, tablets, vouwbare toestellen en Android-handhelds
+
+MEER NODIG? STAP OVER OP DS DEN
+DS Den is de volledige versie: één keer kopen, geen abonnement. Installeer hem en alle functies worden ook in Lite ontgrendeld:
+• Vooruitspoelen tot 8x en slow motion
+• Terugspoelen en directe herhaling
+• 20 save-state-slots en laatste keer laden ongedaan maken
+• Action Replay DS-cheats
+• ROM-hackpatches (.xdelta, .bps, .ups, .ips)
+• Instellingen per game
+• Video-opname met geluid
+• Vloeiend schalen, negen knopthema's en een knoppeneditor
+• Opslagbestanden .sav en .dsv importeren en exporteren
+Je opgeslagen spellen gaan mee: de eerste keer dat je DS Den opent, haalt hij je games, opslagbestanden en instellingen uit Lite.
+
+PRIVACY VOOROP
+Geen advertenties, geen tracking, geen accounts. Covers downloaden is optioneel en stuurt alleen gamenamen om afbeeldingen te vinden.
+
+Goed om te weten: games die alleen op de DSi werken, lokale draadloze multiplayer en GBA-slotaccessoires worden niet ondersteund. Grote 3D-games hebben een recente telefoon nodig voor volle snelheid.
+
+Meer van de Den-familie: advertentievrije emulators voor andere retroconsoles, allemaal in hetzelfde gezellige ontwerp.
+
+DS Den Lite is vrije software onder de GNU GPL v3, met de opensource-kern melonDS. Broncode: https://github.com/quillandcell-commits/ds-den
+Bevat geen commerciële games, BIOS, firmware of covers. Speel alleen games die je bezit. Niet verbonden aan of goedgekeurd door Nintendo.
+
+=== hi-IN ===
+App name: DS Den Lite: DS और NDS एमुलेटर
+Short description: अपने .nds गेम खेलें। न विज्ञापन, न समय सीमा, न अकाउंट।
+Full description:
+DS Den Lite आपके अपने गेम्स के लिए एक DS और NDS एमुलेटर है, बिना विज्ञापन, बिना समय सीमा और बिना अकाउंट के। भरोसेमंद melonDS कोर की बदौलत हर .nds गेम चलता है।
+
+एक फ़ोल्डर चुनें और आपकी गेम लाइब्रेरी कवर आर्ट, नाम और खेलने के समय से भर जाती है। दो ओरिजिनल गेम साथ आते हैं, ताकि इंस्टॉल करते ही खेल सकें।
+
+DS DEN LITE में शामिल
+• हर .nds गेम, साथ में .zip और .7z आर्काइव, DS के मूल रेज़ोल्यूशन पर
+• कवर ग्रिड या सूची में लाइब्रेरी, खोज, क्रम और वैकल्पिक कवर आर्ट डाउनलोड के साथ
+• इन-गेम सेव, जहाँ छोड़ा था वहीं से शुरू, और एक सेव-स्टेट स्लॉट
+• स्क्रीन पर टच कंट्रोल, साथ में ब्लूटूथ या USB कंट्रोलर या कीबोर्ड
+• दोहरी स्क्रीन के छह लेआउट, स्क्रीन बदलें, पोर्ट्रेट और लैंडस्केप, उंगली ही स्टाइलस
+• माइक्रोफ़ोन बटन और साउंड, वाइब्रेशन व बटन की पारदर्शिता की सेटिंग
+• फ़ोन, टैबलेट, फ़ोल्डेबल और Android हैंडहेल्ड पर ऑफ़लाइन चलता है
+
+और चाहिए? DS DEN पर अपग्रेड करें
+DS Den पूरा वर्ज़न है: एक बार की ख़रीद, कोई सदस्यता नहीं। इसे इंस्टॉल करें और Lite में भी हर फ़ीचर खुल जाएगा:
+• 8x तक फ़ास्ट-फ़ॉरवर्ड और स्लो मोशन
+• रिवाइंड और इंस्टेंट रीप्ले
+• 20 सेव-स्टेट स्लॉट और पिछला लोड वापस लेना
+• Action Replay DS चीट्स
+• ROM हैक पैच (.xdelta, .bps, .ups, .ips)
+• हर गेम के लिए अलग सेटिंग
+• आवाज़ के साथ वीडियो रिकॉर्डिंग
+• स्मूद स्केलिंग, नौ बटन थीम और बटन एडिटर
+• .sav और .dsv सेव फ़ाइलें इम्पोर्ट और एक्सपोर्ट करें
+आपके सेव साथ आते हैं: पहली बार DS Den खोलने पर, वह Lite से आपके गेम, सेव और सेटिंग्स ले आता है।
+
+निजता को ध्यान में रखकर बना
+न विज्ञापन, न ट्रैकिंग, न अकाउंट। कवर आर्ट डाउनलोड वैकल्पिक है और तस्वीरें ढूँढने के लिए सिर्फ़ गेम के नाम भेजता है।
+
+ध्यान दें: सिर्फ़ DSi वाले गेम, लोकल वायरलेस मल्टीप्लेयर और GBA स्लॉट एक्सेसरी समर्थित नहीं हैं। बड़े 3D गेम को पूरी रफ़्तार से चलाने के लिए नया फ़ोन चाहिए।
+
+Den परिवार से और भी: दूसरे रेट्रो कंसोल के लिए बिना विज्ञापन वाले एमुलेटर, सब एक जैसे आरामदायक डिज़ाइन में।
+
+DS Den Lite, GNU GPL v3 के तहत फ़्री सॉफ़्टवेयर है और ओपन-सोर्स melonDS कोर पर बना है। सोर्स कोड: https://github.com/quillandcell-commits/ds-den
+इसमें कोई कमर्शियल गेम, BIOS, फ़र्मवेयर या कवर आर्ट शामिल नहीं है। सिर्फ़ अपने गेम खेलें। Nintendo से संबद्ध या समर्थित नहीं।
+
+=== ar ===
+App name: DS Den Lite: محاكي DS وNDS
+Short description: العب ألعاب ‎.nds الخاصة بك بلا إعلانات، بلا حد زمني، بلا حساب.
+Full description:
+DS Den Lite محاكي DS وNDS للألعاب التي تملكها، بلا إعلانات ولا حد زمني ولا حساب. تعمل كل ألعاب ‎.nds بفضل نواة melonDS الموثوقة.
+
+اختر مجلدًا وستمتلئ مكتبة ألعابك بالأغلفة والعناوين ووقت اللعب. تتضمن لعبتين أصليتين لتلعب فور التثبيت.
+
+متوفر في DS DEN LITE
+• كل ألعاب ‎.nds، بالإضافة إلى ملفات ‎.zip و‎.7z، بدقة DS الأصلية
+• مكتبة بشبكة أغلفة أو قائمة، مع البحث والفرز وتنزيل اختياري للأغلفة
+• حفظ داخل اللعبة، والمتابعة من حيث توقفت، وخانة واحدة لحفظ الحالة
+• أزرار لمس على الشاشة، مع دعم ذراع تحكم بلوتوث أو USB أو لوحة مفاتيح
+• ستة تخطيطات للشاشتين، وتبديل الشاشتين، والوضعين الرأسي والأفقي، وإصبعك كقلم
+• زر الميكروفون وإعدادات الصوت والاهتزاز وشفافية الأزرار
+• يعمل دون اتصال على الهواتف والأجهزة اللوحية والقابلة للطي وأجهزة الألعاب المحمولة بنظام Android
+
+تريد المزيد؟ انتقل إلى DS DEN
+DS Den هو الإصدار الكامل: شراء مرة واحدة دون اشتراك. ثبّته وستُفتح كل الميزات في Lite أيضًا:
+• تسريع حتى 8 أضعاف وحركة بطيئة
+• الترجيع والإعادة الفورية
+• 20 خانة لحفظ الحالة والتراجع عن آخر تحميل
+• غشّ Action Replay DS
+• تصحيحات ROM hack ‏(‎.xdelta و‎.bps و‎.ups و‎.ips)
+• إعدادات لكل لعبة
+• تسجيل فيديو مع الصوت
+• تنعيم الصورة وتسعة أنماط للأزرار ومحرر للأزرار
+• استيراد ملفات الحفظ ‎.sav و‎.dsv وتصديرها
+حفظاتك تنتقل معك: عند فتح DS Den لأول مرة، ينقل ألعابك وحفظاتك وإعداداتك من Lite.
+
+مصمم لحماية الخصوصية
+بلا إعلانات ولا تتبع ولا حسابات. تنزيل الأغلفة اختياري ويرسل أسماء الألعاب فقط للعثور على الصور.
+
+معلومة مفيدة: لا يدعم ألعاب DSi الحصرية ولا اللعب الجماعي اللاسلكي المحلي ولا ملحقات منفذ GBA. تحتاج ألعاب 3D الكبيرة إلى هاتف حديث لتعمل بالسرعة الكاملة.
+
+المزيد من عائلة Den: محاكيات بلا إعلانات لأجهزة ألعاب كلاسيكية أخرى، كلها بالتصميم الدافئ نفسه.
+
+DS Den Lite برنامج حر بترخيص GNU GPL v3، مبني على نواة melonDS مفتوحة المصدر. الشيفرة المصدرية: https://github.com/quillandcell-commits/ds-den
+لا يتضمن أي ألعاب تجارية أو BIOS أو برامج ثابتة أو أغلفة. العب فقط الألعاب التي تملكها. غير تابع لشركة Nintendo ولا معتمد منها.
+
+=== ru-RU ===
+App name: DS Den Lite: эмулятор DS и NDS
+Short description: Играйте в свои игры .nds без рекламы, без ограничений по времени и аккаунта.
+Full description:
+DS Den Lite — эмулятор DS и NDS для игр, которые у вас есть: без рекламы, без ограничений по времени и без аккаунта. Любая игра .nds работает на проверенном ядре melonDS.
+
+Выберите папку, и библиотека заполнится обложками, названиями и временем игры. В комплекте две оригинальные игры, чтобы играть сразу после установки.
+
+ЧТО ЕСТЬ В DS DEN LITE
+• Любые игры .nds, а также архивы .zip и .7z, в исходном разрешении DS
+• Библиотека сеткой обложек или списком, с поиском, сортировкой и необязательной загрузкой обложек
+• Сохранения в игре, продолжение с того же места и один слот сохранённого состояния
+• Сенсорное управление на экране, а также геймпад Bluetooth или USB либо клавиатура
+• Шесть раскладок двух экранов, смена экранов местами, вертикально и горизонтально, палец вместо стилуса
+• Кнопка микрофона и настройки звука, вибрации и прозрачности кнопок
+• Работает офлайн на телефонах, планшетах, складных смартфонах и Android-консолях
+
+ХОТИТЕ БОЛЬШЕ? ПЕРЕХОДИТЕ НА DS DEN
+DS Den — полная версия: разовая покупка, без подписки. Установите её, и все функции откроются и в Lite:
+• Ускорение до 8x и замедление
+• Перемотка назад и мгновенный повтор
+• 20 слотов сохранённых состояний и отмена последней загрузки
+• Читы Action Replay DS
+• Патчи ROM-хаков (.xdelta, .bps, .ups, .ips)
+• Настройки для каждой игры
+• Запись видео со звуком
+• Сглаживание, девять тем кнопок и редактор кнопок
+• Импорт и экспорт сохранений .sav и .dsv
+Сохранения переходят вместе с вами: при первом запуске DS Den перенесёт игры, сохранения и настройки из Lite.
+
+КОНФИДЕНЦИАЛЬНОСТЬ ПРЕЖДЕ ВСЕГО
+Без рекламы, без отслеживания, без аккаунтов. Загрузка обложек необязательна и передаёт только названия игр для поиска изображений.
+
+Полезно знать: игры только для DSi, локальная беспроводная игра по сети и аксессуары для слота GBA не поддерживаются. Крупным 3D-играм нужен современный телефон для полной скорости.
+
+Ещё из семейства Den: эмуляторы без рекламы для других ретро-консолей, все в том же уютном дизайне.
+
+DS Den Lite — свободное ПО по лицензии GNU GPL v3 на открытом ядре melonDS. Исходный код: https://github.com/quillandcell-commits/ds-den
+Не содержит коммерческих игр, BIOS, прошивок и обложек. Играйте только в свои игры. Не связано с Nintendo и не одобрено Nintendo.
+
