@@ -1,0 +1,63 @@
+<en-US>
+Fixes and improvements. Getting DS Den now unlocks everything right away, even in a game that's already open, and moving your games, saves and play time to DS Den is safer than ever.
+</en-US>
+<es-419>
+Correcciones y mejoras. Al conseguir DS Den todo se desbloquea al instante, incluso en un juego ya abierto, y pasar tus juegos, partidas y tiempo de juego a DS Den es más seguro que nunca.
+</es-419>
+<es-US>
+Correcciones y mejoras. Al conseguir DS Den todo se desbloquea al instante, incluso en un juego ya abierto, y pasar tus juegos, partidas y tiempo de juego a DS Den es más seguro que nunca.
+</es-US>
+<es-ES>
+Correcciones y mejoras. Al conseguir DS Den todo se desbloquea al momento, incluso en un juego ya abierto, y pasar tus juegos, partidas y tiempo de juego a DS Den es más seguro que nunca.
+</es-ES>
+<pt-BR>
+Correções e melhorias. Ao obter o DS Den, tudo é desbloqueado na hora, mesmo em um jogo já aberto, e levar seus jogos, saves e tempo de jogo para o DS Den está mais seguro do que nunca.
+</pt-BR>
+<fr-FR>
+Corrections et améliorations. Obtenir DS Den débloque tout immédiatement, même dans un jeu déjà ouvert, et transférer vos jeux, sauvegardes et temps de jeu vers DS Den est plus sûr que jamais.
+</fr-FR>
+<de-DE>
+Fehlerbehebungen und Verbesserungen. Mit DS Den wird sofort alles freigeschaltet, sogar in einem bereits geöffneten Spiel, und der Umzug deiner Spiele, Spielstände und Spielzeit zu DS Den ist sicherer denn je.
+</de-DE>
+<it-IT>
+Correzioni e miglioramenti. Con DS Den tutto si sblocca subito, anche in un gioco già aperto, e spostare giochi, salvataggi e tempo di gioco su DS Den è più sicuro che mai.
+</it-IT>
+<ja-JP>
+修正と改善。DS Denを入手すると、すでに開いているゲームでもすぐにすべてのロックが解除されます。ゲーム、セーブデータ、プレイ時間のDS Denへの移行もこれまで以上に安全になりました。
+</ja-JP>
+<ko-KR>
+수정 및 개선. DS Den을 받으면 이미 열려 있는 게임에서도 바로 모든 기능이 잠금 해제되며, 게임·저장 데이터·플레이 시간을 DS Den으로 옮기는 과정이 그 어느 때보다 안전해졌습니다.
+</ko-KR>
+<id>
+Perbaikan dan peningkatan. Mendapatkan DS Den kini langsung membuka semuanya, bahkan di game yang sedang terbuka, dan memindahkan game, simpanan, serta waktu bermainmu ke DS Den makin aman.
+</id>
+<tr-TR>
+Düzeltmeler ve iyileştirmeler. DS Den'i edinince açık olan bir oyunda bile her şeyin kilidi hemen açılır; oyunlarını, kayıtlarını ve oynama süreni DS Den'e taşımak her zamankinden daha güvenli.
+</tr-TR>
+<pl-PL>
+Poprawki i ulepszenia. Po zdobyciu DS Den wszystko odblokowuje się od razu, nawet w już otwartej grze, a przenoszenie gier, zapisów i czasu gry do DS Den jest bezpieczniejsze niż kiedykolwiek.
+</pl-PL>
+<zh-TW>
+修正與改進。取得 DS Den 後會立即解鎖所有功能，連已開啟的遊戲也一樣；將遊戲、存檔和遊玩時間轉移到 DS Den 也比以往更安全。
+</zh-TW>
+<zh-HK>
+修正同改進。取得 DS Den 之後會即刻解鎖所有功能，連已經開咗嘅遊戲都一樣；將遊戲、存檔同遊玩時間轉去 DS Den 亦比以前更安全。
+</zh-HK>
+<vi>
+Sửa lỗi và cải thiện. Có DS Den là mọi thứ được mở khóa ngay, kể cả trong game đang mở, và việc chuyển game, dữ liệu lưu cùng thời gian chơi sang DS Den an toàn hơn bao giờ hết.
+</vi>
+<th>
+แก้ไขและปรับปรุง เมื่อมี DS Den ทุกอย่างจะปลดล็อกทันที แม้ในเกมที่เปิดอยู่ และการย้ายเกม เซฟ และเวลาเล่นไปยัง DS Den ปลอดภัยกว่าที่เคย
+</th>
+<nl-NL>
+Verbeteringen en oplossingen. Met DS Den wordt alles meteen ontgrendeld, zelfs in een game die al open is, en je games, saves en speeltijd naar DS Den verhuizen is veiliger dan ooit.
+</nl-NL>
+<hi-IN>
+सुधार और बेहतरी। DS Den लेते ही सब कुछ तुरंत अनलॉक हो जाता है, पहले से खुले गेम में भी, और अपने गेम, सेव और खेलने का समय DS Den में ले जाना अब पहले से कहीं ज़्यादा सुरक्षित है।
+</hi-IN>
+<ar>
+إصلاحات وتحسينات. الحصول على DS Den يفتح كل شيء فورًا، حتى في لعبة مفتوحة بالفعل، ونقل ألعابك وحفظاتك ووقت اللعب إلى DS Den أصبح أكثر أمانًا من أي وقت مضى.
+</ar>
+<ru-RU>
+Исправления и улучшения. С DS Den всё открывается сразу, даже в уже запущенной игре, а перенос игр, сохранений и времени игры в DS Den стал надёжнее, чем когда-либо.
+</ru-RU>

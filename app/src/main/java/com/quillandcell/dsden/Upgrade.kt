@@ -66,7 +66,7 @@ object Upgrade {
         box.addView(Ui.text(activity, "Get everything with DS Den", 20f, Ui.TEXT, bold = true))
         box.addView(Ui.text(activity,
             (if (feature != null) "${feature.title} is part of the full DS Den. " else "") +
-                "DS Den Lite plays every game. The full DS Den adds:", 14f, Ui.TEXT_DIM
+                "DS Den Lite plays your Nintendo DS games. The full DS Den adds:", 14f, Ui.TEXT_DIM
         ).apply { setPadding(0, activity.dp(6), 0, activity.dp(10)) })
         for (f in Feature.values()) {
             box.addView(Ui.text(activity, "✓  ${f.title}", 15f, if (f == feature) Ui.ACCENT_2 else Ui.TEXT, bold = f == feature)
@@ -74,7 +74,8 @@ object Upgrade {
         }
         box.addView(Ui.text(activity,
             "One-time purchase on Google Play. No ads, no subscription. Your saves come with you: " +
-                "DS Den brings over your games, saves and settings from Lite the first time you open it.",
+                "DS Den brings over your games, saves and settings from Lite the first time you open it. " +
+                "Games from a game folder may need that folder picked once more in DS Den.",
             13f, Ui.TEXT_DIM
         ).apply { setPadding(0, activity.dp(12), 0, activity.dp(14)) })
 

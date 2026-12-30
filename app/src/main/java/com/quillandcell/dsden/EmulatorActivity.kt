@@ -86,7 +86,9 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (LiteMigration.blockIfBusy(this)) return
-        library = GameLibrary(this)
+        if (!LiteMigration.gameOpened()) { if (!LiteMigration.blockIfBusy(this)) finish(); return }
+        countedOpen = true
+        library = GameLibrary.get(this)
         val found = intent.getStringExtra(EXTRA_GAME_ID)?.let { library.find(it) }
         if (found == null) {
             finish(); return
@@ -169,6 +171,18 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             showFatal("This ROM hack's patch file is missing (this happens after moving to a new phone). " +
                 "In your library, long-press the original game, choose \u201cApply ROM-hack patch\u201d and pick the same " +
                 "patch file: this hack and its save will come back.")
+            return
+        }
+        if (game.isPatched && Upgrade.locked(this)) {
+            // ROM hacks are part of the full DS Den. The hack and its own save stay as they are.
+            AlertDialog.Builder(this)
+                .setTitle("ROM hacks need DS Den")
+                .setMessage("${game.name} is a ROM hack. ROM-hack patches are part of the full DS Den. " +
+                    "This hack and its save are kept: it plays again as soon as DS Den is on this device.")
+                .setCancelable(false)
+                .setPositiveButton("See DS Den") { _, _ -> Upgrade.show(this, Upgrade.Feature.ROM_HACKS) { finish() } }
+                .setNegativeButton("OK") { _, _ -> finish() }
+                .show()
             return
         }
         val fd = library.openRomFd(game)
@@ -307,10 +321,28 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
 
     override fun onResume() {
         super.onResume()
+        if (Edition.isLite && packageWatch == null) {
+            // Installing or removing DS Den while this game is open changes what Lite allows at once.
+            val r = object : android.content.BroadcastReceiver() {
+                override fun onReceive(c: android.content.Context?, i: Intent?) {
+                    if (i?.data?.schemeSpecificPart == Edition.FULL_PACKAGE && !isFinishing && !isDestroyed && ::controls.isInitialized) {
+                        Edition.refresh() // never reuse the answer from before the change
+                        applySettings()
+                    }
+                }
+            }
+            val f = android.content.IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addDataScheme("package")
+            }
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_EXPORTED) else registerReceiver(r, f)
+            packageWatch = r
+        }
         activityResumed = true
         resumedAt = System.currentTimeMillis()
+        Edition.refresh() // DS Den may have been installed or removed while we were away
         applySettings()
-        if (!menuOpen) emu?.setPaused(false)
+        if (!menuOpen) resumeCore()
     }
 
     /** Applies every setting again (after Settings or Game settings changed something). */
@@ -330,6 +362,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         updateSpeedUi()
         applySkin()
         val locked = Upgrade.locked(this)
+        enforceEdition(locked)
         // DS Den Lite shows the fast-forward and rewind buttons with a lock (they open the upgrade sheet).
         controls.showRewind = locked || (prefs.rewind && (emu?.rewindEnabled ?: false))
         controls.lockFastForward = locked
@@ -348,19 +381,72 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         autoSave()
     }
 
+    /** Whether the game was last set up as locked (null before the first check). */
+    private var wasLocked: Boolean? = null
+    private var countedOpen = false
+    private var packageWatch: android.content.BroadcastReceiver? = null
+
+    /**
+     * Makes the running game match the edition right now: in DS Den Lite without DS Den, cheats, rewind,
+     * fast-forward and recording stop; once DS Den is installed they come back. Runs on every resume and when
+     * DS Den is installed or removed while the game is open.
+     */
+    private fun enforceEdition(locked: Boolean) {
+        val thread = emu
+        if (locked) {
+            thread?.rewinding = false
+            if (thread != null && thread.speed != 1f) thread.speed = 1f
+            if (recording != null) stopRecording()
+            if (::speedPanel.isInitialized && speedPanel.visibility == View.VISIBLE) speedPanel.visibility = View.GONE
+        }
+        thread?.rewindEnabled = prefs.rewind // false while locked
+        val before = wasLocked
+        wasLocked = locked
+        if (locked && game.isPatched && thread != null && !hackStopped && !isFinishing) {
+            // A ROM hack can't keep running in DS Den Lite once DS Den is gone. It stays paused for good (every
+            // unpause checks hackStopped) and leaves through the normal exit, which keeps its own save.
+            hackStopped = true
+            thread.setPaused(true)
+            AlertDialog.Builder(this)
+                .setTitle("ROM hacks need DS Den")
+                .setMessage("DS Den was removed, so this ROM hack can't keep running in DS Den Lite. Its save is kept: " +
+                    "it plays again as soon as DS Den is back on this device.")
+                .setCancelable(false)
+                .setPositiveButton("OK") { _, _ -> exitGame() }
+                .show()
+            return
+        }
+        if (before == null || before == locked || thread == null || !loaded) return
+        if (locked) {
+            thread.post { thread.setCheatsNow(emptyList()) }
+            if (menuOpen) closeMenu()
+        } else {
+            reapplyCheats()
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        packageWatch?.let { runCatching { unregisterReceiver(it) } }
+        packageWatch = null
         if (isFinishing) com.quillandcell.dsden.data.ReviewPrompt.recordSession(this, sessionSecs)
         if (Build.VERSION.SDK_INT >= 33) {
             (backCallback as? OnBackInvokedCallback)?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
             backCallback = null
         }
+        val thread = emu
         emu?.shutdown()
         try {
             emu?.join(3000)
         } catch (_: InterruptedException) {
         }
         emu = null
+        // The game counts as open until its emulation thread has really stopped writing.
+        if (countedOpen) {
+            countedOpen = false
+            if (thread != null && thread.isAlive) Thread { runCatching { thread.join() }; LiteMigration.gameClosed() }.start()
+            else LiteMigration.gameClosed()
+        }
     }
 
     private fun recordPlayTime() {
@@ -509,7 +595,15 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
     private fun closeMenu() {
         menuOpen = false
         hideSystemBars()
-        emu?.setPaused(false)
+        resumeCore()
+    }
+
+    /** Set once a ROM hack is stopped because DS Den was removed: nothing may unpause it again. */
+    private var hackStopped = false
+
+    /** Every unpause goes through here. */
+    private fun resumeCore() {
+        if (!hackStopped) emu?.setPaused(false)
     }
 
     private fun confirmReset() {
@@ -573,6 +667,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
             setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(sb: android.widget.SeekBar?, p: Int, fromUser: Boolean) {
                     if (!fromUser) return
+                    if (Upgrade.locked(context)) { speedPanel.visibility = View.GONE; return }
                     val v = speedSteps[p]
                     emu?.speed = v
                     if (v != 1f) prefs.fastForwardSpeed = v
@@ -712,7 +807,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
         if (uri == null) {
             flash(if (isReplay) "Couldn't save the replay" else "Couldn't save the recording")
             // The replay paused the game; don't leave it frozen.
-            if (!menuOpen) emu?.setPaused(false)
+            if (!menuOpen) resumeCore()
             return
         }
         val wasMenu = menuOpen
@@ -844,7 +939,7 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
 
     private fun reapplyCheats(after: (() -> Unit)? = null) {
         val thread = emu ?: return
-        val codes = cheatSnapshot()
+        val codes = if (Upgrade.locked(this)) emptyList() else cheatSnapshot()
         thread.post { applyCheatsNow(thread, codes, after) }
     }
 
@@ -1113,7 +1208,11 @@ class EmulatorActivity : Activity(), EmulatorThread.Listener {
                     AlertDialog.Builder(this)
                         .setTitle("Overwrite slot $slot?")
                         .setMessage("It was saved ${ago(state.lastModified())}.")
-                        .setPositiveButton("Overwrite") { _, _ -> doSave() }
+                        .setPositiveButton("Overwrite") { _, _ ->
+                            // Checked again: DS Den may have been removed while this was open.
+                            if (slot != "1" && Upgrade.locked(this)) Upgrade.show(this, Upgrade.Feature.SAVE_SLOTS) { closeMenu() }
+                            else doSave()
+                        }
                         .setNegativeButton("Cancel") { _, _ -> closeMenu() }
                         .setOnCancelListener { closeMenu() }
                         .show()

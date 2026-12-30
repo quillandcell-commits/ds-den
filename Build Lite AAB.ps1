@@ -18,7 +18,7 @@ $ErrorActionPreference = 'Continue'
 $pw = $null
 $aab = Join-Path $proj 'app\build\outputs\bundle\liteRelease\app-lite-release.aab'
 if ($LASTEXITCODE -eq 0 -and (Test-Path $aab)) {
-  $out = Join-Path $proj 'store\lite\dsdenlite-1.2.3-v9.aab'
+  $out = Join-Path $proj 'store\lite\dsdenlite-1.2.9-v15.aab'
   Copy-Item $aab $out -Force
   Write-Host ""; Write-Host "Done: $out"
   explorer.exe "/select,$out"

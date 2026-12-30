@@ -30,7 +30,7 @@ class HomeActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        library = GameLibrary(this)
+        library = GameLibrary.get(this)
         window.statusBarColor = Ui.BG
         window.navigationBarColor = Ui.BG
         val scroll = ScrollView(this).apply {
@@ -66,12 +66,14 @@ class HomeActivity : Activity() {
         // The demo games go straight into the library on first launch, so there's something
         // to play right away. (If the player removes one later, it stays removed.)
         Thread {
-            val prefs = Prefs(this)
-            if (!prefs.demosAdded) {
-                library.addDemos()
-                prefs.demosAdded = true
-            } else {
-                library.repairDemos()
+            LiteMigration.work {
+                val prefs = Prefs(this)
+                if (!prefs.demosAdded) {
+                    library.addDemos()
+                    prefs.demosAdded = true
+                } else {
+                    library.repairDemos()
+                }
             }
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
@@ -99,7 +101,7 @@ class HomeActivity : Activity() {
         actionGrid()
         recentRow()
         // "Add your games" help until the player has games of their own (demos don't count).
-        if (library.games.all { library.isDemo(it) }) welcomeSection()
+        if (library.snapshot().all { library.isDemo(it) }) welcomeSection()
         demoSection()
         denSection()
         content.addView(Ui.text(this, "${Ui.APP_NAME} doesn't include or download any commercial games. Only play games you own.", 12f, Ui.TEXT_DIM).apply {
@@ -156,7 +158,7 @@ class HomeActivity : Activity() {
     // ---------------------------------------------------------------- continue
 
     private fun continueCard() {
-        val last = library.games.filter { it.lastPlayed > 0 }.maxByOrNull { it.lastPlayed } ?: return
+        val last = library.snapshot().filter { it.lastPlayed > 0 }.maxByOrNull { it.lastPlayed } ?: return
         sectionTitle("Continue playing")
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -213,7 +215,7 @@ class HomeActivity : Activity() {
     // ---------------------------------------------------------------- actions
 
     private fun actionGrid() {
-        val count = library.games.size
+        val count = library.snapshot().size
         val tiles = listOf(
             Tile("🎮", "My library", if (count == 1) "1 game" else "$count games", Ui.ACCENT) {
                 openLibrary(null)
@@ -224,11 +226,11 @@ class HomeActivity : Activity() {
             Tile("🎬", "Recordings", "Videos & replays", Color.parseColor("#C98BDB")) {
                 startActivity(Intent(this, RecordingsActivity::class.java))
             },
-            Tile("🧩", "ROM hacks", if (Upgrade.locked(this)) "${Upgrade.LOCK} Full DS Den" else library.games.count { it.isPatched }.let { if (it == 0) "Apply a patch" else "$it patched" }, Color.parseColor("#F08A5D")) {
+            Tile("🧩", "ROM hacks", if (Upgrade.locked(this)) "${Upgrade.LOCK} Full DS Den" else library.snapshot().count { it.isPatched }.let { if (it == 0) "Apply a patch" else "$it patched" }, Color.parseColor("#F08A5D")) {
                 if (Upgrade.locked(this)) Upgrade.show(this, Upgrade.Feature.ROM_HACKS)
                 else {
                     openLibrary(null)
-                    if (library.games.none { it.isPatched }) Toast.makeText(
+                    if (library.snapshot().none { it.isPatched }) Toast.makeText(
                         this, "Long-press any game in your library and choose “Apply ROM-hack patch”.", Toast.LENGTH_LONG
                     ).show()
                 }
@@ -276,7 +278,7 @@ class HomeActivity : Activity() {
     // ---------------------------------------------------------------- recently played
 
     private fun recentRow() {
-        val recent = library.games.filter { it.lastPlayed > 0 }.sortedByDescending { it.lastPlayed }.drop(1).take(10)
+        val recent = library.snapshot().filter { it.lastPlayed > 0 }.sortedByDescending { it.lastPlayed }.drop(1).take(10)
         if (recent.isEmpty()) return
         sectionTitle("Recently played")
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -380,7 +382,7 @@ class HomeActivity : Activity() {
 
     private fun playDemo(d: com.quillandcell.dsden.data.Demo) {
         Thread {
-            val g = library.addDemo(d)
+            val g = LiteMigration.work { library.addDemo(d) }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (g == null) Toast.makeText(this, "Couldn't add ${d.name}", Toast.LENGTH_SHORT).show()

@@ -15,8 +15,10 @@ class Prefs(context: Context, val gameId: String? = null) {
     private val sp: SharedPreferences =
         context.getSharedPreferences("dsden_settings", Context.MODE_PRIVATE)
 
-    /** DS Den Lite without the unlock: locked features keep their default values. */
-    private val locked = Edition.isLocked(context)
+    private val appContext = context.applicationContext
+
+    /** DS Den Lite without the unlock: locked features keep their default values. Read fresh each time. */
+    private val locked: Boolean get() = Edition.isLocked(appContext)
 
     companion object {
         const val K_ORIENTATION = "orientation"

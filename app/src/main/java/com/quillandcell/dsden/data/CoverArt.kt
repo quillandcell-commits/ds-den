@@ -335,7 +335,7 @@ object CoverArt {
     /** CRC32 of the whole game file, to tell editions apart. Patched games use the original. */
     private fun romCrc(ctx: Context, g: Game): String? {
         try {
-            val fd = GameLibrary(ctx).openRomFd(g) ?: return null
+            val fd = GameLibrary.get(ctx).openRomFd(g) ?: return null
             android.os.ParcelFileDescriptor.AutoCloseInputStream(android.os.ParcelFileDescriptor.adoptFd(fd)).use { input ->
                 val c = CRC32()
                 val buf = ByteArray(1 shl 16)

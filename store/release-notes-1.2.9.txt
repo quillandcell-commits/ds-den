@@ -1,0 +1,63 @@
+<en-US>
+Moving from DS Den Lite is now even safer: if it's interrupted, DS Den cleans up completely before you play, play time is never counted twice, and saves only join a game when it's the very same game file.
+</en-US>
+<es-419>
+Pasar desde DS Den Lite ahora es aún más seguro: si se interrumpe, DS Den lo limpia todo antes de que juegues, el tiempo de juego nunca se cuenta dos veces y las partidas solo se unen a un juego cuando es exactamente el mismo archivo.
+</es-419>
+<es-US>
+Pasar desde DS Den Lite ahora es aún más seguro: si se interrumpe, DS Den lo limpia todo antes de que juegues, el tiempo de juego nunca se cuenta dos veces y las partidas solo se unen a un juego cuando es exactamente el mismo archivo.
+</es-US>
+<es-ES>
+Pasar desde DS Den Lite ahora es aún más seguro: si se interrumpe, DS Den lo deja todo limpio antes de que juegues, el tiempo de juego nunca se cuenta dos veces y las partidas solo se unen a un juego cuando es exactamente el mismo archivo.
+</es-ES>
+<pt-BR>
+Migrar do DS Den Lite ficou ainda mais seguro: se for interrompido, o DS Den limpa tudo antes de você jogar, o tempo de jogo nunca é contado duas vezes e os saves só se juntam a um jogo quando é exatamente o mesmo arquivo.
+</pt-BR>
+<fr-FR>
+Passer de DS Den Lite est encore plus sûr : en cas d'interruption, DS Den remet tout en ordre avant que vous jouiez, le temps de jeu n'est jamais compté deux fois et les sauvegardes ne rejoignent un jeu que s'il s'agit exactement du même fichier.
+</fr-FR>
+<de-DE>
+Der Umzug von DS Den Lite ist jetzt noch sicherer: Wird er unterbrochen, räumt DS Den alles auf, bevor du spielst, Spielzeit wird nie doppelt gezählt, und Spielstände kommen nur zu einem Spiel, wenn es genau dieselbe Spieldatei ist.
+</de-DE>
+<it-IT>
+Passare da DS Den Lite è ora ancora più sicuro: se si interrompe, DS Den sistema tutto prima che tu giochi, il tempo di gioco non viene mai contato due volte e i salvataggi si uniscono a un gioco solo se è esattamente lo stesso file.
+</it-IT>
+<ja-JP>
+DS Den Liteからの移行がさらに安全になりました。中断された場合はプレイ前にDS Denがきれいに元に戻し、プレイ時間が二重に数えられることはなく、セーブデータはまったく同じゲームファイルの場合にのみ統合されます。
+</ja-JP>
+<ko-KR>
+DS Den Lite에서 옮겨오기가 더욱 안전해졌습니다. 중간에 끊기면 플레이하기 전에 DS Den이 깔끔하게 정리하고, 플레이 시간은 두 번 계산되지 않으며, 저장 데이터는 완전히 같은 게임 파일일 때만 합쳐집니다.
+</ko-KR>
+<id>
+Pindah dari DS Den Lite kini makin aman: jika terputus, DS Den membereskan semuanya sebelum kamu bermain, waktu bermain tidak pernah dihitung dua kali, dan simpanan hanya digabung ke game yang file-nya benar-benar sama.
+</id>
+<tr-TR>
+DS Den Lite'tan geçiş artık daha da güvenli: Yarıda kesilirse DS Den sen oynamadan önce her şeyi temizler, oynama süresi asla iki kez sayılmaz ve kayıtlar yalnızca tamamen aynı oyun dosyasıysa birleştirilir.
+</tr-TR>
+<pl-PL>
+Przejście z DS Den Lite jest teraz jeszcze bezpieczniejsze: jeśli zostanie przerwane, DS Den wszystko porządkuje, zanim zagrasz, czas gry nigdy nie jest liczony podwójnie, a zapisy trafiają do gry tylko wtedy, gdy to dokładnie ten sam plik.
+</pl-PL>
+<zh-TW>
+從 DS Den Lite 轉移現在更安全了：若中途被打斷，DS Den 會在你遊玩前完整清理；遊玩時間絕不重複計算；只有完全相同的遊戲檔案才會合併存檔。
+</zh-TW>
+<zh-HK>
+由 DS Den Lite 轉移而家更安全：如果中途被打斷，DS Den 會喺你玩之前清理妥當；遊玩時間唔會重複計；只有完全相同嘅遊戲檔案先會合併存檔。
+</zh-HK>
+<vi>
+Chuyển từ DS Den Lite giờ còn an toàn hơn: nếu bị gián đoạn, DS Den dọn dẹp hoàn toàn trước khi bạn chơi, thời gian chơi không bao giờ bị tính hai lần và dữ liệu lưu chỉ gộp vào game khi đó đúng là cùng một tệp game.
+</vi>
+<th>
+การย้ายจาก DS Den Lite ปลอดภัยยิ่งขึ้น: หากถูกขัดจังหวะ DS Den จะเก็บกวาดทุกอย่างก่อนคุณเล่น เวลาเล่นจะไม่ถูกนับซ้ำ และเซฟจะรวมเข้ากับเกมก็ต่อเมื่อเป็นไฟล์เกมเดียวกันจริงๆ เท่านั้น
+</th>
+<nl-NL>
+Overstappen van DS Den Lite is nu nog veiliger: als het wordt onderbroken, ruimt DS Den alles op voordat je speelt, speeltijd wordt nooit dubbel geteld en saves komen alleen bij een game als het precies hetzelfde gamebestand is.
+</nl-NL>
+<hi-IN>
+DS Den Lite से आना अब और भी सुरक्षित है: बीच में रुकने पर DS Den आपके खेलने से पहले सब कुछ ठीक कर देता है, खेलने का समय कभी दो बार नहीं गिना जाता, और सेव केवल तभी जुड़ते हैं जब गेम फ़ाइल बिल्कुल वही हो।
+</hi-IN>
+<ar>
+أصبح الانتقال من DS Den Lite أكثر أمانًا: إذا انقطع، يرتّب DS Den كل شيء قبل أن تلعب، ولا يُحسب وقت اللعب مرتين أبدًا، ولا تُضمّ الحفظات إلى لعبة إلا إذا كانت ملف اللعبة نفسه تمامًا.
+</ar>
+<ru-RU>
+Переход с DS Den Lite стал ещё надёжнее: если он прервётся, DS Den всё приведёт в порядок до начала игры, время игры никогда не учитывается дважды, а сохранения объединяются с игрой, только если это тот же самый файл игры.
+</ru-RU>

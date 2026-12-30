@@ -42,8 +42,24 @@ object Edition {
     /** Name shown in the app ("DS Den" or "DS Den Lite"). */
     val appName: String get() = if (isLite) "DS Den Lite" else "DS Den"
 
-    /** True when this is Lite and DS Den isn't installed: power features show the upgrade sheet. */
-    fun isLocked(context: Context): Boolean = isLite && !isFullInstalled(context)
+    @Volatile private var lockedAt = 0L
+    @Volatile private var lockedValue = true
+
+    /**
+     * True when this is Lite and DS Den isn't installed: power features show the upgrade sheet.
+     * Checked fresh at most once a second, so installing or removing DS Den takes effect right away.
+     */
+    /** Forgets the remembered answer: the next check looks again (DS Den was just installed or removed). */
+    fun refresh() { lockedAt = 0L }
+
+    fun isLocked(context: Context): Boolean {
+        if (!isLite) return false
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lockedAt != 0L && now - lockedAt < 1000) return lockedValue
+        val v = !isFullInstalled(context)
+        lockedValue = v; lockedAt = now
+        return v
+    }
 
     /** The genuine paid DS Den is on this device. */
     fun isFullInstalled(context: Context): Boolean = isGenuine(context, FULL_PACKAGE, FULL_CERTS)
@@ -57,27 +73,31 @@ object Edition {
      */
     fun isGenuine(context: Context, pkg: String, pinned: Set<String>): Boolean {
         val pm = context.packageManager
-        val theirs = try { certHashes(pm, pkg) } catch (_: PackageManager.NameNotFoundException) { return false }
-        if (theirs.isEmpty()) return false
-        if (theirs.any { it in pinned }) return true
-        val mine = try { certHashes(pm, context.packageName) } catch (_: Exception) { emptySet() }
-        return theirs.any { it in mine }
+        val theirs = try { signers(pm, pkg) } catch (_: Exception) { null } ?: return false
+        if (theirs.certs.isEmpty()) return false
+        // Several signers: every one of them must be ours. One signer: it, or one in its verified rotation history.
+        val pinnedOk = if (theirs.multiple) theirs.certs.all { it in pinned } else theirs.certs.any { it in pinned }
+        if (pinnedOk) return true
+        // Test builds only: both editions signed with the same debug key.
+        if (!BuildConfig.DEBUG) return false
+        val mine = try { signers(pm, context.packageName) } catch (_: Exception) { null } ?: return false
+        return !theirs.multiple && !mine.multiple && theirs.certs.any { it in mine.certs }
     }
 
-    /** Verified signing certificates of [pkg], including past ones from key rotation. */
-    private fun certHashes(pm: PackageManager, pkg: String): Set<String> {
-        val sigs = if (Build.VERSION.SDK_INT >= 28) {
-            val info = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo
-            when {
-                info == null -> emptyArray()
-                info.hasMultipleSigners() -> info.apkContentsSigners
-                else -> info.signingCertificateHistory
-            }
+    private class Signers(val certs: Set<String>, val multiple: Boolean)
+
+    /** Verified signing certificates of [pkg]: all current signers if it has several, else its signer and rotation history. */
+    private fun signers(pm: PackageManager, pkg: String): Signers? {
+        val (sigs, multiple) = if (Build.VERSION.SDK_INT >= 28) {
+            val info = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo ?: return null
+            if (info.hasMultipleSigners()) (info.apkContentsSigners ?: return null) to true
+            else (info.signingCertificateHistory ?: return null) to false
         } else {
             @Suppress("DEPRECATION")
-            pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES).signatures
-        } ?: emptyArray()
+            val s = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES).signatures ?: return null
+            s to (s.size > 1)
+        }
         val md = MessageDigest.getInstance("SHA-256")
-        return sigs.map { s -> md.digest(s.toByteArray()).joinToString("") { "%02x".format(it) } }.toSet()
+        return Signers(sigs.map { s -> md.digest(s.toByteArray()).joinToString("") { "%02x".format(it) } }.toSet(), multiple)
     }
 }

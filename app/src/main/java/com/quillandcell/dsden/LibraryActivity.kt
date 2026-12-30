@@ -60,7 +60,7 @@ class LibraryActivity : Activity() {
     private lateinit var searchBox: EditText
     private lateinit var sortButton: TextView
     private val adapter = GameAdapter()
-    private val io = Executors.newSingleThreadExecutor()
+    private val io = LiteMigration.TrackedExecutor(Executors.newSingleThreadExecutor())
     private var visible: List<Game> = emptyList()
     private var pendingGameId: String? = null
     private lateinit var tabsScroll: HorizontalScrollView
@@ -76,7 +76,7 @@ class LibraryActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (LiteMigration.blockIfBusy(this)) return
-        library = GameLibrary(this)
+        library = GameLibrary.get(this)
         prefs = Prefs(this)
         pendingGameId = savedInstanceState?.getString("pendingGameId")
         window.statusBarColor = Ui.BG
@@ -690,12 +690,16 @@ class LibraryActivity : Activity() {
         scanning = true
         subtitleView.text = "Checking your game folders…"
         io.execute {
-            var added = 0; var rar5 = 0; var dsi = 0
+            var added = 0; var rar5 = 0; var dsi = 0; var retry = 0
+            var saveFailed = false
             val unreadable = ArrayList<String>()
             for (f in folders) {
                 try {
+                    // Each folder's new games are saved into the index before its files count as seen.
                     val r = library.scanFolder(Uri.parse(f))
-                    added += r.added; rar5 += r.needsExtracting; dsi += r.dsiOnly
+                    added += r.added; rar5 += r.needsExtracting; dsi += r.dsiOnly; retry += r.retry
+                } catch (e: GameLibrary.LibrarySaveException) {
+                    saveFailed = true
                 } catch (e: Exception) {
                     unreadable.add(folderLabel(f))
                 }
@@ -704,17 +708,22 @@ class LibraryActivity : Activity() {
                 scanning = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 subtitleView.text = "Your games and ROM hacks"
-                if (added > 0) library.save()
                 refresh()
                 if (added > 0) requestCovers(force = false)
-                if (unreadable.isNotEmpty()) {
+                if (saveFailed) {
+                    Toast.makeText(this, "Couldn't save your library. Free up some storage space, then tap Scan now.", Toast.LENGTH_LONG).show()
+                } else if (unreadable.isNotEmpty()) {
                     Toast.makeText(this, "Couldn't read ${unreadable.joinToString()}. Remove it and add it again from the 📂 button.", Toast.LENGTH_LONG).show()
                 }
                 if (rar5 > 0) Toast.makeText(this, rar5Message(rar5), Toast.LENGTH_LONG).show()
                 if (dsi > 0) Toast.makeText(this, dsiMessage(dsi), Toast.LENGTH_LONG).show()
-                if (added > 0) {
+                if (retry > 0 && !saveFailed) Toast.makeText(this,
+                    "Couldn't copy $retry game file${if (retry > 1) "s" else ""} (storage may be full). Free up some space, then tap Scan now.",
+                    Toast.LENGTH_LONG).show()
+                if (saveFailed) Unit
+                else if (added > 0) {
                     Toast.makeText(this, "Added $added new game${if (added > 1) "s" else ""} from your folders", Toast.LENGTH_LONG).show()
-                } else if (force && unreadable.isEmpty()) {
+                } else if (force && unreadable.isEmpty() && retry == 0) {
                     Toast.makeText(this, "No new games found", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -785,7 +794,11 @@ class LibraryActivity : Activity() {
                 val uri = data.data ?: return
                 // Copying files can take a moment, so it runs off the main thread.
                 io.execute {
-                    val result = runCatching { library.addPatchedGame(base, uri) }
+                    val result = runCatching {
+                        // Checked again here: DS Den may have been removed while the file picker was open.
+                        if (Upgrade.locked(this)) throw IllegalStateException("ROM-hack patches are part of the full DS Den.")
+                        library.addPatchedGame(base, uri)
+                    }
                     runOnUiThread {
                         if (isFinishing || isDestroyed) return@runOnUiThread
                         result.onSuccess { g ->
@@ -806,7 +819,10 @@ class LibraryActivity : Activity() {
                 val g = pendingGameId?.let { library.find(it) } ?: return
                 val uri = data.data ?: return
                 io.execute {
-                    val result = runCatching { library.importSave(g, uri) }
+                    val result = runCatching {
+                        if (Upgrade.locked(this)) throw IllegalStateException("That file can't be imported: importing saves is part of the full DS Den.")
+                        library.importSave(g, uri)
+                    }
                     runOnUiThread {
                         if (isFinishing || isDestroyed) return@runOnUiThread
                         if (result.isSuccess) {
@@ -837,10 +853,12 @@ class LibraryActivity : Activity() {
                 val g = pendingGameId?.let { library.find(it) } ?: return
                 val uri = data.data ?: return
                 io.execute {
-                    val ok = runCatching { library.exportSave(g, uri) }.isSuccess
+                    // Checked again here: DS Den may have been removed while the file picker was open.
+                    val nowLocked = Upgrade.locked(this)
+                    val ok = !nowLocked && runCatching { library.exportSave(g, uri) }.isSuccess
                     runOnUiThread {
                         if (isFinishing || isDestroyed) return@runOnUiThread
-                        Toast.makeText(this, if (ok) "Save exported" else "Couldn't export the save.",
+                        Toast.makeText(this, if (ok) "Save exported" else if (nowLocked) "Exporting saves is part of the full DS Den." else "Couldn't export the save.",
                             if (ok) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
                     }
                 }
@@ -858,25 +876,30 @@ class LibraryActivity : Activity() {
         val inFolder = synchronized(library.games) { library.games.filter { it.romUri?.startsWith(prefix) == true } }
         fun drop(alsoGames: Boolean) {
             prefs.romFolders = prefs.romFolders - folder
-            // Folder scans skip files they've seen before (so a game you removed doesn't keep
-            // coming back). Removing the folder starts fresh: adding it again finds every game.
-            library.resetScanMemory()
-            if (alsoGames || inFolder.isEmpty()) {
-                inFolder.forEach { library.remove(it) }
-                try {
-                    contentResolver.releasePersistableUriPermission(Uri.parse(folder), Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                } catch (_: Exception) {
+            // Folder scans skip files they've seen before (so a game you removed doesn't keep coming back). Removing
+            // the folder starts fresh: adding it again finds every game. This waits for a scan that's still running
+            // (so it can't add games from the folder afterwards), on the background thread, never the screen's.
+            io.execute {
+                val count = library.removeFolder(folder, alsoGames)
+                runOnUiThread {
+                    if (alsoGames || count == 0) {
+                        try {
+                            contentResolver.releasePersistableUriPermission(Uri.parse(folder), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        } catch (_: Exception) {
+                        }
+                    }
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    thumbCache.evictAll()
+                    refresh()
+                    Toast.makeText(this,
+                        when {
+                            count == 0 -> "Folder removed"
+                            alsoGames -> "Folder and its $count game${if (count == 1) "" else "s"} removed"
+                            else -> "Folder removed. Its games stay in your library and keep working."
+                        }, Toast.LENGTH_LONG).show()
+                    showFolderDialog()
                 }
             }
-            thumbCache.evictAll()
-            refresh()
-            Toast.makeText(this,
-                when {
-                    inFolder.isEmpty() -> "Folder removed"
-                    alsoGames -> "Folder and its ${inFolder.size} game${if (inFolder.size == 1) "" else "s"} removed"
-                    else -> "Folder removed. Its games stay in your library and keep working."
-                }, Toast.LENGTH_LONG).show()
-            showFolderDialog()
         }
         if (inFolder.isEmpty()) { drop(false); return }
         AlertDialog.Builder(this)
@@ -898,16 +921,22 @@ class LibraryActivity : Activity() {
         scanning = true // keeps onResume from reloading the list mid-import
         io.execute {
             val result = library.importUris(uris)
+            val saved = library.commitPending() // inside the tracked job, merged into the index on disk
             runOnUiThread {
                 scanning = false
-                library.save()
                 if (!isFinishing && !isDestroyed && progress.isShowing) progress.dismiss()
                 refresh()
+                if (!saved) {
+                    // Kept as pending: the next add or scan saves them once there's room.
+                    Toast.makeText(this, "Couldn't save your library. Free up some storage space, then try again.", Toast.LENGTH_LONG).show()
+                    return@runOnUiThread
+                }
                 if (result.added > 0) { requestCovers(force = false); maybeAskAboutCovers() }
                 val parts = mutableListOf<String>()
                 if (result.added > 0) parts.add("Added ${result.added} game${if (result.added > 1) "s" else ""}")
                 if (result.duplicates > 0) parts.add("${result.duplicates} already in your library")
                 if (result.failed > 0) parts.add("${result.failed} not a supported game file")
+                if (result.retry > 0) parts.add("${result.retry} couldn't be copied (storage may be full): free up some space and add ${if (result.retry > 1) "them" else "it"} again")
                 if (result.patchesSkipped > 0) parts.add("patch files go on a game: long-press it → Apply ROM-hack patch")
                 if (result.needsExtracting > 0) parts.add(rar5Message(result.needsExtracting))
                 if (result.dsiOnly > 0) parts.add(dsiMessage(result.dsiOnly))

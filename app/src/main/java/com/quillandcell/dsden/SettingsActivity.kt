@@ -146,7 +146,7 @@ class SettingsActivity : Activity() {
             prefs.coverDownloads = it
             prefs.coverPromptShown = true
             if (it) com.quillandcell.dsden.data.CoverArt.update(this,
-                com.quillandcell.dsden.data.GameLibrary(this).games.toList(), force = false)
+                com.quillandcell.dsden.data.GameLibrary.get(this).snapshot(), force = false)
         }
         row("Clear cover cache", coverCacheLabel()) {
             AlertDialog.Builder(this)
@@ -176,11 +176,10 @@ class SettingsActivity : Activity() {
         row("${Ui.APP_NAME} $version", "No commercial games are included. Only play games you own.") {}
         row("Add the demo games", "Berry Basket and Firefly Garden: two small free games made for ${Ui.APP_NAME}") {
             Thread {
-                val lib = com.quillandcell.dsden.data.GameLibrary(this)
-                val n = lib.addDemos()
+                val n = LiteMigration.work { com.quillandcell.dsden.data.GameLibrary.get(this).addDemos() } ?: -1
                 runOnUiThread {
                     android.widget.Toast.makeText(this,
-                        if (n > 0) "Added $n demo game${if (n == 1) "" else "s"} to your library" else "The demo games are already in your library",
+                        if (n < 0) "DS Den is busy right now. Try again in a moment." else if (n > 0) "Added $n demo game${if (n == 1) "" else "s"} to your library" else "The demo games are already in your library",
                         android.widget.Toast.LENGTH_SHORT).show()
                 }
             }.start()

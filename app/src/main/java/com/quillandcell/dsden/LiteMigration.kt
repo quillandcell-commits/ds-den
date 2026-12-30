@@ -19,6 +19,9 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.FilterOutputStream
 import java.io.OutputStream
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -52,7 +55,9 @@ class MigrationProvider : ContentProvider() {
         if (callingPackage != Edition.FULL_PACKAGE || !Edition.isFullInstalled(ctx)) {
             throw SecurityException("Only DS Den can read this")
         }
-        val pipe = ParcelFileDescriptor.createReliablePipe()
+        // One export at a time: a second request waits for DS Den to ask again.
+        if (!LiteMigration.exporting.compareAndSet(false, true)) throw SecurityException("Busy")
+        val pipe = try { ParcelFileDescriptor.createReliablePipe() } catch (e: Exception) { LiteMigration.exporting.set(false); throw e }
         Thread {
             val out = pipe[1]
             try {
@@ -65,6 +70,8 @@ class MigrationProvider : ContentProvider() {
                 // The descriptor is still open here, so DS Den is told the export failed
                 // instead of reading a cut-off file as if it were complete.
                 runCatching { out.closeWithError(e.message ?: "Export failed") }
+            } finally {
+                LiteMigration.exporting.set(false)
             }
         }.start()
         return pipe[0]
@@ -95,6 +102,12 @@ object LiteMigration {
     private const val MAX_SMALL = 1L * 1024 * 1024     // manifest and settings
     private const val MAX_INDEX = 32L * 1024 * 1024    // library.json
     private const val MAX_PLAY_SECONDS = 100L * 365 * 24 * 3600 // sanity cap on imported play time
+    private const val MAX_ENTRY = 1L shl 30                 // any one file (a DS game is at most 512 MB)
+    private const val MAX_TAIL = 64L * 1024 * 1024         // the zip's directory after the last entry
+    private const val LEDGER = "lite-import-ledger.json"    // play time already brought over, per Lite game
+
+    /** Lite: an export is being written (one at a time). */
+    internal val exporting = AtomicBoolean(false)
 
     /** Settings that mean the same on any device. Anything else stays where it is. */
     private val PORTABLE_PREFS = setOf(
@@ -116,7 +129,8 @@ object LiteMigration {
     fun writeExport(ctx: Context, out: OutputStream) {
         val prefs = Prefs(ctx)
         val folders = prefs.romFolders.map { Uri.parse(it) }
-        val library = GameLibrary(ctx).apply { load() }
+        // One snapshot of Lite's library is both the index that's sent and the list of files carried with it.
+        val games = GameLibrary.get(ctx).apply { load() }.snapshot()
         val carried = JSONArray()
         val skipped = JSONArray()
         var count = 0
@@ -128,7 +142,9 @@ object LiteMigration {
         fun put(name: String, f: File) {
             zip.putNextEntry(ZipEntry(name)); f.inputStream().use { it.copyTo(zip) }; zip.closeEntry(); count++
         }
-        File(ctx.filesDir, "library.json").takeIf { it.isFile }?.let { put("files/library.json", it) }
+        zip.putNextEntry(ZipEntry("files/library.json"))
+        zip.write(JSONArray().apply { games.forEach { put(it.toJson()) } }.toString().toByteArray())
+        zip.closeEntry(); count++
         for (dir in DIRS) {
             File(ctx.filesDir, dir).listFiles()?.filter { it.isFile && stableName(dir, it.name) }?.forEach { put("files/$dir/${it.name}", it) }
         }
@@ -142,7 +158,7 @@ object LiteMigration {
         }
         zip.putNextEntry(ZipEntry(PREFS_ENTRY)); zip.write(p.toString().toByteArray()); zip.closeEntry(); count++
         // Games picked one by one can't be reopened by DS Den, so their files come along.
-        for (g in library.games) {
+        for (g in games) {
             val uri = g.romUri?.let { Uri.parse(it) } ?: continue
             if (g.isPatched || folders.any { underTree(uri, it) }) continue
             val ok = runCatching {
@@ -181,8 +197,105 @@ object LiteMigration {
     @Volatile var busy = false
         private set
 
-    /** Set when an interrupted import couldn't be undone at startup. */
+    /** True while an interrupted import is being undone at startup (on a worker thread). */
+    @Volatile var recovering = false
+        private set
+
+    /** Set when an interrupted import couldn't be undone: DS Den stays in recovery-only mode. */
     @Volatile private var recoveryFailed = false
+
+    /** Nothing may write games, saves, the library or settings: an import or a recovery is running or unfinished. */
+    val writesBlocked: Boolean get() = busy || recovering || recoveryFailed
+
+    /** Every write of the library index happens inside this lock, and the import holds it from reading to committing. */
+    val LOCK = Any()
+
+    /** Guards [jobs], [games] and the start of an import, so one can never begin while the other runs. */
+    private val gate = Any()
+    private var jobs = 0
+    private var games = 0
+
+    /**
+     * Runs a background job that may write games or the library (a folder scan, adding games), including the
+     * library save at its end. It doesn't start while writes are blocked (null), and an import can't start while
+     * any job runs.
+     */
+    fun <T> work(block: () -> T): T? {
+        synchronized(gate) { if (writesBlocked) return null; jobs++ }
+        try {
+            return block()
+        } finally {
+            synchronized(gate) { jobs-- }
+        }
+    }
+
+    /**
+     * An executor whose jobs count from the moment they're queued (not when they start), so an import can't begin
+     * between queueing and running and leave a screen waiting for a job that never runs.
+     */
+    class TrackedExecutor(private val inner: ExecutorService) : java.util.concurrent.Executor {
+        override fun execute(command: Runnable) {
+            if (!reserve()) return // only while a move or recovery runs; DS Den restarts or stays closed afterwards
+            try {
+                inner.execute { try { command.run() } finally { release() } }
+            } catch (e: java.util.concurrent.RejectedExecutionException) {
+                release()
+            }
+        }
+        fun shutdown() = inner.shutdown()
+    }
+
+    private fun reserve(): Boolean = synchronized(gate) { if (writesBlocked) false else { jobs++; true } }
+    private fun release() { synchronized(gate) { jobs-- } }
+
+    /** A game screen opens (it writes saves while it lives). False while writes are blocked: the screen must close. */
+    fun gameOpened(): Boolean = synchronized(gate) { if (writesBlocked) false else { games++; true } }
+
+    /** Called only after the game's emulation thread has stopped writing. */
+    fun gameClosed() { synchronized(gate) { games-- } }
+
+    /** Starts an import only if no game is open and no library job runs; nothing new can start after this. */
+    private fun tryBegin(): Boolean = synchronized(gate) {
+        if (writesBlocked || jobs > 0 || games > 0) false else { busy = true; true }
+    }
+
+    // ---- a watchdog for reading from Lite: only while nothing in DS Den has been touched yet ----
+    private val phaseLock = Any()
+    @Volatile private var readingPhase = false
+    @Volatile private var progressAt = 0L
+    private fun tick() { progressAt = android.os.SystemClock.elapsedRealtime() }
+    private const val STALL_MS = 90_000L
+
+    /** Ends the read phase. After this the import only works on local files, and the watchdog never interrupts it. */
+    private fun endReading() { synchronized(phaseLock) { readingPhase = false } }
+
+    private fun startWatchdog(app: Context) {
+        tick()
+        Thread {
+            while (busy) {
+                Thread.sleep(5_000)
+                synchronized(phaseLock) {
+                    if (busy && readingPhase && android.os.SystemClock.elapsedRealtime() - progressAt > STALL_MS) {
+                        // Lite (or a game folder) stopped answering while DS Den only read and staged files:
+                        // nothing of DS Den's was changed, so restarting (which ends the stuck read) is safe.
+                        state(app).edit().putBoolean("asked", true).putString("failMessage",
+                            "DS Den Lite stopped responding, so nothing was brought over and nothing in DS Den was changed. " +
+                                "Open DS Den Lite once, then try again from Settings.").commit()
+                        restart(app)
+                    }
+                }
+            }
+        }.start()
+    }
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    private fun restart(app: Context) {
+        val i = app.packageManager.getLaunchIntentForPackage(app.packageName)!!
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        runCatching { app.startActivity(i) }
+        Runtime.getRuntime().exit(0)
+    }
 
     /**
      * Called by [DsDenApp] before any screen loads the library: undoes an import that was killed
@@ -191,15 +304,70 @@ object LiteMigration {
      */
     fun recoverAtStartup(ctx: Context) {
         if (Edition.isLite) return
-        runCatching { File(ctx.cacheDir, "lite-import").deleteRecursively() }
-        if (!journalFile(ctx).exists()) return
-        recoveryFailed = runCatching { rollback(ctx) }.isFailure
+        val app = ctx.applicationContext
+        if (!journalFile(app).exists() && !setAsideMarker(app).exists()) {
+            Thread { runCatching { File(app.cacheDir, "lite-import").deleteRecursively() } }.start()
+            return
+        }
+        // Undone on a worker thread, never on the launch screen; until it finishes nothing can play or write.
+        recovering = true
+        Thread {
+            val ok = runCatching {
+                File(app.cacheDir, "lite-import").deleteRecursively()
+                synchronized(LOCK) {} // a library save already under way finishes; later ones see the block and skip
+                // A set-aside that was interrupted is finished, never replayed.
+                if (setAsideMarker(app).exists()) setAside(app) else rollback(app)
+            }.onFailure { Log.w("DsDenLite", "Recovery failed", it) }.isSuccess
+            if (ok) {
+                // Screens may already have read settings or the library while this ran: start fresh.
+                state(app).edit().remove("recoveryFailures").commit()
+                restart(app)
+            } else {
+                state(app).edit().putInt("recoveryFailures", state(app).getInt("recoveryFailures", 0) + 1).commit()
+                recoveryFailed = true
+                recovering = false
+            }
+        }.start()
+    }
+
+    /**
+     * After repeated failures, the player can keep everything exactly as it is now: the unfinished move's
+     * journal and backups are moved aside (kept, never replayed), so nothing can undo later play.
+     */
+    private fun setAsideMarker(app: Context) = File(app.filesDir, ".lite-import-set-aside")
+
+    /**
+     * The marker names the folder and is written before anything moves. While it exists, startup finishes the
+     * set-aside instead of replaying the journal, so the journal and backups can't end up apart.
+     */
+    private fun setAside(app: Context) {
+        val marker = setAsideMarker(app)
+        val q = marker.takeIf { it.exists() }?.readText()?.trim()?.let { File(it) }
+            ?.takeIf { it.parentFile?.canonicalPath == app.filesDir.canonicalPath && it.name.startsWith(".lite-import-set-aside-") }
+            ?: File(app.filesDir, ".lite-import-set-aside-${System.currentTimeMillis()}").also { dir ->
+                val tmpMarker = File(app.filesDir, ".lite-import-set-aside.tmp")
+                FileOutputStream(tmpMarker).use { it.write(dir.path.toByteArray()); it.fd.sync() }
+                if (!tmpMarker.renameTo(marker)) throw IllegalStateException("Couldn't set aside")
+                syncDir(app.filesDir) // the marker is on disk before anything moves
+            }
+        if (!q.exists() && !q.mkdirs()) throw IllegalStateException("Couldn't set aside")
+        val bd = backupDir(app)
+        val movedBackup = File(q, "backup")
+        if (bd.exists() && !bd.renameTo(movedBackup)) throw IllegalStateException("Couldn't set aside")
+        // If this stops part-way, the marker makes the next start finish it (both renames are skipped once done).
+        val jf = journalFile(app)
+        if (jf.exists() && !jf.renameTo(File(q, "journal"))) throw IllegalStateException("Couldn't set aside")
+        syncDir(q); syncDir(app.filesDir) // both moves are on disk before the marker goes
+        if (!marker.delete()) throw IllegalStateException("Couldn't set aside")
+        syncDir(app.filesDir)
     }
 
     /** For screens that write games, the library or settings: true (and the screen closes) while an import runs. */
     fun blockIfBusy(activity: Activity): Boolean {
-        if (!busy) return false
-        Toast.makeText(activity, "One moment: DS Den is bringing over your games from DS Den Lite.", Toast.LENGTH_LONG).show()
+        if (!writesBlocked) return false
+        Toast.makeText(activity,
+            if (busy) "One moment: DS Den is bringing over your games from DS Den Lite."
+            else "One moment: DS Den is finishing an earlier move from DS Den Lite.", Toast.LENGTH_LONG).show()
         activity.finish()
         return true
     }
@@ -223,15 +391,8 @@ object LiteMigration {
      */
     fun maybeOffer(activity: Activity) {
         if (activity.isFinishing || activity.isDestroyed || dialogStillUp(activity)) return
-        if (busy) { showWaiting(activity); return }
-        if (recoveryFailed) {
-            track(activity, AlertDialog.Builder(activity).setTitle("Please restart DS Den")
-                .setMessage("Moving your games from DS Den Lite was interrupted, and DS Den couldn't finish undoing it yet. " +
-                    "Your games and saves are kept as they are. Close DS Den completely and open it again. " +
-                    "If you see this again, write to support@quillandcell.com.")
-                .setCancelable(false).setPositiveButton("OK", null).show())
-            return
-        }
+        if (busy || recovering) { showWaiting(activity); return }
+        if (recoveryFailed) { showRecoveryFailed(activity); return }
         val st = state(activity)
         st.getString("doneMessage", null)?.let { msg ->
             showDone(activity, msg)
@@ -261,9 +422,41 @@ object LiteMigration {
     }
 
     private fun showWaiting(activity: Activity) {
-        track(activity, AlertDialog.Builder(activity).setTitle("Bringing over your games…")
+        val d = track(activity, AlertDialog.Builder(activity)
+            .setTitle(if (busy) "Bringing over your games…" else "Finishing an earlier move…")
             .setMessage("This takes a moment for big libraries. DS Den restarts by itself when it's done.")
             .setCancelable(false).show())
+        // A recovery that fails doesn't restart: switch to its message as soon as it's known.
+        fun check() {
+            if (!d.isShowing || activity.isDestroyed) return
+            if (busy || recovering) { main.postDelayed({ check() }, 500); return }
+            d.dismiss(); maybeOffer(activity)
+        }
+        main.postDelayed({ check() }, 500)
+    }
+
+    /** Recovery-only mode: nothing can be played or changed until the unfinished move is undone or set aside. */
+    private fun showRecoveryFailed(activity: Activity) {
+        val app = activity.applicationContext
+        val tries = state(app).getInt("recoveryFailures", 0)
+        val b = AlertDialog.Builder(activity).setTitle("DS Den needs a restart")
+            .setMessage("Moving your games from DS Den Lite was interrupted, and DS Den couldn't finish undoing it yet. " +
+                "To keep your saves safe, games stay closed until it does. Close DS Den and open it again." +
+                (if (tries >= 2) "\n\nIf this keeps happening, choose \u201cKeep things as they are\u201d: DS Den stops undoing the move and " +
+                    "keeps your games and saves exactly as they are now. Or write to support@quillandcell.com." else ""))
+            .setCancelable(false)
+            .setPositiveButton("Close DS Den") { _, _ -> activity.finishAndRemoveTask(); Runtime.getRuntime().exit(0) }
+        if (tries >= 2) b.setNeutralButton("Keep things as they are") { _, _ ->
+            if (runCatching { setAside(app) }.isSuccess) {
+                recoveryFailed = false
+                state(app).edit().remove("recoveryFailures").commit()
+                restart(app)
+            } else {
+                Toast.makeText(activity, "That didn't work either. Please write to support@quillandcell.com.", Toast.LENGTH_LONG).show()
+                activity.finishAndRemoveTask(); Runtime.getRuntime().exit(0)
+            }
+        }
+        track(activity, b.show())
     }
 
     private class Result(
@@ -271,12 +464,25 @@ object LiteMigration {
         val skipped: List<String>, val relink: List<String>
     )
 
-    private fun import(activity: Activity) {
-        if (busy) return
+    private fun import(activity: Activity, triesLeft: Int = 30) {
+        if (busy || activity.isFinishing || activity.isDestroyed) return
         val app = activity.applicationContext
-        busy = true
+        if (!tryBegin()) {
+            // A short job (adding the demo games, a quick scan) usually finishes in a moment: wait up to 3 seconds.
+            if (triesLeft > 0) { main.postDelayed({ import(activity, triesLeft - 1) }, 100); return }
+            // Never closes anything the player has open: they finish it first.
+            track(activity, AlertDialog.Builder(activity).setTitle("One thing first")
+                .setMessage("A game is still open, or your library is still checking your game folders. " +
+                    "Exit the game (pause menu \u2192 Exit game) and let the library finish, then try again from Settings.")
+                .setPositiveButton("OK", null).show())
+            return
+        }
         showWaiting(activity)
+        startWatchdog(app)
         Thread {
+            // No game is open and no library job runs, and none can start now. A library save that began just
+            // before finishes first; every later one sees the block and skips (DS Den restarts afterwards).
+            synchronized(LOCK) {}
             val result = runCatching { importNow(app) }
             val msg = result.fold(onSuccess = { r -> doneText(r) }, onFailure = {
                 Log.w("DsDenLite", "Import from DS Den Lite failed", it)
@@ -289,10 +495,7 @@ object LiteMigration {
                 .putString(if (result.isSuccess) "doneMessage" else "failMessage", msg).commit()
             // Settings and the library are read once per process, so always start fresh: after a success
             // to load the new games, after a failure so nothing keeps a stale copy of what was put back.
-            val i = app.packageManager.getLaunchIntentForPackage(app.packageName)!!
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            app.startActivity(i)
-            Runtime.getRuntime().exit(0)
+            restart(app)
         }.start()
     }
 
@@ -330,6 +533,21 @@ object LiteMigration {
 
     private fun syncFile(f: File) = FileOutputStream(f, true).use { it.fd.sync() }
 
+    /**
+     * Makes a rename in [dir] durable (survives a power loss). A failure stops the caller, except on storage
+     * that doesn't support syncing a folder at all (EINVAL), where there's nothing more to do.
+     */
+    private fun syncDir(dir: File) {
+        try {
+            val fd = android.system.Os.open(dir.path, android.system.OsConstants.O_RDONLY, 0)
+            try { android.system.Os.fsync(fd) } finally { android.system.Os.close(fd) }
+        } catch (e: android.system.ErrnoException) {
+            if (e.errno == android.system.OsConstants.EINVAL) { Log.w("DsDenLite", "Folder sync not supported: ${dir.name}"); return }
+            Log.w("DsDenLite", "Folder sync failed: ${dir.name}", e)
+            throw IllegalStateException("Couldn't sync ${dir.name}", e)
+        }
+    }
+
     /** Undo an unfinished import, or tidy up one that committed. Throws, and keeps the backups, if anything can't be put back. */
     private fun rollback(ctx: Context) {
         val jf = journalFile(ctx)
@@ -338,17 +556,23 @@ object LiteMigration {
         if (all.any { it == "commit" }) {
             // It finished: the new files are DS Den's now. Only the leftovers go.
             backupDir(ctx).deleteRecursively()
-            jf.delete()
+            if (!jf.delete()) throw IllegalStateException("Couldn't clear the journal")
             return
         }
         val roots = listOf(ctx.filesDir.canonicalPath + File.separator, ctx.dataDir.canonicalPath + File.separator)
         var ok = true
-        for (line in all.filter { it.contains('\t') }.reversed()) {
-            val (kind, path) = line.split('\t', limit = 2)
+        val entries = all.filter { it.contains('\t') }.map { it.split('\t', limit = 2) }
+        val addedPaths = entries.filter { it[0] == "added" }.map { it[1] }.toSet()
+        for ((kind, path) in entries.reversed()) {
             val f = File(path)
             if (roots.none { f.canonicalPath.startsWith(it) }) continue
             when (kind) {
                 "added" -> if (f.exists() && !f.delete()) ok = false
+                // Our copy under its temporary name, not yet published.
+                "temp" -> if (f.exists() && !f.delete()) ok = false
+                // The destination was free when this was written, and nothing else writes during an import:
+                // an empty file here without an "added" record is the placeholder this import created.
+                "claim" -> if (path !in addedPaths && f.exists() && f.length() == 0L && !f.delete()) ok = false
                 "replaced" -> {
                     // Journaled only after the backup was complete, so it's safe to put back.
                     val saved = File(backupDir(ctx), f.name)
@@ -364,7 +588,7 @@ object LiteMigration {
         }
         if (!ok) throw IllegalStateException("Rollback incomplete")
         backupDir(ctx).deleteRecursively()
-        jf.delete()
+        if (!jf.delete()) throw IllegalStateException("Couldn't clear the journal")
     }
 
     /**
@@ -373,14 +597,30 @@ object LiteMigration {
      * and is journaled before its contents go in, so an interrupted copy is removed again.
      */
     private fun moveIn(ctx: Context, src: File, dest: File): Boolean {
-        dest.parentFile?.mkdirs()
-        if (!dest.createNewFile()) return false
+        val dir = dest.parentFile ?: return false
+        dir.mkdirs()
+        if (dest.exists()) return false // DS Den's own file: never replaced
+        // 1. The complete file goes in under this import's own temporary name first (recorded, so it's removed if we stop).
+        val tmpFile = File(dir, ".lite-$txId-${dest.name}")
+        journal(ctx, "temp\t${tmpFile.path}")
+        val len = src.length()
+        if (!src.renameTo(tmpFile)) {
+            FileOutputStream(tmpFile).use { out -> src.inputStream().use { it.copyTo(out) }; out.fd.sync() }
+            src.delete()
+        } else syncFile(tmpFile)
+        if (tmpFile.length() != len) throw IllegalStateException("Copy failed: ${dest.name}")
+        // 2. Claim the name (recorded first), create it only if it's still free, record it as ours,
+        //    then publish the finished file over our own empty placeholder in one rename.
+        journal(ctx, "claim\t${dest.path}")
+        if (!dest.createNewFile()) { tmpFile.delete(); return false }
         journal(ctx, "added\t${dest.path}")
-        FileOutputStream(dest).use { out -> src.inputStream().use { it.copyTo(out) }; out.fd.sync() }
-        if (dest.length() != src.length()) throw IllegalStateException("Copy failed: ${dest.name}")
-        src.delete()
+        if (!tmpFile.renameTo(dest)) throw IllegalStateException("Couldn't publish ${dest.name}")
         return true
     }
+
+    /** Names this import's temporary files, so they can't be confused with anyone else's. */
+    private var txId = "0"
+
 
     /** Backs [target] up completely (copy, sync, then publish), and only then records that it will be replaced. */
     private fun backUp(ctx: Context, target: File) {
@@ -406,6 +646,9 @@ object LiteMigration {
         val provider = ctx.packageManager.resolveContentProvider(AUTHORITY, 0)
         if (provider?.packageName != Edition.LITE_PACKAGE || !Edition.isLiteInstalled(ctx)) throw SecurityException("Not DS Den Lite")
         if (journalFile(ctx).exists()) rollback(ctx)
+        txId = java.lang.Long.toHexString(System.nanoTime())
+        synchronized(phaseLock) { readingPhase = true }
+        tick()
 
         // 2. Unpack into a staging folder: only the expected entries, each within its own limit, never more than the free space,
         //    and only if Lite finished the export (the reliable pipe reports a failed export as an error).
@@ -423,12 +666,14 @@ object LiteMigration {
                     var e = zip.nextEntry
                     while (e != null) {
                         if (++entries > MAX_ENTRIES) throw IllegalStateException("Too many files")
-                        if (!e.isDirectory) {
+                        // Lite never writes folder entries; anything that isn't an expected file is refused.
+                        if (e.isDirectory) throw SecurityException("Unexpected entry")
+                        run {
                             if (!allowedEntry(e.name)) throw SecurityException("Unexpected entry")
                             val limit = when (e.name) {
                                 "manifest.json", PREFS_ENTRY -> MAX_SMALL
                                 "files/library.json" -> MAX_INDEX
-                                else -> Long.MAX_VALUE
+                                else -> MAX_ENTRY
                             }
                             val dest = File(tmp, e.name).canonicalFile
                             if (!dest.path.startsWith(tmpRoot)) throw SecurityException("Bad entry")
@@ -440,7 +685,7 @@ object LiteMigration {
                                 while (true) {
                                     val n = zip.read(buf)
                                     if (n < 0) break
-                                    total += n; size += n
+                                    total += n; size += n; tick()
                                     if (size > limit) throw IllegalStateException("Entry too large")
                                     if (total > budget) throw IllegalStateException("Not enough space")
                                     out.write(buf, 0, n)
@@ -453,7 +698,13 @@ object LiteMigration {
                 // Read to the very end (the zip's directory follows the last entry), then ask the pipe
                 // whether Lite closed it cleanly: it throws if Lite closed it with an error.
                 val buf = ByteArray(64 * 1024)
-                while (raw.read(buf) >= 0) Unit
+                var tail = 0L
+                while (true) {
+                    val n = raw.read(buf)
+                    if (n < 0) break
+                    tail += n; tick()
+                    if (tail > MAX_TAIL) throw IllegalStateException("Export too large")
+                }
                 pfd.checkError()
             }
 
@@ -482,35 +733,47 @@ object LiteMigration {
             val libFile = File(ctx.filesDir, "library.json")
             val mine = if (libFile.exists()) JSONArray(libFile.readText()) else JSONArray()
             val myIds = mutableSetOf<String>()
-            val myKeys = mutableMapOf<String, String>()
-            val myEntries = mutableMapOf<String, JSONObject>()
+            val myKeys = mutableMapOf<String, MutableList<JSONObject>>()
             for (i in 0 until mine.length()) {
                 val o = mine.getJSONObject(i)
                 myIds += o.optString("id")
-                myKeys[gameKey(o)] = o.optString("id")
-                myEntries[o.optString("id")] = o
+                myKeys.getOrPut(gameKey(o)) { mutableListOf() } += o
             }
+            // Play time already brought over from Lite (per Lite game), so moving again adds only what's new.
+            val ledgerFile = File(ctx.filesDir, LEDGER)
+            val hadLedger = ledgerFile.exists()
+            val ledger = runCatching { JSONObject(ledgerFile.readText()) }.getOrDefault(JSONObject())
+            val crcs = mutableMapOf<String, Long?>()
             val idMap = mutableMapOf<String, String>() // Lite id -> id in DS Den
             val added = JSONArray()
             var sameGames = 0
             for (i in 0 until liteGames.length()) {
                 val o = liteGames.getJSONObject(i)
                 val id = o.getString("id")
-                val existing = myKeys[gameKey(o)]
+                val liteSecs = o.optLong("playSeconds", 0).coerceIn(0, MAX_PLAY_SECONDS)
+                // The same game only if the game file's contents match too (a patched dump can share the header
+                // and size). If that can't be confirmed, Lite's copy comes over as a game of its own instead.
+                val existing = myKeys[gameKey(o)]?.firstOrNull { sameContent(ctx, it, o, staged, tmp, crcs) }
                 when {
                     existing != null -> {
-                        idMap[id] = existing; sameGames++
-                        // Time played in Lite counts too: add it to DS Den's, and keep the latest "last played".
-                        myEntries[existing]?.let { e ->
-                            val liteSecs = o.optLong("playSeconds", 0).coerceIn(0, MAX_PLAY_SECONDS)
-                            e.put("playSeconds", (e.optLong("playSeconds", 0) + liteSecs).coerceAtMost(MAX_PLAY_SECONDS))
-                            e.put("lastPlayed", maxOf(e.optLong("lastPlayed", 0), o.optLong("lastPlayed", 0).coerceAtMost(System.currentTimeMillis())))
-                        }
+                        val myId = existing.optString("id")
+                        idMap[id] = myId; sameGames++
+                        // Time played in Lite counts too (only the part not brought over before), and the latest "last played".
+                        // A game DS Den already has under Lite's own id came over before the ledger existed (1.2.4):
+                        // its Lite time is already counted.
+                        val before = if (!hadLedger && myId == id) liteSecs else ledger.optLong(id, 0).coerceIn(0, MAX_PLAY_SECONDS)
+                        val delta = (liteSecs - before).coerceAtLeast(0)
+                        existing.put("playSeconds", (existing.optLong("playSeconds", 0) + delta).coerceAtMost(MAX_PLAY_SECONDS))
+                        existing.put("lastPlayed", maxOf(existing.optLong("lastPlayed", 0), o.optLong("lastPlayed", 0).coerceAtMost(System.currentTimeMillis())))
+                        ledger.put(id, maxOf(before, liteSecs))
                     }
                     id in myIds -> continue // id clash with a different game: leave it out
-                    else -> { idMap[id] = id; added.put(o) }
+                    else -> { idMap[id] = id; added.put(o); ledger.put(id, liteSecs) }
                 }
             }
+
+            // Everything above only read and staged. From here on DS Den's files change, so the watchdog stands down.
+            endReading()
 
             // 5. Add files. Files named after a game follow its id in DS Den; DS Den's own files are never replaced.
             var kept = 0
@@ -601,6 +864,7 @@ object LiteMigration {
             val newLib = File(tmp, "library.merged.json").apply { writeText(mine.toString()) }
             replaceWith(ctx, libFile, newLib)
             File(ctx.filesDir, "library.json.bak").takeIf { it.exists() }?.let { replaceWith(ctx, it, File(tmp, "bak").apply { writeText(mine.toString()) }) }
+            replaceWith(ctx, ledgerFile, File(tmp, "ledger.json").apply { writeText(ledger.toString()) })
 
             // 7. Settings: DS Den keeps its own; Lite adds the portable ones DS Den hasn't set, and its game folders.
             File(tmp, PREFS_ENTRY).takeIf { it.exists() }?.let { mergeSettings(ctx, JSONObject(it.readText())) }
@@ -614,6 +878,48 @@ object LiteMigration {
             tmp.deleteRecursively()
         }
     }
+
+    /**
+     * DS Den's [mine] and Lite's [lite] (same fingerprint and patch) play the very same game file: the same
+     * file in a shared game folder, or files with the same contents. False when it can't be confirmed.
+     */
+    private fun sameContent(ctx: Context, mine: JSONObject, lite: JSONObject, staged: File, tmp: File, crcs: MutableMap<String, Long?>): Boolean {
+        val mu = mine.optString("romUri").takeIf { !mine.isNull("romUri") && it.isNotEmpty() }
+        val lu = lite.optString("romUri").takeIf { !lite.isNull("romUri") && it.isNotEmpty() }
+        if (mu != null && mu == lu) return true
+        val a = crcOf(crcs, "mine:" + mine.optString("id")) {
+            if (!mine.isNull("romFile") && mine.has("romFile")) File(File(ctx.filesDir, "roms"), mine.optString("romFile")).inputStream()
+            else mu?.let { ctx.contentResolver.openInputStream(Uri.parse(it)) }
+        } ?: return false
+        val b = crcOf(crcs, "lite:" + lite.optString("id")) {
+            val carriedFile = File(tmp, "carried/${lite.optString("id")}.nds")
+            when {
+                !lite.isNull("romFile") && lite.has("romFile") -> File(File(staged, "roms"), lite.optString("romFile")).takeIf { it.isFile }?.inputStream()
+                carriedFile.isFile -> carriedFile.inputStream()
+                else -> lu?.let { ctx.contentResolver.openInputStream(Uri.parse(it)) }
+            }
+        } ?: return false
+        return a == b
+    }
+
+    /** CRC-32 and length of a game file, or null if it can't be read. */
+    private fun crcOf(cache: MutableMap<String, Long?>, key: String, open: () -> java.io.InputStream?): Long? =
+        cache.getOrPut(key) {
+            runCatching {
+                open()?.use { input ->
+                    val crc = CRC32()
+                    val buf = ByteArray(256 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n; tick()
+                        crc.update(buf, 0, n)
+                    }
+                    crc.value xor (total shl 32)
+                }
+            }.getOrNull()
+        }
 
     private fun isTree(uri: String?): Boolean = uri != null && uri.isNotEmpty() && runCatching { DocumentsContract.isTreeUri(Uri.parse(uri)) }.getOrDefault(false)
 

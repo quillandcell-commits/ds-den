@@ -84,7 +84,9 @@ data class ImportResult(
     /** .rar archives, which DS Den can't open; the user has to extract them first. */
     val needsExtracting: Int = 0,
     /** DSi-only games, which need a real DSi system dump to run. */
-    val dsiOnly: Int = 0
+    val dsiOnly: Int = 0,
+    /** Files that couldn't be read or copied right now (storage full, a read error): tried again next time. */
+    val retry: Int = 0
 )
 
 /**
@@ -94,7 +96,7 @@ data class ImportResult(
  * from the main thread, except the import helpers, which are safe on a background thread as long
  * as you call save() afterwards on the main thread.
  */
-class GameLibrary(private val context: Context) {
+class GameLibrary private constructor(private val context: Context) {
     private val root = context.filesDir
     val romsDir = File(root, "roms").apply { mkdirs() }
     val patchesDir = File(root, "patches").apply { mkdirs() }
@@ -111,11 +113,19 @@ class GameLibrary(private val context: Context) {
     val games = mutableListOf<Game>()
 
     init {
-        load()
+        readFromDisk()
+    }
+
+    /**
+     * There's one library per app (see [get]) and only it writes the index, so what's in memory is always the
+     * newest state: a screen reopening doesn't reload it. Only a library whose index couldn't be read tries again.
+     */
+    fun load() {
+        if (indexBroken) readFromDisk()
     }
 
     /** Background imports change [games] while holding its lock; everything else does too. */
-    fun load() {
+    private fun readFromDisk() {
         if (!indexFile.exists() && !backupFile.exists()) {
             synchronized(games) { games.clear() }
             return
@@ -123,7 +133,15 @@ class GameLibrary(private val context: Context) {
         val loaded = readIndex(indexFile) ?: readIndex(backupFile)?.also {
             // The main index was damaged; the previous good copy is used and becomes current.
             try { indexFile.copyTo(File(root, "library.corrupt.json"), overwrite = true) } catch (_: Exception) {}
-            try { backupFile.copyTo(indexFile, overwrite = true) } catch (_: Exception) {}
+            // Promoted under the same lock and gate as every index write, only if the main index is still
+            // unreadable now, and only the exact backup bytes that were checked, through a temporary file.
+            if (!com.quillandcell.dsden.LiteMigration.writesBlocked) synchronized(com.quillandcell.dsden.LiteMigration.LOCK) {
+                if (!com.quillandcell.dsden.LiteMigration.writesBlocked && readIndex(indexFile) == null) try {
+                    val bytes = backupFile.readText()
+                    JSONArray(bytes) // must parse
+                    writeIndexLocked(bytes, keepBackup = false)
+                } catch (_: Exception) {}
+            }
         }
         if (loaded == null) {
             // Neither copy can be read. Keep them untouched rather than replace them with nothing.
@@ -150,27 +168,49 @@ class GameLibrary(private val context: Context) {
 
     @Synchronized
     /** Writes the index safely: temp file, keep the previous copy as a backup, then swap. */
-    fun save() {
+    fun save(): Boolean {
         val arr = JSONArray()
         synchronized(games) {
             // If the index couldn't be read and the library is still empty, writing now would
             // replace the player's library with nothing. Once they add games, start fresh.
-            if (indexBroken && games.isEmpty()) return
+            if (indexBroken && games.isEmpty()) return false
             games.forEach { arr.put(it.toJson()) }
         }
-        try {
-            val tmp = File(root, "library.json.tmp")
-            tmp.writeText(arr.toString())
-            if (indexFile.exists()) indexFile.copyTo(backupFile, overwrite = true)
-            if (!tmp.renameTo(indexFile)) {
-                indexFile.writeText(arr.toString())
-                tmp.delete()
-            }
-            indexBroken = false
-        } catch (e: Exception) {
-            // Storage full or unavailable: keep playing; the next save tries again.
+        // While a move from DS Den Lite (or the undoing of an interrupted one) runs, nothing else may write the
+        // index: DS Den restarts afterwards anyway. Checked before and inside the lock the move uses as its barrier.
+        if (com.quillandcell.dsden.LiteMigration.writesBlocked) return false
+        return synchronized(com.quillandcell.dsden.LiteMigration.LOCK) {
+            if (com.quillandcell.dsden.LiteMigration.writesBlocked) return false
+            // Storage full or unavailable: false, and the next save tries again (the games stay in memory, so a
+            // retry writes them too). Callers that must know see it.
+            writeIndexLocked(arr.toString(), keepBackup = true)
         }
     }
+
+    /**
+     * Writes [text] as the index (temp file, then rename). With [keepBackup], the current index becomes the
+     * backup first, but only if it's readable, so a damaged index never replaces the last good backup.
+     * Call only while holding LiteMigration.LOCK.
+     */
+    private fun writeIndexLocked(text: String, keepBackup: Boolean): Boolean = try {
+        val tmp = File(root, "library.json.tmp")
+        tmp.writeText(text)
+        if (keepBackup && indexFile.exists() && readIndex(indexFile) != null) indexFile.copyTo(backupFile, overwrite = true)
+        if (!tmp.renameTo(indexFile)) {
+            indexFile.writeText(text)
+            tmp.delete()
+        }
+        indexBroken = false
+        true
+    } catch (e: Exception) {
+        false
+    }
+
+    /** A copy of the game list, taken under its lock: safe to read while a background job adds games. */
+    fun snapshot(): List<Game> = synchronized(games) { games.toList() }
+
+    /** Saves games just added or relinked (by a scan or adding files). True when they're in the saved index. */
+    fun commitPending(): Boolean = save()
 
     /** True if the game's file can still be opened (it may have been moved, or this is a new phone). */
     fun canOpen(g: Game): Boolean {
@@ -276,17 +316,19 @@ class GameLibrary(private val context: Context) {
 
     // ---------- importing games ----------
 
-    private enum class AddOutcome { ADDED, DUPLICATE, FAILED, DSI_ONLY }
+    /** RETRY: a file that couldn't be read or copied right now (storage full, a hiccup): try again next scan. */
+    private enum class AddOutcome { ADDED, DUPLICATE, FAILED, DSI_ONLY, RETRY }
 
     /** [uris]: files the user picked (access already granted) or found in a game folder. */
     fun importUris(uris: List<Uri>): ImportResult {
-        var added = 0; var dup = 0; var patches = 0; var failed = 0; var rar5 = 0; var dsi = 0
+        var added = 0; var dup = 0; var patches = 0; var failed = 0; var rar5 = 0; var dsi = 0; var retry = 0
         fun count(o: AddOutcome) {
             when (o) {
                 AddOutcome.ADDED -> added++
                 AddOutcome.DUPLICATE -> dup++
                 AddOutcome.FAILED -> failed++
                 AddOutcome.DSI_ONLY -> dsi++
+                AddOutcome.RETRY -> retry++
             }
         }
         for (uri in uris) {
@@ -320,18 +362,23 @@ class GameLibrary(private val context: Context) {
                     else -> failed++
                 }
             } catch (e: Exception) {
-                failed++
+                retry++ // couldn't read or unpack it right now
             }
         }
         if (added > 0) sortStable()
-        return ImportResult(added, dup, patches, failed, rar5, dsi)
+        return ImportResult(added, dup, patches, failed, rar5, dsi, retry)
     }
 
     /** A .nds file the user can already read: keep a reference to it rather than copying it. */
     private fun addInPlace(uri: Uri, fileName: String): AddOutcome {
-        val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: return AddOutcome.FAILED
-        val header = ParcelFileDescriptor.AutoCloseInputStream(pfd).use { NdsHeader.read(it) }
-            ?: return AddOutcome.FAILED
+        // No descriptor or a read error: the provider is unavailable right now, so try again later. Only a file
+        // that was read and isn't a DS game is final.
+        val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: return AddOutcome.RETRY
+        val header = try {
+            ParcelFileDescriptor.AutoCloseInputStream(pfd).use { NdsHeader.read(it) }
+        } catch (e: java.io.IOException) {
+            return AddOutcome.RETRY
+        } ?: return AddOutcome.FAILED
         return register(header, fileName, romUri = uri.toString(), romFile = null)
     }
 
@@ -353,12 +400,13 @@ class GameLibrary(private val context: Context) {
             }
         } catch (e: Exception) {
             dest.delete()
-            return AddOutcome.FAILED
+            // Too big to be a DS game is final; anything else (storage full, a read error) is worth another try.
+            return if (size > MAX_ROM_BYTES) AddOutcome.FAILED else AddOutcome.RETRY
         }
         val header = try {
             FileInputStream(dest).use { NdsHeader.read(it) }
         } catch (e: Exception) {
-            null
+            dest.delete(); return AddOutcome.RETRY // couldn't read our own copy back: try again later
         }
         if (header == null) {
             dest.delete(); return AddOutcome.FAILED
@@ -370,21 +418,33 @@ class GameLibrary(private val context: Context) {
 
     private fun register(h: NdsHeader, fileName: String, romUri: String?, romFile: String?, id: String = newId()): AddOutcome {
         if (h.dsiOnly) return AddOutcome.DSI_ONLY
-        synchronized(games) {
-            if (games.any { !it.isPatched && it.fingerprint == h.fingerprint }) {
-                // Already in the library. If its file can no longer be opened (moved, or the
-                // library came back from a backup on a new phone), point it, and its ROM hacks,
-                // at this file so saves and play time carry on.
-                var relinked = false
-                for (i in games.indices) {
-                    val g = games[i]
-                    if (g.fingerprint == h.fingerprint && !canOpen(g)) {
-                        games[i] = g.copy(romUri = romUri, romFile = romFile)
+        // The list's lock is never held while a game file is opened: a slow or offline document provider would
+        // otherwise freeze every screen that reads the library. So: note the matches under the lock, check their
+        // files without it, then apply a relink only if the entry still points where it did.
+        val matches = synchronized(games) {
+            if (games.none { !it.isPatched && it.fingerprint == h.fingerprint }) null
+            else games.filter { it.fingerprint == h.fingerprint }
+        }
+        if (matches != null) {
+            // Already in the library. If its file can no longer be opened (moved, or the library came back from a
+            // backup on a new phone), point it, and its ROM hacks, at this file so saves and play time carry on.
+            val broken = matches.filter { !canOpen(it) }
+            if (broken.isEmpty()) return AddOutcome.DUPLICATE
+            var relinked = false
+            synchronized(games) {
+                for (b in broken) {
+                    val i = games.indexOfFirst { it.id == b.id }
+                    if (i >= 0 && games[i].romUri == b.romUri && games[i].romFile == b.romFile) {
+                        games[i] = games[i].copy(romUri = romUri, romFile = romFile)
                         relinked = true
                     }
                 }
-                return if (relinked) AddOutcome.ADDED else AddOutcome.DUPLICATE
             }
+            return if (relinked) AddOutcome.ADDED else AddOutcome.DUPLICATE
+        }
+        synchronized(games) {
+            // Checked again: another job may have added the same game meanwhile.
+            if (games.any { !it.isPatched && it.fingerprint == h.fingerprint }) return AddOutcome.DUPLICATE
             val game = Game(
                 id = id,
                 name = h.title?.takeIf { it.isNotBlank() } ?: cleanName(fileName),
@@ -460,12 +520,18 @@ class GameLibrary(private val context: Context) {
 
     private val scannedFile = File(root, "scanned.txt")
 
+    /** The library index couldn't be written (storage full or unavailable): nothing was marked as seen. */
+    class LibrarySaveException : IllegalStateException("Couldn't save the library")
+
     /**
      * Walks the chosen game folder (and its subfolders) and adds any game files not seen
      * before. Each file is remembered by id + size + date, so it is only read once, and a game
      * the user removed from the library is not added back. Safe on a background thread.
      */
-    fun scanFolder(treeUri: Uri): ImportResult {
+    /** One scan at a time, so two scans never read and write the seen list over each other. */
+    fun scanFolder(treeUri: Uri): ImportResult = synchronized(scanLock) { scanFolderLocked(treeUri) }
+
+    private fun scanFolderLocked(treeUri: Uri): ImportResult {
         // Access to a folder doesn't carry over to a new phone (the folder list does, via backup).
         // Say so, instead of quietly finding nothing, so the player knows to add it again.
         val held = context.contentResolver.persistedUriPermissions.any { it.uri == treeUri && it.isReadPermission }
@@ -475,17 +541,30 @@ class GameLibrary(private val context: Context) {
         val found = ArrayList<Pair<String, Uri>>()
         val rootId = DocumentsContract.getTreeDocumentId(treeUri)
         walk(treeUri, rootId, 0, seen, found)
-        if (found.isEmpty()) return ImportResult(0, 0, 0, 0)
+        if (found.isEmpty()) {
+            if (!save()) throw LibrarySaveException() // an earlier attempt's games still need saving
+            return ImportResult(0, 0, 0, 0)
+        }
 
-        var added = 0; var dup = 0; var failed = 0; var rar5 = 0; var dsi = 0
+        var added = 0; var dup = 0; var failed = 0; var rar5 = 0; var dsi = 0; var retry = 0
+        val settled = ArrayList<String>()
         for ((key, uri) in found) {
             val r = importUris(listOf(uri))
-            added += r.added; dup += r.duplicates; failed += r.failed; rar5 += r.needsExtracting; dsi += r.dsiOnly
-            seen.add(key)
+            added += r.added; dup += r.duplicates; failed += r.failed; rar5 += r.needsExtracting; dsi += r.dsiOnly; retry += r.retry
+            // A file that couldn't be read or copied right now stays unseen, so the next scan tries it again.
+            if (r.retry == 0) settled += key
         }
-        scannedFile.writeText(seen.joinToString("\n"))
-        return ImportResult(added, dup, 0, failed, rar5, dsi)
+        // The new games go into the index first. Only then are their files marked as seen, so a save that fails
+        // or is interrupted leaves them to be found again by the next scan.
+        if (!save()) throw LibrarySaveException()
+        seen.addAll(settled)
+        val tmpSeen = File(root, "scanned.txt.tmp")
+        tmpSeen.writeText(seen.joinToString("\n"))
+        if (!tmpSeen.renameTo(scannedFile)) { scannedFile.writeText(seen.joinToString("\n")); tmpSeen.delete() }
+        return ImportResult(added, dup, 0, failed, rar5, dsi, retry)
     }
+
+    private val scanLock = Any()
 
     private fun walk(treeUri: Uri, parentId: String, depth: Int, seen: Set<String>, out: MutableList<Pair<String, Uri>>) {
         if (depth > 6 || out.size > 2000) return
@@ -524,7 +603,20 @@ class GameLibrary(private val context: Context) {
 
     /** Forget which folder files were already added (used when the folder changes). */
     fun resetScanMemory() {
+        synchronized(scanLock) { scannedFile.delete() }
+    }
+
+    /**
+     * Removing a game folder: waits for a scan that's running to finish (call it off the main thread), then forgets
+     * which files were seen and, with [alsoGames], removes the games that come from the folder, including any that
+     * scan just added. Returns how many of the library's games come from the folder.
+     */
+    fun removeFolder(folder: String, alsoGames: Boolean): Int = synchronized(scanLock) {
+        val prefix = "$folder/document/"
         scannedFile.delete()
+        val inFolder = snapshot().filter { it.romUri?.startsWith(prefix) == true }
+        if (alsoGames) inFolder.forEach { remove(it) }
+        inFolder.size
     }
 
     // ---------- ROM-hack patches ----------
@@ -706,6 +798,16 @@ class GameLibrary(private val context: Context) {
         private const val MAX_ROM_BYTES = 512L * 1024 * 1024
 
         fun newId(): String = UUID.randomUUID().toString().replace("-", "").take(12)
+
+        @Volatile private var shared: GameLibrary? = null
+
+        /**
+         * The app's one library. Every screen and background job works on the same game list, so none of them
+         * can save an older copy over newer changes (a rotated screen, a scan that outlived its screen), and two
+         * scans can't add the same game twice.
+         */
+        fun get(context: Context): GameLibrary =
+            shared ?: synchronized(GameLibrary::class.java) { shared ?: GameLibrary(context.applicationContext).also { shared = it } }
 
         fun extensionOf(name: String) = name.substringAfterLast('.', "").lowercase(Locale.US)
 
